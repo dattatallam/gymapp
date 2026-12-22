@@ -1,0 +1,10 @@
+{
+  "description": "Serves an existing app and its assets at the root URL, helping teams verify deployment readiness and keep a live preview available.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

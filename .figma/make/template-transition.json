@@ -1,0 +1,7 @@
+{
+  "operationId": "4df7afbc-76f2-87f9-a54c-28f8294e3513",
+  "targetTemplate": "ReactNextJsWithPayloadV1",
+  "startingRef": "refs/heads/figma/center-grow-eee5",
+  "startingSha": "4df0edc5df0e59365a621142a67bc43e9067e84a",
+  "preTransitionSha": "2693e4f1861cc1834f0b141b075122d70198a692"
+}

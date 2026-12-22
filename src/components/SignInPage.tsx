@@ -1,0 +1,131 @@
+'use client'
+
+import Image from 'next/image'
+import { useState, type FormEvent, type RefObject } from 'react'
+
+export type Account = { name: string; email: string }
+
+const field = 'w-full border-0 border-b border-[#f3efce3d] bg-transparent pt-2 pb-2.5 text-base text-[#f4f1df] outline-none transition-colors placeholder:text-[#f4f1df59] focus:border-[#c9eb7d]'
+const label = 'grid gap-1 text-sm font-semibold text-[#f4f1df]'
+
+function PasswordField({ name, autoComplete }: { name: 'password' | 'confirm'; autoComplete: 'new-password' | 'current-password' }) {
+  const [visible, setVisible] = useState(false)
+  const id = `account-${name}`
+  const fieldLabel = name === 'confirm' ? 'Confirm password' : 'Password'
+
+  return (
+    <div className={label}>
+      <label htmlFor={id}>{fieldLabel}</label>
+      <div className="relative">
+        <input id={id} name={name} type={visible ? 'text' : 'password'} autoComplete={autoComplete}
+          required minLength={8} maxLength={128} spellCheck={false} autoCapitalize="none"
+          className={`${field} min-h-11 pr-12 [&::-ms-reveal]:hidden`} />
+        <button type="button" aria-label={`${visible ? 'Hide' : 'Show'} ${fieldLabel.toLowerCase()}`}
+          aria-controls={id} onClick={() => setVisible((current) => !current)}
+          className={`absolute inset-y-0 right-0 grid w-11 place-items-center rounded-lg hover:text-lime ${visible ? 'text-lime' : 'text-[#e4e5d1]'}`}>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z" />
+            <circle cx="12" cy="12" r="2.8" />
+            {visible && <path d="m3 3 18 18" />}
+          </svg>
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export async function accountRequest(body: Record<string, unknown>): Promise<{ account?: Account } | { error: string }> {
+  try {
+    const response = await fetch('/api/workout-account', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    })
+    const result = await response.json()
+    return response.ok ? { account: result.account as Account | undefined } : { error: String(result.error || 'Please try again.') }
+  } catch {
+    return { error: 'Could not reach the server. Please try again.' }
+  }
+}
+
+export const SIGNED_OUT_EVENT = 'stillroom:signed-out'
+
+export default function SignInPage({ animateEntrance, logoRef, onSignedIn }: { animateEntrance: boolean; logoRef: RefObject<HTMLImageElement | null>; onSignedIn: (account: Account) => void }) {
+  const [mode, setMode] = useState<'initial' | 'login' | 'signup'>('initial')
+  const signup = mode === 'signup'
+  const [remember, setRemember] = useState(true)
+  const [pending, setPending] = useState(false)
+  const [error, setError] = useState('')
+  const [logoFailed, setLogoFailed] = useState(false)
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const values = new FormData(event.currentTarget)
+    const password = String(values.get('password'))
+    if (signup && password !== values.get('confirm')) {
+      setError('Passwords do not match.')
+      return
+    }
+    setPending(true)
+    setError('')
+    const result = await accountRequest({
+      action: signup ? 'signup' : 'login',
+      name: signup ? String(values.get('name')).trim() : undefined,
+      email: String(values.get('email')).trim(),
+      password,
+      remember,
+    })
+    setPending(false)
+    if ('error' in result) setError(result.error)
+    else onSignedIn(result.account ?? { name: '', email: String(values.get('email')).trim() })
+  }
+
+  function switchMode(next: boolean) {
+    if (next !== signup) setMode(next ? 'signup' : 'login')
+    setError('')
+  }
+
+  const tab = (active: boolean) => `min-h-10 rounded-full text-sm font-bold transition-colors ${active ? 'bg-[#c9eb7d] text-[#19220f] shadow-[inset_0_1px_0_#f2ffcf]' : 'text-[#e4e5d1] hover:text-[#f4f1df]'}`
+
+  return (
+    <main className="flex min-h-0 flex-1 flex-col overflow-y-auto [scrollbar-width:none]">
+      <div className="grid h-[clamp(9rem,26svh,14rem)] shrink-0 place-items-center pt-[env(safe-area-inset-top)]">
+        <Image
+          ref={logoRef}
+          width={300} height={200}
+          src={logoFailed ? '/fitness/planner-lotus.webp' : '/intro/lotus.webp'}
+          alt="Stillroom"
+          priority
+          onError={() => setLogoFailed(true)}
+          className={`lotus-glow pointer-events-none relative z-10 w-[30cqw] max-w-32 object-contain ${animateEntrance ? 'motion-safe:animate-[lotus-appear_.55s_ease-out_both]' : ''}`}
+        />
+      </div>
+      <section aria-labelledby="sign-in-title" className={`flex flex-1 flex-col rounded-t-[2.75rem] border-t border-[#f3efce2e] bg-[radial-gradient(ellipse_at_30%_0%,#3a4a2a,transparent_60%),#141b11ee] px-[9cqw] pt-9 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-18px_60px_#0007] backdrop-blur-xl ${animateEntrance ? 'motion-safe:animate-[dashboard-rise_600ms_cubic-bezier(.22,.75,.23,1)_backwards]' : ''}`}>
+        <h1 id="sign-in-title" tabIndex={-1} className="sr-only">{signup ? 'Sign up' : 'Login'}</h1>
+        <div role="group" aria-label="Choose login or sign up" className="grid grid-cols-2 rounded-full border border-[#f3efce2e] bg-[#dcdba61f] p-1">
+          <button type="button" aria-pressed={!signup} className={tab(!signup)} onClick={() => switchMode(false)}>Login</button>
+          <button type="button" aria-pressed={signup} className={tab(signup)} onClick={() => switchMode(true)}>Sign up</button>
+        </div>
+        <form key={signup ? 'signup' : 'login'} onSubmit={submit} className="mt-9 flex flex-1 flex-col">
+          <div className={`grid gap-6 ${animateEntrance || mode !== 'initial' ? 'motion-safe:animate-[dashboard-rise_420ms_ease-out_backwards]' : ''}`}>
+            {signup && <label className={label}>Username<input name="name" autoComplete="username" required maxLength={40} className={field} /></label>}
+            <label className={label}>Email<input name="email" type="email" autoComplete="email" required maxLength={254} className={field} /></label>
+            <PasswordField name="password" autoComplete={signup ? 'new-password' : 'current-password'} />
+            {signup && <PasswordField name="confirm" autoComplete="new-password" />}
+          </div>
+          {error && <p role="alert" className="mt-5 text-sm text-[#ffe2cb]">{error}</p>}
+          <button type="submit" disabled={pending} className="mt-10 min-h-13 w-full rounded-2xl border border-[#e2ffb1] bg-[#d4fa99] text-base font-bold text-[#14200e] shadow-[inset_0_1px_0_#f2ffcf,0_7px_28px_#b9ef5c25] transition-colors hover:bg-[#e5ffb8] disabled:opacity-70">
+            {pending ? 'Please wait…' : signup ? 'Sign up' : 'Login'}
+          </button>
+          <div className="mt-auto flex items-center justify-end gap-3 pt-8">
+            <span id="remember-label" className="text-sm font-semibold text-[#f4f1df]">Remember me</span>
+            <button type="button" role="switch" aria-checked={remember} aria-labelledby="remember-label" onClick={() => setRemember(!remember)}
+              className={`relative h-7 w-12 rounded-full border transition-colors ${remember ? 'border-[#e2ffb1] bg-[#c9eb7d]' : 'border-[#f3efce3d] bg-[#dcdba626]'}`}>
+              <span className={`absolute top-1/2 size-5 -translate-y-1/2 rounded-full shadow transition-[left] ${remember ? 'left-[calc(100%-1.4rem)] bg-[#19220f]' : 'left-1 bg-[#f4f1df]'}`} />
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+  )
+}
