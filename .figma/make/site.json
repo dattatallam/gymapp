@@ -1,5 +1,5 @@
 {
-  "description": "Serves an existing app and its assets at the root URL, helping teams verify deployment readiness and keep a live preview available.",
+  "description": "The application’s purpose and audience aren’t specified; the request only describes setup, deployment, and verification steps.",
   "robots": {
     "index": false
   },

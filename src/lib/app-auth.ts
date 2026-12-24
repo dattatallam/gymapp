@@ -12,10 +12,10 @@ export function createAppAuth(collection: 'users') {
       const { user } = await payload.auth({ headers: new Headers({ Authorization: `JWT ${token}` }) })
       return user?.collection === collection ? user : null
     },
-    async login(email: string, password: string, secure: boolean, remember = true) {
+    async login(username: string, password: string, secure: boolean, remember = true) {
       const payload = await getPayloadClient()
-      const { token, exp, user } = await payload.login({ collection, data: { email, password }, overrideAccess: false })
-      if (!token) throw Error('Missing auth token')
+      const { token, exp, user } = await payload.login({ collection, data: { username, password }, overrideAccess: false })
+      if (!token || !user) throw Error('Missing authenticated session')
       // Without "Remember me" the cookie ends with the browser session.
       ;(await cookies()).set(cookieName, token, {
         httpOnly: true, secure, path: '/', sameSite: secure ? 'none' : 'lax', partitioned: secure,

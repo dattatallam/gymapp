@@ -70,14 +70,15 @@ export default function SignInPage({ animateEntrance, logoRef, onSignedIn }: { a
     setError('')
     const result = await accountRequest({
       action: signup ? 'signup' : 'login',
-      name: signup ? String(values.get('name')).trim() : undefined,
-      email: String(values.get('email')).trim(),
+      username: String(values.get('username')).trim(),
+      email: signup ? String(values.get('email')).trim() : undefined,
       password,
       remember,
     })
     setPending(false)
     if ('error' in result) setError(result.error)
-    else onSignedIn(result.account ?? { name: '', email: String(values.get('email')).trim() })
+    else if (result.account) onSignedIn(result.account)
+    else setError('Could not start your session. Try logging in again.')
   }
 
   function switchMode(next: boolean) {
@@ -108,8 +109,8 @@ export default function SignInPage({ animateEntrance, logoRef, onSignedIn }: { a
         </div>
         <form key={signup ? 'signup' : 'login'} onSubmit={submit} className="mt-9 flex flex-1 flex-col">
           <div className={`grid gap-6 ${animateEntrance || mode !== 'initial' ? 'motion-safe:animate-[dashboard-rise_420ms_ease-out_backwards]' : ''}`}>
-            {signup && <label className={label}>Username<input name="name" autoComplete="username" required maxLength={40} className={field} /></label>}
-            <label className={label}>Email<input name="email" type="email" autoComplete="email" required maxLength={254} className={field} /></label>
+            <label className={label}>Username<input name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} required maxLength={40} className={`${field} min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9eb7d]`} /></label>
+            {signup && <label className={label}>Email<input name="email" type="email" autoComplete="email" required maxLength={254} className={field} /></label>}
             <PasswordField name="password" autoComplete={signup ? 'new-password' : 'current-password'} />
             {signup && <PasswordField name="confirm" autoComplete="new-password" />}
           </div>

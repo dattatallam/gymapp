@@ -2,10 +2,12 @@ import Image from 'next/image'
 import { useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import exerciseCatalog from './exercise-catalog.json'
 import WorkoutHistory from './WorkoutHistory'
+import ExploreRoutines from './ExploreRoutines'
+import LotusAssistant, { LotusPromptLauncher } from './LotusAssistant'
 import { SIGNED_OUT_EVENT } from './SignInPage'
 import { logWorkout } from '@/app/(frontend)/workout-actions'
 
-type Exercise = { name: string; image: string; referenceImage?: string; sets: number; reps: string; kg: number; equipment: string; muscle: string }
+export type Exercise = { name: string; image: string; referenceImage?: string; sets: number; reps: string; kg: number; equipment: string; muscle: string; prescription?: string }
 const exerciseDefaults: Exercise[] = [
   { name: 'Bench Press (Barbell)', image: 'bench', sets: 3, reps: '8–10', kg: 80, equipment: 'Barbell', muscle: 'Chest' },
   { name: 'Bench Press (Dumbbell)', image: '', sets: 3, reps: '10', kg: 0, equipment: 'Dumbbell', muscle: 'Chest' },
@@ -37,11 +39,11 @@ function planLift(exercise: Exercise, fromTemplate = false): Lift {
     rows: fromTemplate
       ? Array.from({ length: exercise.sets }, () => newSet(exercise.kg > 0 ? String(exercise.kg) : '', exercise.reps))
       : [newSet()],
-    notes: [],
+    notes: fromTemplate && exercise.prescription ? [{ id: crypto.randomUUID(), text: exercise.prescription }] : [],
     repMode: fromTemplate && /[–-]/.test(exercise.reps) ? 'range' : 'reps',
   }
 }
-const [bench, , , , , deadlift, , squat, pushUps, dumbbellRow] = exerciseDefaults
+const [, , , , , , , squat, pushUps] = exerciseDefaults
 const defaultsByName = new Map(exerciseDefaults.map((item) => [item.name, item]))
 defaultsByName.set('Squat (Barbell)', squat)
 defaultsByName.set('Push Up', pushUps)
@@ -49,11 +51,6 @@ const library: Exercise[] = exerciseCatalog.map(([name, muscle, equipment, slug]
   const defaults = defaultsByName.get(name)
   return { name, muscle, equipment, image: defaults?.image ?? '', referenceImage: `exercise-catalog/${slug}.webp`, sets: defaults?.sets ?? 3, reps: defaults?.reps ?? '10', kg: defaults?.kg ?? 0 }
 })
-const routines = [
-  { name: 'Full Body', exercises: [squat, pushUps, dumbbellRow] },
-  { name: 'Upper Body', exercises: [bench, dumbbellRow, pushUps] },
-  { name: 'Lower Body', exercises: [squat, deadlift] },
-]
 const exerciseFilters = [
   { key: 'equipment', label: 'Equipment', all: 'All Equipment' },
   { key: 'muscle', label: 'Muscle Group', all: 'All Muscles' },
@@ -106,7 +103,7 @@ const popularExercises = new Set(library.slice(0, 20))
 const exerciseFocus = 'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current'
 const filterAccent = 'border-[#def99a] bg-[#c9eb7d] text-[#19220f]'
 const exerciseMuted = 'text-[#e4e5d1]'
-type RoutineMode = 'library' | 'routines'
+type RoutineMode = 'library' | 'routines' | 'lotus'
 const glass = 'rounded-2xl border border-[#f3efce39] bg-[#dcdba626] shadow-[inset_0_1px_0_#fff1]'
 const pale = 'min-h-11 rounded-2xl border border-[#def99a] bg-[#c9eb7d] px-3 font-extrabold text-[#19220f] hover:bg-[#def6a4] disabled:cursor-not-allowed disabled:bg-[#a6b876]'
 const field = 'min-h-11 w-full rounded-xl border border-[#f3efce39] bg-[#222919] px-3 text-sm text-[#f4f1df]'
@@ -126,7 +123,10 @@ export function useWorkoutPlanner() {
   function save(plan: DayPlan) {
     setPlans((current) => ({ ...current, [keyFor(date)]: plan }))
   }
-  return { date, setDate, plans, save }
+  function saveForKey(dayKey: string, plan: DayPlan) {
+    setPlans((current) => ({ ...current, [dayKey]: plan }))
+  }
+  return { date, setDate, plans, save, saveForKey }
 }
 
 type IconName = 'plus' | 'dots' | 'lift' | 'search' | 'info' | 'check' | 'close' | 'history' | 'note' | 'chevron' | 'options'
@@ -482,7 +482,7 @@ export default function WorkoutPlanner({ heading, planner, logoRef, logoInFlight
   logoInFlight: boolean
   onInterruptFlight: () => void
 }) {
-  const { date, setDate, plans, save } = planner
+  const { date, setDate, plans, save, saveForKey } = planner
   const [mode, setMode] = useState<'week' | 'day' | 'history' | RoutineMode>('week')
   const [draftPlan, setDraftPlan] = useState<DayPlan>(emptyPlan)
   const { title, lifts } = draftPlan
@@ -510,7 +510,7 @@ export default function WorkoutPlanner({ heading, planner, logoRef, logoInFlight
       if (returnFocus.current === 'library' || returnFocus.current === 'routines') routineButtons.current[returnFocus.current]?.focus({ preventScroll: true })
       else heading.current?.focus({ preventScroll: true })
     }
-    if (mode === 'routines' || mode === 'library' || mode === 'history') heading.current?.focus({ preventScroll: true })
+    if (mode === 'routines' || mode === 'library' || mode === 'history' || mode === 'lotus') heading.current?.focus({ preventScroll: true })
     if (mode === 'week' && returnFocus.current === 'day') weekButtons.current[keyFor(date)]?.focus()
     returnFocus.current = null
   }, [mode, date, heading])
@@ -586,13 +586,34 @@ export default function WorkoutPlanner({ heading, planner, logoRef, logoInFlight
     }
   }
 
+  const currentDayKey = keyFor(date)
+  const weekDays = Array.from({ length: 7 }, (_, i) => {
+    const d = shift(monday, i)
+    return { key: keyFor(d), label: weekday.format(d) }
+  })
+  const weekPlans = weekDays.map(({ key, label }) => {
+    const plan = key === currentDayKey ? draftPlan : (plans[key] ?? emptyPlan)
+    return {
+      dayKey: key,
+      dayLabel: label,
+      title: plan.title,
+      exercises: plan.lifts.map((lift) => ({
+        name: lift.name,
+        muscle: lift.muscle,
+        sets: lift.rows.length,
+        reps: lift.rows[0]?.reps || lift.reps,
+        kg: Number(lift.rows[0]?.kg) || lift.kg,
+      })),
+    }
+  })
+
   return (
-    <main ref={view} key={mode} data-exercise-picker={mode === 'library' ? '' : undefined} className={mode === 'library'
-      ? 'absolute inset-0 z-20 flex min-w-0 flex-col bg-[#10160f]/35 text-[#f4f1df] [color-scheme:dark]'
+    <main ref={view} key={mode} data-exercise-picker={mode === 'library' || mode === 'lotus' ? '' : undefined} className={mode === 'library' || mode === 'lotus'
+      ? `absolute inset-0 z-20 flex min-w-0 flex-col text-[#f4f1df] [color-scheme:dark] ${mode === 'lotus' ? 'bg-[linear-gradient(180deg,#161e13f0,#0d120bf8)] backdrop-blur-md' : 'bg-[#10160f]/35'}`
       : `pb-4 ${mode === 'week' ? '' : 'px-[1.3cqw] pt-[5cqw] motion-safe:animate-[dashboard-rise_480ms_ease-out_backwards]'}`}>
-      {mode !== 'library' && <header className={mode === 'week' ? 'flex items-center justify-between gap-3 px-1.5 pt-3 pb-4' : mode === 'day' ? 'grid grid-cols-[1fr_minmax(0,auto)_1fr] items-center gap-2' : 'flex items-center justify-between gap-2'}>
+      {mode !== 'library' && mode !== 'routines' && mode !== 'lotus' && <header className={mode === 'week' ? 'flex items-center justify-between gap-3 px-1.5 pt-3 pb-4' : mode === 'day' ? 'grid grid-cols-[1fr_minmax(0,auto)_1fr] items-center gap-2' : 'flex items-center justify-between gap-2'}>
         {mode === 'day' && <button type="button" className={`${glass} min-h-11 justify-self-start rounded-full! px-3 text-sm font-bold hover:bg-[#dcdba640]`} onClick={() => finishDay(false)}>Cancel</button>}
-        <h1 ref={heading} tabIndex={-1} className={`leading-tight font-extrabold tracking-tight ${mode === 'week' ? `ml-2 text-left text-xl ${logoInFlight ? 'invisible' : 'motion-safe:animate-[dashboard-rise_700ms_cubic-bezier(.22,.75,.23,1)_backwards]'}` : mode === 'day' ? 'text-center text-[clamp(1rem,5cqw,1.25rem)]' : 'text-[clamp(1.35rem,6.2cqw,1.75rem)]'}`}>{mode === 'routines' ? 'Explore Routines' : mode === 'history' ? (historyExercise ? 'Exercise History' : 'Workout History') : mode === 'day' ? (editingSavedPlan ? 'Edit Routine' : 'Create Routine') : 'Workout'}</h1>
+        <h1 ref={heading} tabIndex={-1} className={`leading-tight font-extrabold tracking-tight ${mode === 'week' ? `ml-2 text-left text-xl ${logoInFlight ? 'invisible' : 'motion-safe:animate-[dashboard-rise_700ms_cubic-bezier(.22,.75,.23,1)_backwards]'}` : mode === 'day' ? 'text-center text-[clamp(1rem,5cqw,1.25rem)]' : 'text-[clamp(1.35rem,6.2cqw,1.75rem)]'}`}>{mode === 'history' ? (historyExercise ? 'Exercise History' : 'Workout History') : mode === 'day' ? (editingSavedPlan ? 'Edit Routine' : 'Create Routine') : 'Workout'}</h1>
         {mode === 'day' && <button type="submit" form="day-routine" className={`${pale} min-w-16 justify-self-end rounded-full! text-sm`} disabled={!editingSavedPlan && !title.trim() && !lifts.length}>Save</button>}
         {mode === 'week' && <div className="grid size-[clamp(44px,14cqw,55px)] shrink-0 place-items-center">
           <Image
@@ -629,21 +650,48 @@ export default function WorkoutPlanner({ heading, planner, logoRef, logoInFlight
           backToDay('library')
         }} />
       ) : mode === 'routines' ? (
-        <div className="mt-5 grid gap-3">
-          <button type="button" className={`${glass} min-h-11 px-3 text-sm font-bold`} onClick={() => backToDay('routines')}>Back to {weekday.format(date)} workout</button>
-          {routines.map((routine) => (
-            <section key={routine.name} className={`${glass} grid gap-2 p-4`}>
-              <h2 className="font-extrabold">{routine.name}</h2>
-              <p className="text-sm text-[#ebe8d4]">{routine.exercises.map((item) => item.name).join(' · ')}</p>
-              <button type="button" aria-label={`Add ${routine.name} routine`} className={`${pale} justify-self-start text-sm`} onClick={() => {
-                const added = routine.exercises.map((item) => planLift(item, true))
-                updateLifts((items) => [...items, ...added])
-                setNotice(`${routine.name} added. Save to keep it for this day.`)
-                backToDay('routines')
-              }}>Add to workout</button>
-            </section>
-          ))}
-        </div>
+        <ExploreRoutines heading={heading} catalog={library} day={weekday.format(date)} onBack={() => backToDay('routines')}
+          onAdd={(name, exercises) => {
+            const added = exercises.map((exercise) => planLift(exercise, true))
+            setDraftPlan((current) => ({ title: current.title.trim() ? current.title : name, lifts: [...current.lifts, ...added] }))
+            setNotice(`${name} added. Save to keep it for this day.`)
+            backToDay('routines')
+          }} />
+      ) : mode === 'lotus' ? (
+        <LotusAssistant
+          heading={heading}
+          catalog={library}
+          currentDayKey={currentDayKey}
+          currentDayLabel={weekday.format(date)}
+          weekDays={weekDays}
+          weekPlans={weekPlans}
+          onSaveWorkout={(dayKey, routineTitle, exercises, mergeMode) => {
+            const added = exercises.map((exercise) => planLift(exercise, true))
+            const base = dayKey === currentDayKey ? draftPlan : (plans[dayKey] ?? emptyPlan)
+            const updated: DayPlan = {
+              title: mergeMode === 'replace' || !base.title.trim() ? routineTitle : base.title,
+              lifts: mergeMode === 'replace' ? added : [...base.lifts, ...added],
+            }
+            saveForKey(dayKey, updated)
+            if (dayKey === currentDayKey) {
+              setDraftPlan(updated)
+              setNotice(`Lotus updated your ${weekday.format(date)} routine.`)
+            }
+          }}
+          onRemoveExercise={(dayKey, exerciseName) => {
+            const base = dayKey === currentDayKey ? draftPlan : (plans[dayKey] ?? emptyPlan)
+            const updated: DayPlan = {
+              ...base,
+              lifts: base.lifts.filter((lift) => lift.name !== exerciseName),
+            }
+            saveForKey(dayKey, updated)
+            if (dayKey === currentDayKey) {
+              setDraftPlan(updated)
+              setNotice(`Lotus removed ${exerciseName}.`)
+            }
+          }}
+          onClose={() => backToDay('lotus')}
+        />
       ) : mode === 'history' ? (
         <div className="mt-4 grid gap-3">
           <button type="button" className={`${glass} min-h-11 justify-self-start px-3 text-sm font-bold`} onClick={() => {
@@ -682,8 +730,7 @@ export default function WorkoutPlanner({ heading, planner, logoRef, logoInFlight
               className={`${exerciseFocus} ${pale} flex min-h-12 items-center justify-center gap-2 text-sm`}>
               <Icon name="plus" size={20} /> Add exercise
             </button>
-            <button type="button" ref={(button) => { routineButtons.current.routines = button }} onClick={() => openRoutineView('routines')}
-              className={`${exerciseFocus} min-h-11 rounded-xl text-sm font-semibold text-[#e4e5d1] hover:bg-[#dcdba626]`}>Explore Routines</button>
+            <LotusPromptLauncher onOpen={() => openRoutineView('lotus')} />
             {lifts.length > 0 && <button type="submit" value="log" disabled={logPending} className={`${exerciseFocus} ${glass} flex min-h-11 items-center justify-center gap-2 text-sm font-bold hover:bg-[#dcdba640]`}><Icon name="check" size={18} /> {logPending ? 'Logging workout…' : 'Log workout'}</button>}
           </div>
         </form>

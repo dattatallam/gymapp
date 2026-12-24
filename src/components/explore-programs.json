@@ -1,0 +1,1343 @@
+[
+  {
+    "id": "APP-02",
+    "name": "Start Strong PPL",
+    "levels": ["Beginner"],
+    "gear": "Gym",
+    "goal": "Muscle and strength",
+    "duration": "40-55 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Rack, barbell, plates, bench, dumbbells; cable/machines optional",
+    "recovery": ["Tue", "Thu", "Sat", "Sun"],
+    "notes": "A low-volume split for learning technique. If gym attendance drops below three days, pick a full-body program.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Push", "moves": [
+          {"name": "Bench Press (Barbell)", "sets": 3, "target": "8-10", "rest": 120},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 2, "target": "8-12", "rest": 120},
+          {"name": "Lateral Raise (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Triceps Rope Pushdown", "sets": 2, "target": "10-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Wed", "name": "Pull", "moves": [
+          {"name": "Lat Pulldown (Cable)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 3, "target": "10-12 /side", "rest": 120},
+          {"name": "Rear Delt Reverse Fly (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Hammer Curl (Dumbbell)", "sets": 2, "target": "10-12", "rest": 75}
+        ]
+      },
+      {
+        "day": "Fri", "name": "Legs", "moves": [
+          {"name": "Squat (Barbell)", "sets": 3, "target": "8-10", "rest": 120},
+          {"name": "Romanian Deadlift (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Split Squat (Dumbbell)", "sets": 2, "target": "8-10 /side", "rest": 120},
+          {"name": "Standing Calf Raise (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Plank", "sets": 2, "target": "20-30 s", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-09",
+    "name": "Full Body Performance",
+    "levels": ["Intermediate"],
+    "gear": "Gym",
+    "goal": "Muscle and strength",
+    "duration": "45-60 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Rack, barbell, plates, bench, dumbbells; cable/machines optional",
+    "recovery": ["Tue", "Thu", "Sat", "Sun"],
+    "notes": "Choose loads with controlled technique and 2-3 repetitions left. See the progression and equipment rules.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Squat emphasis", "moves": [
+          {"name": "Squat (Barbell)", "sets": 3, "target": "5-8", "rest": 120},
+          {"name": "Bench Press (Dumbbell)", "sets": 3, "target": "8-10", "rest": 120},
+          {"name": "Seated Cable Row - V Grip (Cable)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Romanian Deadlift (Dumbbell)", "sets": 2, "target": "10-12", "rest": 120},
+          {"name": "Lateral Raise (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Plank", "sets": 2, "target": "30-45 s", "rest": 60}
+        ]
+      },
+      {
+        "day": "Wed", "name": "Pull emphasis", "moves": [
+          {"name": "Deadlift (Barbell)", "sets": 3, "target": "4-6", "rest": 150},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 3, "target": "8-10", "rest": 120},
+          {"name": "Lat Pulldown (Cable)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Split Squat (Dumbbell)", "sets": 3, "target": "8-10 /side", "rest": 120},
+          {"name": "Hammer Curl (Dumbbell)", "sets": 2, "target": "10-12", "rest": 75}
+        ]
+      },
+      {
+        "day": "Fri", "name": "Press emphasis", "moves": [
+          {"name": "Bench Press (Barbell)", "sets": 3, "target": "5-8", "rest": 120},
+          {"name": "Leg Press (Machine)", "sets": 3, "target": "10-12", "rest": 120},
+          {"name": "Bent Over Row (Barbell)", "sets": 3, "target": "8-10", "rest": 120},
+          {"name": "Lying Leg Curl (Machine)", "sets": 2, "target": "10-15", "rest": 75},
+          {"name": "Triceps Rope Pushdown", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Standing Calf Raise (Machine)", "sets": 2, "target": "12-15", "rest": 75}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-13",
+    "name": "SBD Strength Base",
+    "levels": ["Intermediate"],
+    "gear": "Gym",
+    "goal": "Powerlifting",
+    "duration": "45-65 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Rack, barbell, plates, bench, dumbbells",
+    "recovery": ["Tue", "Thu", "Sat", "Sun"],
+    "notes": "Use rack safeties, controlled reps, and sufficient rest (2.5-4 min if needed). No peaking or one-rep-max testing.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Squat priority", "moves": [
+          {"name": "Squat (Barbell)", "sets": 4, "target": "4-6", "rest": 150},
+          {"name": "Bench Press (Barbell)", "sets": 3, "target": "6-8", "rest": 120},
+          {"name": "Romanian Deadlift (Barbell)", "sets": 2, "target": "8-10", "rest": 120},
+          {"name": "Plank", "sets": 3, "target": "30-45 s", "rest": 60}
+        ]
+      },
+      {
+        "day": "Wed", "name": "Bench priority", "moves": [
+          {"name": "Bench Press (Barbell)", "sets": 4, "target": "4-6", "rest": 150},
+          {"name": "Bent Over Row (Barbell)", "sets": 3, "target": "6-10", "rest": 120},
+          {"name": "Overhead Press (Barbell)", "sets": 2, "target": "6-8", "rest": 120},
+          {"name": "Split Squat (Dumbbell)", "sets": 2, "target": "8-10 /side", "rest": 120}
+        ]
+      },
+      {
+        "day": "Fri", "name": "Deadlift priority", "moves": [
+          {"name": "Deadlift (Barbell)", "sets": 3, "target": "3-5", "rest": 150},
+          {"name": "Pause Squat (Barbell)", "sets": 3, "target": "4-6", "rest": 150},
+          {"name": "Bench Press - Close Grip (Barbell)", "sets": 3, "target": "6-8", "rest": 120},
+          {"name": "Bent Over Row (Dumbbell)", "sets": 2, "target": "8-12", "rest": 120}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-27",
+    "name": "Boxing Foundations - Non-contact",
+    "levels": ["Beginner"],
+    "gear": "Boxing",
+    "goal": "Skill and cardiovascular conditioning",
+    "duration": "25-40 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Open floor; optional rope, gloves and coach-approved bag",
+    "recovery": ["Tue", "Thu", "Fri", "Sun"],
+    "notes": "Four-week boxing progression Week 1: Use the listed easy round durations; reduce the round count if new to exercise. Week 2: Repeat with cleaner, more relaxed movement; do not increase intensity. Week 3: If comfortable and recovered, extend each 90-second shadowboxing round to 120 seconds, keeping 60-second recovery. Week 4: Reduce round count by about one-third and practice easy technique. Non-contact shadowboxing only. Stay relaxed, maintain space, and seek coaching before bag work or partner training. No sparring. Log Boxing in rounds and seconds.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Stance + balance", "moves": [
+          {"name": "Walking", "sets": 1, "target": "5 min", "rest": null},
+          {"name": "Boxing", "sets": 3, "target": "1 min", "rest": 60, "note": "Stance and relaxed guard"},
+          {"name": "Boxing", "sets": 3, "target": "90 s", "rest": 60, "note": "Easy shadowboxing - basic straight punches"},
+          {"name": "Squat (Bodyweight)", "sets": 2, "target": "10-12", "rest": 60},
+          {"name": "Plank", "sets": 2, "target": "20-30 s", "rest": 60},
+          {"name": "Stretching", "sets": 1, "target": "5 min", "rest": null}
+        ]
+      },
+      {
+        "day": "Wed", "name": "Footwork + movement", "moves": [
+          {"name": "Walking", "sets": 1, "target": "5 min", "rest": null},
+          {"name": "Boxing", "sets": 3, "target": "1 min", "rest": 60, "note": "Forward/back and lateral steps"},
+          {"name": "Boxing", "sets": 4, "target": "90 s", "rest": 60, "note": "Light shadowboxing with footwork"},
+          {"name": "Glute Bridge", "sets": 2, "target": "12-15", "rest": 60},
+          {"name": "Bird Dog", "sets": 2, "target": "8 /side", "rest": 60},
+          {"name": "Stretching", "sets": 1, "target": "5 min", "rest": null}
+        ]
+      },
+      {
+        "day": "Sat", "name": "Technique + easy conditioning", "moves": [
+          {"name": "Walking", "sets": 1, "target": "5 min", "rest": null},
+          {"name": "Boxing", "sets": 2, "target": "1 min", "rest": 60, "note": "Slow movement rehearsal"},
+          {"name": "Boxing", "sets": 5, "target": "90 s", "rest": 60, "note": "Easy controlled shadowboxing rounds"},
+          {"name": "Kneeling Push Up", "sets": 2, "target": "8-12", "rest": 60},
+          {"name": "Side Plank", "sets": 2, "target": "20-30 s /side", "rest": 60},
+          {"name": "Stretching", "sets": 1, "target": "5 min", "rest": null}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-28",
+    "name": "Calisthenics Strength Foundations",
+    "levels": ["Beginner", "Intermediate"],
+    "gear": "Calisthenics",
+    "goal": "Bodyweight strength and skill",
+    "duration": "35-50 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Rated pull-up bar, rated low bar; resistance band or assisted machine optional; mat",
+    "recovery": ["Wed", "Fri", "Sun"],
+    "notes": "Use assisted pull-ups (band or machine) when strict reps are not available. Do not use doors/chairs as anchors. Stop before form breaks; progress to skill work only after solid strength foundations.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Upper push + pull", "moves": [
+          {"name": "Pull Up (Band)", "sets": 3, "target": "4-8", "rest": 120},
+          {"name": "Push Up", "sets": 3, "target": "6-12", "rest": 60},
+          {"name": "Inverted Row", "sets": 3, "target": "6-10", "rest": 120},
+          {"name": "Pike Pushup", "sets": 2, "target": "5-8", "rest": 60},
+          {"name": "Plank", "sets": 2, "target": "30 s", "rest": 60}
+        ]
+      },
+      {
+        "day": "Tue", "name": "Legs + trunk", "moves": [
+          {"name": "Squat (Bodyweight)", "sets": 3, "target": "12-15", "rest": 60},
+          {"name": "Reverse Lunge", "sets": 3, "target": "8-12 /side", "rest": 60},
+          {"name": "Single Leg Glute Bridge", "sets": 3, "target": "10-12 /side", "rest": 60},
+          {"name": "Single Leg Standing Calf Raise", "sets": 3, "target": "12-15 /side", "rest": 60},
+          {"name": "Reverse Crunch", "sets": 2, "target": "10-15", "rest": 60}
+        ]
+      },
+      {
+        "day": "Thu", "name": "Upper skills", "moves": [
+          {"name": "Scapular Pull Ups", "sets": 3, "target": "5-8", "rest": 75},
+          {"name": "Pull Up (Band)", "sets": 3, "target": "4-8", "rest": 120},
+          {"name": "Push Up - Close Grip", "sets": 3, "target": "6-10", "rest": 60},
+          {"name": "Inverted Row", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Dead Hang", "sets": 2, "target": "15-30 s", "rest": 60},
+          {"name": "Hanging Knee Raise", "sets": 2, "target": "6-10", "rest": 75}
+        ]
+      },
+      {
+        "day": "Sat", "name": "Full body control", "moves": [
+          {"name": "Pull Up", "sets": 2, "target": "3-6", "rest": 150},
+          {"name": "Push Up", "sets": 3, "target": "8-12", "rest": 60},
+          {"name": "Squat (Bodyweight)", "sets": 3, "target": "12-15", "rest": 60},
+          {"name": "Single Leg Glute Bridge", "sets": 2, "target": "10-12 /side", "rest": 60},
+          {"name": "Side Plank", "sets": 2, "target": "25-40 s /side", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-01",
+    "name": "Foundation Strength A/B",
+    "levels": ["Beginner"],
+    "gear": "Gym",
+    "goal": "General strength",
+    "duration": "35-50 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Rack, barbell, plates, bench, dumbbells",
+    "recovery": ["Tue", "Wed", "Fri", "Sat", "Sun"],
+    "notes": "Two days are sufficient to begin. Use the rack safeties for squats and bench presses.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Full body A", "moves": [
+          {"name": "Squat (Barbell)", "sets": 3, "target": "6-8", "rest": 120},
+          {"name": "Bench Press (Barbell)", "sets": 3, "target": "6-8", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 3, "target": "8-12 /side", "rest": 120},
+          {"name": "Romanian Deadlift (Barbell)", "sets": 2, "target": "8-10", "rest": 120},
+          {"name": "Plank", "sets": 2, "target": "20-30 s", "rest": 60}
+        ]
+      },
+      {
+        "day": "Thu", "name": "Full body B", "moves": [
+          {"name": "Deadlift (Barbell)", "sets": 2, "target": "5-6", "rest": 150},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 3, "target": "8-10", "rest": 120},
+          {"name": "Goblet Squat", "sets": 3, "target": "10-12", "rest": 120},
+          {"name": "Bent Over Row (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Standing Calf Raise", "sets": 2, "target": "12-15", "rest": 60},
+          {"name": "Side Plank", "sets": 2, "target": "20-30 s /side", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-03",
+    "name": "Upper / Lower Essentials",
+    "levels": ["Beginner"],
+    "gear": "Gym",
+    "goal": "Muscle and strength",
+    "duration": "35-50 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Rack, barbell, plates, bench, dumbbells; cable optional",
+    "recovery": ["Wed", "Fri", "Sun"],
+    "notes": "Choose loads with controlled technique and 2-3 repetitions left. See the progression and equipment rules.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Upper A", "moves": [
+          {"name": "Bench Press (Barbell)", "sets": 3, "target": "8-10", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 3, "target": "8-12 /side", "rest": 120},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 2, "target": "8-12", "rest": 120},
+          {"name": "Bicep Curl (Dumbbell)", "sets": 2, "target": "10-12", "rest": 75}
+        ]
+      },
+      {
+        "day": "Tue", "name": "Lower A", "moves": [
+          {"name": "Squat (Barbell)", "sets": 3, "target": "8-10", "rest": 120},
+          {"name": "Romanian Deadlift (Barbell)", "sets": 2, "target": "8-10", "rest": 120},
+          {"name": "Standing Calf Raise (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Plank", "sets": 2, "target": "20-30 s", "rest": 60}
+        ]
+      },
+      {
+        "day": "Thu", "name": "Upper B", "moves": [
+          {"name": "Bench Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Lat Pulldown (Cable)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Lateral Raise (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Triceps Extension (Dumbbell)", "sets": 2, "target": "10-12", "rest": 75}
+        ]
+      },
+      {
+        "day": "Sat", "name": "Lower B", "moves": [
+          {"name": "Goblet Squat", "sets": 3, "target": "10-12", "rest": 120},
+          {"name": "Reverse Lunge (Dumbbell)", "sets": 2, "target": "8-10 /side", "rest": 120},
+          {"name": "Hip Thrust (Barbell)", "sets": 2, "target": "10-12", "rest": 120},
+          {"name": "Single Leg Standing Calf Raise", "sets": 2, "target": "12-15 /side", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-04",
+    "name": "Barbell Basics 3-Day",
+    "levels": ["Beginner"],
+    "gear": "Gym",
+    "goal": "Strength",
+    "duration": "40-55 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Rack, barbell, plates, bench, dumbbells",
+    "recovery": ["Tue", "Thu", "Sat", "Sun"],
+    "notes": "No max testing. Start at a manageable training weight and use safety pins or a qualified spotter.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Squat + press", "moves": [
+          {"name": "Squat (Barbell)", "sets": 3, "target": "5", "rest": 150},
+          {"name": "Bench Press (Barbell)", "sets": 3, "target": "5", "rest": 150},
+          {"name": "Bent Over Row (Barbell)", "sets": 3, "target": "6-8", "rest": 120},
+          {"name": "Plank", "sets": 2, "target": "20-30 s", "rest": 60}
+        ]
+      },
+      {
+        "day": "Wed", "name": "Hinge + overhead", "moves": [
+          {"name": "Deadlift (Barbell)", "sets": 2, "target": "5", "rest": 150},
+          {"name": "Overhead Press (Barbell)", "sets": 3, "target": "5", "rest": 150},
+          {"name": "Goblet Squat", "sets": 2, "target": "8-10", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 2, "target": "8-10 /side", "rest": 120}
+        ]
+      },
+      {
+        "day": "Fri", "name": "Squat + bench", "moves": [
+          {"name": "Squat (Barbell)", "sets": 3, "target": "5", "rest": 150},
+          {"name": "Bench Press (Barbell)", "sets": 3, "target": "5", "rest": 150},
+          {"name": "Romanian Deadlift (Barbell)", "sets": 2, "target": "8-10", "rest": 120},
+          {"name": "Bent Over Row (Barbell)", "sets": 2, "target": "8-10", "rest": 120},
+          {"name": "Side Plank", "sets": 2, "target": "20-30 s /side", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-05",
+    "name": "Dumbbell Home Foundation",
+    "levels": ["Beginner"],
+    "gear": "Dumbbells",
+    "goal": "General strength",
+    "duration": "30-40 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Pair of dumbbells; floor mat",
+    "recovery": ["Tue", "Thu", "Sat", "Sun"],
+    "notes": "Choose loads with controlled technique and 2-3 repetitions left. See the progression and equipment rules.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Full body A", "moves": [
+          {"name": "Goblet Squat", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Floor Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Bent Over Row (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Glute Bridge", "sets": 2, "target": "12-15", "rest": 60},
+          {"name": "Plank", "sets": 2, "target": "20-30 s", "rest": 60}
+        ]
+      },
+      {
+        "day": "Wed", "name": "Full body B", "moves": [
+          {"name": "Romanian Deadlift (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 2, "target": "8-12", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 3, "target": "8-12 /side", "rest": 120},
+          {"name": "Reverse Lunge", "sets": 2, "target": "8-10 /side", "rest": 60},
+          {"name": "Standing Calf Raise", "sets": 2, "target": "12-15", "rest": 60}
+        ]
+      },
+      {
+        "day": "Fri", "name": "Full body C", "moves": [
+          {"name": "Squat (Dumbbell)", "sets": 3, "target": "10-12", "rest": 120},
+          {"name": "Floor Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Bent Over Row (Dumbbell)", "sets": 2, "target": "10-12", "rest": 120},
+          {"name": "Reverse Lunge (Dumbbell)", "sets": 2, "target": "8-10 /side", "rest": 120},
+          {"name": "Side Plank", "sets": 2, "target": "20-30 s /side", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-06",
+    "name": "Dumbbell Upper / Lower Starter",
+    "levels": ["Beginner"],
+    "gear": "Dumbbells",
+    "goal": "Muscle gain",
+    "duration": "30-45 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Pair of dumbbells; floor mat",
+    "recovery": ["Wed", "Fri", "Sun"],
+    "notes": "Choose loads with controlled technique and 2-3 repetitions left. See the progression and equipment rules.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Upper A", "moves": [
+          {"name": "Floor Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 3, "target": "8-12 /side", "rest": 120},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 2, "target": "8-12", "rest": 120},
+          {"name": "Bicep Curl (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Tue", "name": "Lower A", "moves": [
+          {"name": "Goblet Squat", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Romanian Deadlift (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Standing Calf Raise", "sets": 2, "target": "12-15", "rest": 60},
+          {"name": "Plank", "sets": 2, "target": "20-30 s", "rest": 60}
+        ]
+      },
+      {
+        "day": "Thu", "name": "Upper B", "moves": [
+          {"name": "Floor Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Bent Over Row (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Lateral Raise (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Triceps Extension (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Sat", "name": "Lower B", "moves": [
+          {"name": "Split Squat (Dumbbell)", "sets": 3, "target": "8-10 /side", "rest": 120},
+          {"name": "Reverse Lunge (Dumbbell)", "sets": 2, "target": "8-10 /side", "rest": 120},
+          {"name": "Glute Bridge", "sets": 3, "target": "12-15", "rest": 60},
+          {"name": "Side Plank", "sets": 2, "target": "20-30 s /side", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-07",
+    "name": "Dumbbell Push Pull Legs Starter",
+    "levels": ["Beginner"],
+    "gear": "Dumbbells",
+    "goal": "Muscle gain",
+    "duration": "30-45 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Pair of dumbbells; floor mat",
+    "recovery": ["Tue", "Thu", "Sat", "Sun"],
+    "notes": "Choose loads with controlled technique and 2-3 repetitions left. See the progression and equipment rules.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Push", "moves": [
+          {"name": "Floor Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Lateral Raise (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Triceps Extension (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Wed", "name": "Pull", "moves": [
+          {"name": "Bent Over Row (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 2, "target": "10-12 /side", "rest": 120},
+          {"name": "Rear Delt Reverse Fly (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Hammer Curl (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75},
+          {"name": "Shrug (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Fri", "name": "Legs", "moves": [
+          {"name": "Goblet Squat", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Romanian Deadlift (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Split Squat (Dumbbell)", "sets": 2, "target": "8-10 /side", "rest": 120},
+          {"name": "Standing Calf Raise (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Reverse Crunch", "sets": 2, "target": "10-15", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-08",
+    "name": "Bodyweight Foundation",
+    "levels": ["Beginner"],
+    "gear": "No training equipment",
+    "goal": "General fitness",
+    "duration": "20-35 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Floor mat optional; no training equipment",
+    "recovery": ["Tue", "Thu", "Sat", "Sun"],
+    "notes": "Regress push-ups to kneeling if needed. Equipment-free sessions cannot reproduce loaded rows or vertical pulls; no unstable furniture.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Full body A", "moves": [
+          {"name": "Squat (Bodyweight)", "sets": 3, "target": "8-12", "rest": 60},
+          {"name": "Kneeling Push Up", "sets": 3, "target": "6-10", "rest": 60},
+          {"name": "Glute Bridge", "sets": 2, "target": "10-15", "rest": 60},
+          {"name": "Bird Dog", "sets": 2, "target": "6-8 /side", "rest": 60},
+          {"name": "Plank", "sets": 2, "target": "15-30 s", "rest": 60}
+        ]
+      },
+      {
+        "day": "Wed", "name": "Full body B", "moves": [
+          {"name": "Reverse Lunge", "sets": 2, "target": "6-10 /side", "rest": 60},
+          {"name": "Push Up", "sets": 2, "target": "5-8", "rest": 60},
+          {"name": "Standing Calf Raise", "sets": 2, "target": "12-15", "rest": 60},
+          {"name": "Superman", "sets": 2, "target": "8-10", "rest": 60},
+          {"name": "Side Plank", "sets": 2, "target": "15-25 s /side", "rest": 60}
+        ]
+      },
+      {
+        "day": "Fri", "name": "Full body C", "moves": [
+          {"name": "Squat (Bodyweight)", "sets": 3, "target": "10-15", "rest": 60},
+          {"name": "Kneeling Push Up", "sets": 3, "target": "8-12", "rest": 60},
+          {"name": "Single Leg Glute Bridge", "sets": 2, "target": "8-10 /side", "rest": 60},
+          {"name": "Bird Dog", "sets": 2, "target": "8 /side", "rest": 60},
+          {"name": "Plank", "sets": 2, "target": "20-30 s", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-10",
+    "name": "Upper Lower Build",
+    "levels": ["Intermediate"],
+    "gear": "Gym",
+    "goal": "Muscle gain",
+    "duration": "45-65 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Rack, barbell, plates, bench, dumbbells; cable/machines optional",
+    "recovery": ["Wed", "Fri", "Sun"],
+    "notes": "Choose loads with controlled technique and 2-3 repetitions left. See the progression and equipment rules.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Upper A", "moves": [
+          {"name": "Bench Press (Barbell)", "sets": 3, "target": "6-8", "rest": 120},
+          {"name": "Bent Over Row (Barbell)", "sets": 3, "target": "6-10", "rest": 120},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 3, "target": "8-10", "rest": 120},
+          {"name": "Lat Pulldown (Cable)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Lateral Raise (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Tue", "name": "Lower A", "moves": [
+          {"name": "Squat (Barbell)", "sets": 3, "target": "6-8", "rest": 120},
+          {"name": "Romanian Deadlift (Barbell)", "sets": 3, "target": "8-10", "rest": 120},
+          {"name": "Split Squat (Dumbbell)", "sets": 2, "target": "8-12 /side", "rest": 120},
+          {"name": "Standing Calf Raise (Machine)", "sets": 3, "target": "12-15", "rest": 75},
+          {"name": "Plank", "sets": 2, "target": "30-45 s", "rest": 60}
+        ]
+      },
+      {
+        "day": "Thu", "name": "Upper B", "moves": [
+          {"name": "Incline Bench Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Seated Cable Row - V Grip (Cable)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 2, "target": "10-12", "rest": 120},
+          {"name": "Rear Delt Reverse Fly (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Bicep Curl (Barbell)", "sets": 2, "target": "10-12", "rest": 75},
+          {"name": "Triceps Rope Pushdown", "sets": 2, "target": "12-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Sat", "name": "Lower B", "moves": [
+          {"name": "Leg Press (Machine)", "sets": 3, "target": "10-12", "rest": 120},
+          {"name": "Hip Thrust (Barbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Lying Leg Curl (Machine)", "sets": 3, "target": "10-15", "rest": 75},
+          {"name": "Leg Extension (Machine)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Standing Calf Raise (Dumbbell)", "sets": 3, "target": "12-15", "rest": 75}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-11",
+    "name": "Five-Day Push Pull Legs + Upper Lower",
+    "levels": ["Intermediate"],
+    "gear": "Gym",
+    "goal": "Muscle gain",
+    "duration": "45-60 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Rack, barbell, plates, bench, dumbbells, lat and row access; machine options",
+    "recovery": ["Thu", "Sun"],
+    "notes": "Choose loads with controlled technique and 2-3 repetitions left. See the progression and equipment rules.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Push", "moves": [
+          {"name": "Bench Press (Barbell)", "sets": 3, "target": "6-10", "rest": 120},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Lateral Raise (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Triceps Rope Pushdown", "sets": 2, "target": "10-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Tue", "name": "Pull", "moves": [
+          {"name": "Bent Over Row (Barbell)", "sets": 3, "target": "6-10", "rest": 120},
+          {"name": "Lat Pulldown (Cable)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Rear Delt Reverse Fly (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Hammer Curl (Dumbbell)", "sets": 2, "target": "10-12", "rest": 75}
+        ]
+      },
+      {
+        "day": "Wed", "name": "Legs", "moves": [
+          {"name": "Squat (Barbell)", "sets": 3, "target": "6-8", "rest": 120},
+          {"name": "Romanian Deadlift (Barbell)", "sets": 3, "target": "8-10", "rest": 120},
+          {"name": "Standing Calf Raise (Dumbbell)", "sets": 3, "target": "12-15", "rest": 75},
+          {"name": "Plank", "sets": 2, "target": "30-45 s", "rest": 60}
+        ]
+      },
+      {
+        "day": "Fri", "name": "Upper", "moves": [
+          {"name": "Incline Bench Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 3, "target": "8-12 /side", "rest": 120},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 2, "target": "8-12", "rest": 120},
+          {"name": "Bicep Curl (Dumbbell)", "sets": 2, "target": "10-12", "rest": 75},
+          {"name": "Skullcrusher (Dumbbell)", "sets": 2, "target": "10-12", "rest": 75}
+        ]
+      },
+      {
+        "day": "Sat", "name": "Lower", "moves": [
+          {"name": "Leg Press (Machine)", "sets": 3, "target": "10-12", "rest": 120},
+          {"name": "Hip Thrust (Barbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Split Squat (Dumbbell)", "sets": 2, "target": "8-10 /side", "rest": 120},
+          {"name": "Lying Leg Curl (Machine)", "sets": 2, "target": "10-15", "rest": 75}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-12",
+    "name": "Power + Muscle 4-Day",
+    "levels": ["Intermediate"],
+    "gear": "Gym",
+    "goal": "Powerbuilding",
+    "duration": "50-65 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Rack, barbell, plates, bench, dumbbells; cable optional",
+    "recovery": ["Wed", "Fri", "Sun"],
+    "notes": "Strength sets should remain technically sound, not maximal. Assisted pulls can replace pull-ups.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Upper strength", "moves": [
+          {"name": "Bench Press (Barbell)", "sets": 3, "target": "4-6", "rest": 150},
+          {"name": "Bent Over Row (Barbell)", "sets": 3, "target": "5-6", "rest": 150},
+          {"name": "Overhead Press (Barbell)", "sets": 2, "target": "5-8", "rest": 120},
+          {"name": "Pull Up", "sets": 2, "target": "5-8", "rest": 120}
+        ]
+      },
+      {
+        "day": "Tue", "name": "Lower strength", "moves": [
+          {"name": "Squat (Barbell)", "sets": 3, "target": "4-6", "rest": 150},
+          {"name": "Deadlift (Barbell)", "sets": 2, "target": "4-5", "rest": 150},
+          {"name": "Romanian Deadlift (Barbell)", "sets": 2, "target": "6-8", "rest": 120},
+          {"name": "Plank", "sets": 3, "target": "30-45 s", "rest": 60}
+        ]
+      },
+      {
+        "day": "Thu", "name": "Upper muscle", "moves": [
+          {"name": "Incline Bench Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Seated Cable Row - V Grip (Cable)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Lateral Raise (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Hammer Curl (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75},
+          {"name": "Triceps Extension (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Sat", "name": "Lower muscle", "moves": [
+          {"name": "Leg Press (Machine)", "sets": 3, "target": "10-15", "rest": 120},
+          {"name": "Hip Thrust (Barbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Split Squat (Dumbbell)", "sets": 2, "target": "10-12 /side", "rest": 120},
+          {"name": "Lying Leg Curl (Machine)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Standing Calf Raise (Dumbbell)", "sets": 3, "target": "12-15", "rest": 75}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-14",
+    "name": "Dumbbell Total Body Build",
+    "levels": ["Intermediate"],
+    "gear": "Dumbbells",
+    "goal": "Muscle gain",
+    "duration": "40-55 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Adjustable dumbbells, optional stable platform; floor mat",
+    "recovery": ["Tue", "Thu", "Sat", "Sun"],
+    "notes": "Choose loads with controlled technique and 2-3 repetitions left. See the progression and equipment rules.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Full A", "moves": [
+          {"name": "Goblet Squat", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Floor Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 3, "target": "8-12 /side", "rest": 120},
+          {"name": "Romanian Deadlift (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Lateral Raise (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Wed", "name": "Full B", "moves": [
+          {"name": "Split Squat (Dumbbell)", "sets": 3, "target": "8-12 /side", "rest": 120},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Bent Over Row (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Single Leg Glute Bridge", "sets": 2, "target": "10-15 /side", "rest": 60},
+          {"name": "Hammer Curl (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75},
+          {"name": "Plank", "sets": 2, "target": "30-45 s", "rest": 60}
+        ]
+      },
+      {
+        "day": "Fri", "name": "Full C", "moves": [
+          {"name": "Squat (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Floor Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Single Leg Romanian Deadlift (Dumbbell)", "sets": 3, "target": "8-10 /side", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 3, "target": "10-12 /side", "rest": 120},
+          {"name": "Triceps Extension (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75},
+          {"name": "Standing Calf Raise", "sets": 3, "target": "12-20", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-15",
+    "name": "Dumbbell Upper Lower Build",
+    "levels": ["Intermediate"],
+    "gear": "Dumbbells",
+    "goal": "Muscle gain",
+    "duration": "40-55 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Pair of adjustable dumbbells; floor mat",
+    "recovery": ["Wed", "Fri", "Sun"],
+    "notes": "Choose loads with controlled technique and 2-3 repetitions left. See the progression and equipment rules.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Upper A", "moves": [
+          {"name": "Floor Press (Dumbbell)", "sets": 4, "target": "6-10", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 3, "target": "8-12 /side", "rest": 120},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 3, "target": "8-10", "rest": 120},
+          {"name": "Hammer Curl (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75},
+          {"name": "Lateral Raise (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Tue", "name": "Lower A", "moves": [
+          {"name": "Goblet Squat", "sets": 4, "target": "8-12", "rest": 120},
+          {"name": "Romanian Deadlift (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Split Squat (Dumbbell)", "sets": 2, "target": "8-10 /side", "rest": 120},
+          {"name": "Standing Calf Raise (Dumbbell)", "sets": 2, "target": "12-20", "rest": 75}
+        ]
+      },
+      {
+        "day": "Thu", "name": "Upper B", "moves": [
+          {"name": "Floor Press (Dumbbell)", "sets": 3, "target": "10-12", "rest": 120},
+          {"name": "Bent Over Row (Dumbbell)", "sets": 4, "target": "8-12", "rest": 120},
+          {"name": "Rear Delt Reverse Fly (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Skullcrusher (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75},
+          {"name": "Bicep Curl (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Sat", "name": "Lower B", "moves": [
+          {"name": "Reverse Lunge (Dumbbell)", "sets": 3, "target": "8-12 /side", "rest": 120},
+          {"name": "Single Leg Romanian Deadlift (Dumbbell)", "sets": 3, "target": "8-10 /side", "rest": 120},
+          {"name": "Squat (Dumbbell)", "sets": 3, "target": "10-15", "rest": 120},
+          {"name": "Single Leg Standing Calf Raise", "sets": 2, "target": "12-15 /side", "rest": 60},
+          {"name": "Side Plank", "sets": 2, "target": "30-45 s /side", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-16",
+    "name": "Dumbbell PPL + Full Body",
+    "levels": ["Intermediate"],
+    "gear": "Dumbbells",
+    "goal": "Muscle and strength",
+    "duration": "35-55 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Adjustable dumbbells; floor mat",
+    "recovery": ["Wed", "Fri", "Sun"],
+    "notes": "Choose loads with controlled technique and 2-3 repetitions left. See the progression and equipment rules.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Push", "moves": [
+          {"name": "Floor Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Lateral Raise (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Triceps Extension (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Tue", "name": "Pull", "moves": [
+          {"name": "Bent Over Row (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 3, "target": "8-12 /side", "rest": 120},
+          {"name": "Shrug (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75},
+          {"name": "Hammer Curl (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Thu", "name": "Legs", "moves": [
+          {"name": "Goblet Squat", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Romanian Deadlift (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Split Squat (Dumbbell)", "sets": 3, "target": "8-10 /side", "rest": 120},
+          {"name": "Standing Calf Raise", "sets": 2, "target": "12-20", "rest": 60}
+        ]
+      },
+      {
+        "day": "Sat", "name": "Full body", "moves": [
+          {"name": "Squat (Dumbbell)", "sets": 3, "target": "10-12", "rest": 120},
+          {"name": "Floor Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 3, "target": "8-12 /side", "rest": 120},
+          {"name": "Reverse Lunge (Dumbbell)", "sets": 2, "target": "8-10 /side", "rest": 120},
+          {"name": "Plank", "sets": 2, "target": "30-45 s", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-17",
+    "name": "Bodyweight Conditioning Circuit",
+    "levels": ["Intermediate"],
+    "gear": "No training equipment",
+    "goal": "Conditioning",
+    "duration": "25-40 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Floor mat optional; no training equipment",
+    "recovery": ["Tue", "Thu", "Sat", "Sun"],
+    "notes": "Use the listed rests. For joint comfort replace jumping jacks with brisk walking. No loaded pulling without safe equipment.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Strength circuit", "moves": [
+          {"name": "Squat (Bodyweight)", "sets": 3, "target": "12-18", "rest": 60},
+          {"name": "Push Up", "sets": 3, "target": "6-12", "rest": 60},
+          {"name": "Reverse Lunge", "sets": 3, "target": "8-12 /side", "rest": 60},
+          {"name": "Glute Bridge", "sets": 3, "target": "15", "rest": 60},
+          {"name": "Bird Dog", "sets": 3, "target": "8-10 /side", "rest": 60},
+          {"name": "Plank", "sets": 3, "target": "30 s", "rest": 60}
+        ]
+      },
+      {
+        "day": "Wed", "name": "Low-impact conditioning", "moves": [
+          {"name": "Walking", "sets": 1, "target": "20-25 min", "rest": 60},
+          {"name": "Mountain Climber", "sets": 3, "target": "20 s", "rest": 60},
+          {"name": "Shoulder Taps", "sets": 3, "target": "20 s", "rest": 60},
+          {"name": "Jumping Jack", "sets": 3, "target": "30 s", "rest": 60},
+          {"name": "Stretching", "sets": 1, "target": "5 min", "rest": 60}
+        ]
+      },
+      {
+        "day": "Fri", "name": "Strength circuit B", "moves": [
+          {"name": "Lateral Lunge", "sets": 3, "target": "8-12 /side", "rest": 60},
+          {"name": "Push Up", "sets": 3, "target": "6-12", "rest": 60},
+          {"name": "Single Leg Glute Bridge", "sets": 3, "target": "10-12 /side", "rest": 60},
+          {"name": "Standing Calf Raise", "sets": 3, "target": "15-20", "rest": 60},
+          {"name": "Superman", "sets": 3, "target": "10-12", "rest": 60},
+          {"name": "Side Plank", "sets": 3, "target": "25-40 s /side", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-18",
+    "name": "Bodyweight Upper / Lower 4-Day",
+    "levels": ["Intermediate"],
+    "gear": "No training equipment",
+    "goal": "Strength endurance",
+    "duration": "25-40 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Floor mat optional; no training equipment",
+    "recovery": ["Wed", "Fri", "Sun"],
+    "notes": "Upper days focus on pushing, trunk control and posterior-chain endurance, not equivalent pulling strength. Add a certified band/anchor or choose calisthenics for rows and pulls.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Upper + trunk A", "moves": [
+          {"name": "Push Up", "sets": 4, "target": "8-12", "rest": 60},
+          {"name": "Pike Pushup", "sets": 3, "target": "6-10", "rest": 60},
+          {"name": "Bird Dog", "sets": 3, "target": "8-12 /side", "rest": 60},
+          {"name": "Plank", "sets": 3, "target": "30-45 s", "rest": 60}
+        ]
+      },
+      {
+        "day": "Tue", "name": "Lower A", "moves": [
+          {"name": "Squat (Bodyweight)", "sets": 4, "target": "12-18", "rest": 60},
+          {"name": "Reverse Lunge", "sets": 3, "target": "10-12 /side", "rest": 60},
+          {"name": "Single Leg Glute Bridge", "sets": 3, "target": "10-12 /side", "rest": 60},
+          {"name": "Single Leg Standing Calf Raise", "sets": 3, "target": "12-15 /side", "rest": 60}
+        ]
+      },
+      {
+        "day": "Thu", "name": "Upper + trunk B", "moves": [
+          {"name": "Push Up - Close Grip", "sets": 3, "target": "6-12", "rest": 60},
+          {"name": "Push Up", "sets": 3, "target": "8-12", "rest": 60},
+          {"name": "Superman", "sets": 3, "target": "10-15", "rest": 60},
+          {"name": "Shoulder Taps", "sets": 3, "target": "20-30 s", "rest": 60},
+          {"name": "Reverse Crunch", "sets": 3, "target": "12-15", "rest": 60}
+        ]
+      },
+      {
+        "day": "Sat", "name": "Lower B", "moves": [
+          {"name": "Lateral Lunge", "sets": 3, "target": "10-12 /side", "rest": 60},
+          {"name": "Walking Lunge", "sets": 3, "target": "10-12 /side", "rest": 60},
+          {"name": "Glute Bridge", "sets": 3, "target": "15-20", "rest": 60},
+          {"name": "Standing Calf Raise", "sets": 3, "target": "15-20", "rest": 60},
+          {"name": "Side Plank", "sets": 2, "target": "30-45 s /side", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-19",
+    "name": "Six-Day PPL Hypertrophy",
+    "levels": ["Advanced"],
+    "gear": "Gym",
+    "goal": "Muscle gain",
+    "duration": "45-65 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Full gym or rack, barbell, plates, bench, dumbbells, pull-up bar; machines optional",
+    "recovery": ["Sun"],
+    "notes": "Only for lifters already tolerating six sessions. Reduce to five days or fewer if recovery worsens.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Push A", "moves": [
+          {"name": "Bench Press (Barbell)", "sets": 3, "target": "5-8", "rest": 120},
+          {"name": "Incline Bench Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 2, "target": "8-10", "rest": 120},
+          {"name": "Lateral Raise (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Triceps Rope Pushdown", "sets": 2, "target": "12-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Tue", "name": "Pull A", "moves": [
+          {"name": "Pull Up", "sets": 3, "target": "6-10", "rest": 120},
+          {"name": "Bent Over Row (Barbell)", "sets": 3, "target": "6-10", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 2, "target": "10-12 /side", "rest": 120},
+          {"name": "Rear Delt Reverse Fly (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Bicep Curl (Barbell)", "sets": 2, "target": "10-12", "rest": 75}
+        ]
+      },
+      {
+        "day": "Wed", "name": "Legs A", "moves": [
+          {"name": "Squat (Barbell)", "sets": 4, "target": "5-8", "rest": 120},
+          {"name": "Romanian Deadlift (Barbell)", "sets": 3, "target": "6-10", "rest": 120},
+          {"name": "Split Squat (Dumbbell)", "sets": 2, "target": "8-12 /side", "rest": 120},
+          {"name": "Standing Calf Raise (Machine)", "sets": 3, "target": "12-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Thu", "name": "Push B", "moves": [
+          {"name": "Overhead Press (Barbell)", "sets": 3, "target": "5-8", "rest": 120},
+          {"name": "Bench Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Butterfly (Pec Deck)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Lateral Raise (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Skullcrusher (Dumbbell)", "sets": 2, "target": "10-12", "rest": 75}
+        ]
+      },
+      {
+        "day": "Fri", "name": "Pull B", "moves": [
+          {"name": "Lat Pulldown (Cable)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Seated Cable Row - V Grip (Cable)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Chest Supported Incline Row (Dumbbell)", "sets": 2, "target": "10-12", "rest": 120},
+          {"name": "Hammer Curl (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75},
+          {"name": "Face Pull", "sets": 2, "target": "12-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Sat", "name": "Legs B", "moves": [
+          {"name": "Leg Press (Machine)", "sets": 3, "target": "10-12", "rest": 120},
+          {"name": "Hip Thrust (Barbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Lying Leg Curl (Machine)", "sets": 3, "target": "10-15", "rest": 75},
+          {"name": "Standing Calf Raise (Dumbbell)", "sets": 3, "target": "12-20", "rest": 75},
+          {"name": "Reverse Crunch", "sets": 2, "target": "12-15", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-20",
+    "name": "Six-Day Strength + Muscle Waves",
+    "levels": ["Advanced"],
+    "gear": "Gym",
+    "goal": "Powerbuilding",
+    "duration": "45-65 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Rack, barbell, plates, bench, dumbbells, pull-up/pulldown access; machines optional",
+    "recovery": ["Sun"],
+    "notes": "Separate heavier lifts from lighter muscle sessions. Keep at least two reps in reserve on heavy lifts.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Upper strength", "moves": [
+          {"name": "Bench Press (Barbell)", "sets": 4, "target": "3-5", "rest": 150},
+          {"name": "Bent Over Row (Barbell)", "sets": 3, "target": "5-6", "rest": 150},
+          {"name": "Overhead Press (Barbell)", "sets": 2, "target": "5-6", "rest": 150},
+          {"name": "Pull Up", "sets": 2, "target": "6-8", "rest": 120}
+        ]
+      },
+      {
+        "day": "Tue", "name": "Lower strength", "moves": [
+          {"name": "Squat (Barbell)", "sets": 3, "target": "3-5", "rest": 150},
+          {"name": "Deadlift (Barbell)", "sets": 3, "target": "3-5", "rest": 150},
+          {"name": "Standing Calf Raise (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Plank", "sets": 2, "target": "30-45 s", "rest": 60}
+        ]
+      },
+      {
+        "day": "Wed", "name": "Upper muscle A", "moves": [
+          {"name": "Incline Bench Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Seated Cable Row - V Grip (Cable)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Lateral Raise (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Triceps Rope Pushdown", "sets": 2, "target": "10-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Thu", "name": "Lower muscle A", "moves": [
+          {"name": "Leg Press (Machine)", "sets": 3, "target": "10-12", "rest": 120},
+          {"name": "Romanian Deadlift (Barbell)", "sets": 3, "target": "8-10", "rest": 120},
+          {"name": "Lying Leg Curl (Machine)", "sets": 2, "target": "10-15", "rest": 75},
+          {"name": "Standing Calf Raise (Machine)", "sets": 2, "target": "12-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Fri", "name": "Upper muscle B", "moves": [
+          {"name": "Shoulder Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 3, "target": "8-12 /side", "rest": 120},
+          {"name": "Bench Press (Dumbbell)", "sets": 2, "target": "10-12", "rest": 120},
+          {"name": "Hammer Curl (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Rear Delt Reverse Fly (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Sat", "name": "Lower muscle B", "moves": [
+          {"name": "Hip Thrust (Barbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Bulgarian Split Squat (Dumbbell)", "sets": 3, "target": "8-10 /side", "rest": 120},
+          {"name": "Leg Extension (Machine)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Single Leg Standing Calf Raise", "sets": 2, "target": "12-15 /side", "rest": 60},
+          {"name": "Side Plank", "sets": 2, "target": "30-45 s /side", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-21",
+    "name": "Four-Day SBD Performance Block",
+    "levels": ["Advanced"],
+    "gear": "Gym",
+    "goal": "Powerlifting",
+    "duration": "50-70 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Rack, barbell, plates, bench, dumbbells",
+    "recovery": ["Wed", "Fri", "Sun"],
+    "notes": "Not a competition peak. Use safeties/spotter, adjust rest to 3-4 minutes for heavy work, avoid grinders.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Squat strength", "moves": [
+          {"name": "Squat (Barbell)", "sets": 4, "target": "3-5", "rest": 150},
+          {"name": "Bench Press (Barbell)", "sets": 3, "target": "5-6", "rest": 150},
+          {"name": "Romanian Deadlift (Barbell)", "sets": 2, "target": "6-8", "rest": 120},
+          {"name": "Plank", "sets": 3, "target": "30-45 s", "rest": 60}
+        ]
+      },
+      {
+        "day": "Tue", "name": "Bench strength", "moves": [
+          {"name": "Bench Press (Barbell)", "sets": 4, "target": "3-5", "rest": 150},
+          {"name": "Bent Over Row (Barbell)", "sets": 3, "target": "5-8", "rest": 120},
+          {"name": "Overhead Press (Barbell)", "sets": 2, "target": "6-8", "rest": 120},
+          {"name": "Triceps Extension (Dumbbell)", "sets": 2, "target": "10-12", "rest": 75}
+        ]
+      },
+      {
+        "day": "Thu", "name": "Deadlift strength", "moves": [
+          {"name": "Deadlift (Barbell)", "sets": 3, "target": "3-5", "rest": 150},
+          {"name": "Pause Squat (Barbell)", "sets": 3, "target": "4-6", "rest": 150},
+          {"name": "Dumbbell Row", "sets": 3, "target": "8-10 /side", "rest": 120},
+          {"name": "Standing Calf Raise", "sets": 2, "target": "12-15", "rest": 60}
+        ]
+      },
+      {
+        "day": "Sat", "name": "Bench volume + legs", "moves": [
+          {"name": "Bench Press (Barbell)", "sets": 3, "target": "6-8", "rest": 120},
+          {"name": "Front Squat", "sets": 3, "target": "5-8", "rest": 120},
+          {"name": "Bench Press - Close Grip (Barbell)", "sets": 2, "target": "6-8", "rest": 120},
+          {"name": "Romanian Deadlift (Dumbbell)", "sets": 2, "target": "8-10", "rest": 120},
+          {"name": "Side Plank", "sets": 2, "target": "30-45 s /side", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-22",
+    "name": "Five-Day Bodybuilding Balance",
+    "levels": ["Advanced"],
+    "gear": "Gym",
+    "goal": "Muscle gain",
+    "duration": "45-70 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Full gym or barbell/rack/bench/dumbbells with cable substitutes",
+    "recovery": ["Wed", "Sun"],
+    "notes": "Choose loads with controlled technique and 2-3 repetitions left. See the progression and equipment rules.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Chest + back", "moves": [
+          {"name": "Bench Press (Barbell)", "sets": 4, "target": "6-10", "rest": 120},
+          {"name": "Bent Over Row (Barbell)", "sets": 4, "target": "6-10", "rest": 120},
+          {"name": "Incline Bench Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Lat Pulldown (Cable)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Butterfly (Pec Deck)", "sets": 2, "target": "12-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Tue", "name": "Quads + calves", "moves": [
+          {"name": "Squat (Barbell)", "sets": 4, "target": "6-8", "rest": 120},
+          {"name": "Leg Press (Machine)", "sets": 3, "target": "10-12", "rest": 120},
+          {"name": "Leg Extension (Machine)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Standing Calf Raise (Machine)", "sets": 3, "target": "12-15", "rest": 75},
+          {"name": "Plank", "sets": 2, "target": "30-45 s", "rest": 60}
+        ]
+      },
+      {
+        "day": "Thu", "name": "Shoulders + arms", "moves": [
+          {"name": "Shoulder Press (Dumbbell)", "sets": 3, "target": "8-10", "rest": 120},
+          {"name": "Lateral Raise (Dumbbell)", "sets": 3, "target": "12-15", "rest": 75},
+          {"name": "Rear Delt Reverse Fly (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Bicep Curl (Barbell)", "sets": 3, "target": "10-12", "rest": 75},
+          {"name": "Triceps Rope Pushdown", "sets": 3, "target": "10-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Fri", "name": "Posterior chain", "moves": [
+          {"name": "Romanian Deadlift (Barbell)", "sets": 4, "target": "6-10", "rest": 120},
+          {"name": "Hip Thrust (Barbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Lying Leg Curl (Machine)", "sets": 3, "target": "10-15", "rest": 75},
+          {"name": "Split Squat (Dumbbell)", "sets": 2, "target": "8-10 /side", "rest": 120},
+          {"name": "Standing Calf Raise", "sets": 3, "target": "12-20", "rest": 60}
+        ]
+      },
+      {
+        "day": "Sat", "name": "Upper touch-up", "moves": [
+          {"name": "Bench Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 3, "target": "8-12 /side", "rest": 120},
+          {"name": "Lat Pulldown (Cable)", "sets": 2, "target": "10-12", "rest": 120},
+          {"name": "Hammer Curl (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75},
+          {"name": "Face Pull", "sets": 2, "target": "12-15", "rest": 75}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-23",
+    "name": "Six-Day Dumbbell PPL",
+    "levels": ["Advanced"],
+    "gear": "Dumbbells",
+    "goal": "Muscle gain",
+    "duration": "40-55 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Adjustable dumbbells, floor mat; stable platform optional",
+    "recovery": ["Sun"],
+    "notes": "Choose loads with controlled technique and 2-3 repetitions left. See the progression and equipment rules.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Push A", "moves": [
+          {"name": "Floor Press (Dumbbell)", "sets": 4, "target": "6-10", "rest": 120},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Lateral Raise (Dumbbell)", "sets": 3, "target": "12-15", "rest": 75},
+          {"name": "Triceps Extension (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Tue", "name": "Pull A", "moves": [
+          {"name": "Bent Over Row (Dumbbell)", "sets": 4, "target": "8-12", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 3, "target": "8-12 /side", "rest": 120},
+          {"name": "Rear Delt Reverse Fly (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Hammer Curl (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Wed", "name": "Legs A", "moves": [
+          {"name": "Goblet Squat", "sets": 4, "target": "8-12", "rest": 120},
+          {"name": "Romanian Deadlift (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Bulgarian Split Squat (Dumbbell)", "sets": 3, "target": "8-10 /side", "rest": 120},
+          {"name": "Standing Calf Raise (Dumbbell)", "sets": 3, "target": "12-20", "rest": 75}
+        ]
+      },
+      {
+        "day": "Thu", "name": "Push B", "moves": [
+          {"name": "Floor Press (Dumbbell)", "sets": 3, "target": "10-15", "rest": 120},
+          {"name": "Push Up", "sets": 3, "target": "8-15", "rest": 60},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 2, "target": "10-12", "rest": 120},
+          {"name": "Skullcrusher (Dumbbell)", "sets": 3, "target": "10-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Fri", "name": "Pull B", "moves": [
+          {"name": "Dumbbell Row", "sets": 4, "target": "8-12 /side", "rest": 120},
+          {"name": "Bent Over Row (Dumbbell)", "sets": 3, "target": "10-12", "rest": 120},
+          {"name": "Shrug (Dumbbell)", "sets": 3, "target": "10-15", "rest": 75},
+          {"name": "Bicep Curl (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Sat", "name": "Legs B", "moves": [
+          {"name": "Squat (Dumbbell)", "sets": 3, "target": "10-15", "rest": 120},
+          {"name": "Single Leg Romanian Deadlift (Dumbbell)", "sets": 3, "target": "8-12 /side", "rest": 120},
+          {"name": "Reverse Lunge (Dumbbell)", "sets": 3, "target": "10-12 /side", "rest": 120},
+          {"name": "Single Leg Standing Calf Raise (Dumbbell)", "sets": 3, "target": "12-15 /side", "rest": 75},
+          {"name": "Plank", "sets": 2, "target": "30-45 s", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-24",
+    "name": "Dumbbell Strength-Volume 4-Day",
+    "levels": ["Advanced"],
+    "gear": "Dumbbells",
+    "goal": "Strength and muscle",
+    "duration": "45-60 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Heavy adjustable dumbbells; mat; stable platform optional",
+    "recovery": ["Wed", "Fri", "Sun"],
+    "notes": "If dumbbells are too light, increase controlled reps rather than using unsafe movements.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Upper tension", "moves": [
+          {"name": "Floor Press (Dumbbell)", "sets": 4, "target": "5-8", "rest": 120},
+          {"name": "Bent Over Row (Dumbbell)", "sets": 4, "target": "6-10", "rest": 120},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 3, "target": "6-10", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 2, "target": "8-10 /side", "rest": 120}
+        ]
+      },
+      {
+        "day": "Tue", "name": "Lower tension", "moves": [
+          {"name": "Squat (Dumbbell)", "sets": 4, "target": "6-10", "rest": 120},
+          {"name": "Romanian Deadlift (Dumbbell)", "sets": 4, "target": "6-10", "rest": 120},
+          {"name": "Split Squat (Dumbbell)", "sets": 3, "target": "8-10 /side", "rest": 120},
+          {"name": "Standing Calf Raise (Dumbbell)", "sets": 3, "target": "12-20", "rest": 75}
+        ]
+      },
+      {
+        "day": "Thu", "name": "Upper volume", "moves": [
+          {"name": "Floor Press (Dumbbell)", "sets": 3, "target": "10-15", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 4, "target": "10-12 /side", "rest": 120},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 2, "target": "10-12", "rest": 120},
+          {"name": "Lateral Raise (Dumbbell)", "sets": 3, "target": "12-20", "rest": 75},
+          {"name": "Hammer Curl (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Triceps Extension (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Sat", "name": "Lower volume", "moves": [
+          {"name": "Bulgarian Split Squat (Dumbbell)", "sets": 3, "target": "10-12 /side", "rest": 120},
+          {"name": "Single Leg Romanian Deadlift (Dumbbell)", "sets": 3, "target": "10-12 /side", "rest": 120},
+          {"name": "Reverse Lunge (Dumbbell)", "sets": 2, "target": "10-12 /side", "rest": 120},
+          {"name": "Single Leg Glute Bridge", "sets": 3, "target": "12-15 /side", "rest": 60},
+          {"name": "Standing Calf Raise", "sets": 3, "target": "15-20", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-25",
+    "name": "Dumbbell Five-Day Hybrid Split",
+    "levels": ["Advanced"],
+    "gear": "Dumbbells",
+    "goal": "Muscle and general conditioning",
+    "duration": "35-60 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Pair of adjustable dumbbells; floor mat",
+    "recovery": ["Wed", "Sat"],
+    "notes": "This is not a race plan. Keep the conditioning day at conversation pace.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Upper A", "moves": [
+          {"name": "Floor Press (Dumbbell)", "sets": 4, "target": "6-10", "rest": 120},
+          {"name": "Dumbbell Row", "sets": 4, "target": "8-12 /side", "rest": 120},
+          {"name": "Shoulder Press (Dumbbell)", "sets": 3, "target": "8-12", "rest": 120},
+          {"name": "Lateral Raise (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Tue", "name": "Lower A", "moves": [
+          {"name": "Goblet Squat", "sets": 4, "target": "8-12", "rest": 120},
+          {"name": "Romanian Deadlift (Dumbbell)", "sets": 4, "target": "8-12", "rest": 120},
+          {"name": "Split Squat (Dumbbell)", "sets": 2, "target": "8-12 /side", "rest": 120},
+          {"name": "Standing Calf Raise (Dumbbell)", "sets": 3, "target": "12-20", "rest": 75}
+        ]
+      },
+      {
+        "day": "Thu", "name": "Upper B", "moves": [
+          {"name": "Bent Over Row (Dumbbell)", "sets": 4, "target": "8-12", "rest": 120},
+          {"name": "Floor Press (Dumbbell)", "sets": 3, "target": "10-12", "rest": 120},
+          {"name": "Rear Delt Reverse Fly (Dumbbell)", "sets": 2, "target": "12-15", "rest": 75},
+          {"name": "Hammer Curl (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75},
+          {"name": "Skullcrusher (Dumbbell)", "sets": 2, "target": "10-15", "rest": 75}
+        ]
+      },
+      {
+        "day": "Fri", "name": "Lower B", "moves": [
+          {"name": "Squat (Dumbbell)", "sets": 3, "target": "10-15", "rest": 120},
+          {"name": "Reverse Lunge (Dumbbell)", "sets": 3, "target": "10-12 /side", "rest": 120},
+          {"name": "Single Leg Romanian Deadlift (Dumbbell)", "sets": 3, "target": "8-12 /side", "rest": 120},
+          {"name": "Single Leg Glute Bridge", "sets": 2, "target": "12-15 /side", "rest": 60},
+          {"name": "Side Plank", "sets": 2, "target": "30-45 s /side", "rest": 60}
+        ]
+      },
+      {
+        "day": "Sun", "name": "Steady movement + trunk", "moves": [
+          {"name": "Walking", "sets": 1, "target": "30-40 min", "rest": 60},
+          {"name": "Farmers Walk", "sets": 3, "target": "30 s", "rest": 75},
+          {"name": "Suitcase Carry (Dumbbell)", "sets": 2, "target": "30 s /side", "rest": 75},
+          {"name": "Plank", "sets": 2, "target": "40 s", "rest": 60}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APP-26",
+    "name": "Advanced Bodyweight Control",
+    "levels": ["Advanced"],
+    "gear": "No training equipment",
+    "goal": "Strength endurance and control",
+    "duration": "35-50 min/session (estimate)",
+    "block": "4-week block",
+    "equipment": "Floor mat optional; no training equipment",
+    "recovery": ["Wed", "Fri", "Sun"],
+    "notes": "Do not perform free-standing handstands or explosive skills without coaching. No-equipment pulling remains limited; choose the bar-based calisthenics plan for balanced pull training.",
+    "sessions": [
+      {
+        "day": "Mon", "name": "Push + control", "moves": [
+          {"name": "Push Up", "sets": 4, "target": "12-20", "rest": 60},
+          {"name": "Pike Pushup", "sets": 4, "target": "6-12", "rest": 60},
+          {"name": "Push Up - Close Grip", "sets": 3, "target": "8-12", "rest": 60},
+          {"name": "Shoulder Taps", "sets": 3, "target": "30 s", "rest": 60},
+          {"name": "Hollow Rock", "sets": 3, "target": "10-15", "rest": 60}
+        ]
+      },
+      {
+        "day": "Tue", "name": "Unilateral legs", "moves": [
+          {"name": "Reverse Lunge", "sets": 4, "target": "12-15 /side", "rest": 60},
+          {"name": "Lateral Lunge", "sets": 3, "target": "10-15 /side", "rest": 60},
+          {"name": "Single Leg Glute Bridge", "sets": 4, "target": "12-18 /side", "rest": 60},
+          {"name": "Single Leg Standing Calf Raise", "sets": 4, "target": "15-20 /side", "rest": 60},
+          {"name": "Plank", "sets": 2, "target": "45 s", "rest": 60}
+        ]
+      },
+      {
+        "day": "Thu", "name": "Upper endurance", "moves": [
+          {"name": "Push Up - Close Grip", "sets": 4, "target": "8-15", "rest": 60},
+          {"name": "Push Up", "sets": 3, "target": "12-18", "rest": 60},
+          {"name": "Superman", "sets": 3, "target": "12-15", "rest": 60},
+          {"name": "Bird Dog", "sets": 3, "target": "10-12 /side", "rest": 60},
+          {"name": "Side Plank", "sets": 3, "target": "35-45 s /side", "rest": 60}
+        ]
+      },
+      {
+        "day": "Sat", "name": "Lower + conditioning", "moves": [
+          {"name": "Squat (Bodyweight)", "sets": 4, "target": "15-25", "rest": 60},
+          {"name": "Walking Lunge", "sets": 3, "target": "12-16 /side", "rest": 60},
+          {"name": "Single Leg Glute Bridge", "sets": 3, "target": "15 /side", "rest": 60},
+          {"name": "Wall Sit", "sets": 3, "target": "30-60 s", "rest": 60},
+          {"name": "Walking", "sets": 1, "target": "20-30 min", "rest": 60}
+        ]
+      }
+    ]
+  }
+]
