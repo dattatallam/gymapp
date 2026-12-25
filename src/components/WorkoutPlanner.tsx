@@ -182,11 +182,11 @@ const legacyReference: Record<string, string> = {
 
 function Thumbnail({ image, referenceImage, round = false }: { image: string; referenceImage?: string; round?: boolean }) {
   const [attempt, setAttempt] = useState(0)
-  const style = round ? 'size-[calc(3rem+1mm)] shrink-0 rounded-full border border-[#f3efce39] object-cover' : 'aspect-[1.65] w-[26cqw] shrink-0 rounded-xl object-cover'
+  const style = round ? 'size-[calc(3rem+1mm)] shrink-0 rounded-full border border-[#f3efce39] object-cover' : 'aspect-[1.65] w-[min(26cqw,8rem)] shrink-0 rounded-xl object-cover'
   const legacy = referenceImage && legacyReference[referenceImage.replace('exercise-catalog/', '').replace('.webp', '')]
   const source = [referenceImage, legacy && `exercise-reference/${legacy}.png`, image && `${image}.webp`].filter(Boolean)[attempt]
   return source
-    ? <Image key={source} width={216} height={216} className={style} src={`/fitness/${source}`} alt="" loading={round ? 'lazy' : undefined} decoding="async" onError={() => setAttempt((value) => value + 1)} />
+    ? <Image unoptimized key={source} width={216} height={216} className={style} src={`/fitness/${source}`} alt="" loading={round ? 'lazy' : undefined} decoding="async" onError={() => setAttempt((value) => value + 1)} />
     : <div className={`${style} grid place-items-center bg-[#232b19] text-[#cee982]`}><Icon name="lift" /></div>
 }
 
@@ -197,7 +197,7 @@ function FilterArt({ art }: { art?: FilterOption['art'] }) {
   return (
     <span aria-hidden="true" className="relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-full bg-[#f4f1df] text-[#344324] min-[370px]:size-11">
       {art === undefined || failed ? <Icon name="dots" size={18} /> : (
-        <Image width={sprite ? 440 : 216} height={sprite ? 352 : 216} alt="" decoding="async" src={`/fitness/${image}`} onError={() => setFailed(true)}
+        <Image unoptimized width={sprite ? 440 : 216} height={sprite ? 352 : 216} alt="" decoding="async" src={`/fitness/${image}`} onError={() => setFailed(true)}
           className={sprite ? 'absolute max-w-none' : 'size-full object-cover'}
           style={sprite ? { width: '500%', left: `${-(art % 5) * 100}%`, top: `${-Math.floor(art / 5) * 100}%` } : undefined} />
       )}
@@ -229,7 +229,7 @@ function ExerciseFilterSheet({ kind, draft, onDraft, onApply, onDismiss, count }
         const bounds = event.currentTarget.getBoundingClientRect()
         if (event.target === event.currentTarget && (event.clientY < bounds.top || event.clientY >= bounds.bottom || event.clientX < bounds.left || event.clientX >= bounds.right)) onDismiss()
       }}
-      className="fixed inset-x-0 top-auto bottom-0 mx-auto w-full max-w-none overflow-hidden rounded-t-[1.8rem] border border-[#e6ecc035] bg-[#20281b] bg-[radial-gradient(ellipse_at_top_right,#45582d,transparent_64%)] p-0 text-[#f4f1df] backdrop:bg-[#10160f]/65 open:flex open:h-[83dvh] open:max-h-none open:flex-col sm:bottom-[max(1.5rem,calc((100svh-844px)/2))] sm:max-w-[390px] sm:rounded-b-[2.5rem] sm:open:h-[min(700px,calc((100svh-3rem)*.83))]">
+      className="fixed inset-x-0 top-auto bottom-0 mx-auto w-full max-w-none overflow-hidden rounded-t-[1.8rem] border border-[#e6ecc035] bg-[#20281b] bg-[radial-gradient(ellipse_at_top_right,#45582d,transparent_64%)] p-0 text-[#f4f1df] backdrop:bg-[#10160f]/65 open:flex open:h-[83dvh] open:max-h-none open:flex-col max-sm:px-[max(env(safe-area-inset-left),env(safe-area-inset-right))] sm:inset-y-0 sm:my-auto sm:max-w-[min(92vw,44rem)] sm:rounded-[1.8rem] sm:open:h-[min(48rem,94dvh)]">
       <header className="relative shrink-0 border-b border-[#f3efce39] px-14 pt-[1.65rem] pb-3.5 text-center">
         <span aria-hidden="true" className="absolute top-1.5 left-1/2 h-1 w-12 -translate-x-1/2 rounded-full bg-[#a6b876]" />
         <h2 id="exercise-filter-title" ref={title} tabIndex={-1} className="text-base font-semibold outline-none">{exerciseFilters.find((filter) => filter.key === kind)?.label}</h2>
@@ -239,7 +239,7 @@ function ExerciseFilterSheet({ kind, draft, onDraft, onApply, onDismiss, count }
         {filterGroups[kind].map(({ title: label, options }) => (
           <section key={label ?? kind} aria-label={label ?? 'Equipment options'}>
             {label && <h3 className={`${exerciseMuted} mb-3.5 text-[15px] font-medium`}>{label}</h3>}
-            <div className="grid grid-cols-2 gap-3 min-[370px]:gap-3.5">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3 sm:grid-cols-3 min-[370px]:gap-3.5">
               {options.map(({ value, label, art }) => {
                 const active = draft[kind] === value
                 return <button key={value} type="button" aria-pressed={active}
@@ -304,7 +304,7 @@ function ExercisePicker({ heading, onCancel, onCreate }: {
   const renderResults = (title: string, items: Exercise[]) => (
     <section aria-label={title}>
       <h2 className="px-4 pt-5 pb-2 text-lg font-semibold tracking-tight">{title}</h2>
-      <ul className="divide-y divide-[#f3efce30] border-b border-[#f3efce30]">
+      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 [&>li]:border-b [&>li]:border-[#f3efce30]">
         {items.map((item) => {
           const picked = selected.some((choice) => choice.name === item.name)
           const expanded = details === item.name
@@ -328,12 +328,12 @@ function ExercisePicker({ heading, onCancel, onCreate }: {
   )
 
   return <>
-    <header className="grid shrink-0 grid-cols-[1fr_minmax(0,auto)_1fr] items-center gap-2 px-4 pt-[max(1rem,env(safe-area-inset-top))]">
+    <header className="grid shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-4 pt-[max(1rem,env(safe-area-inset-top))]">
       <button type="button" onClick={onCancel} className={`${exerciseFocus} ${glass} min-h-11 justify-self-start rounded-full! px-3 text-sm font-bold hover:bg-[#dcdba640]`}>Cancel</button>
       <h1 ref={heading} tabIndex={-1} className="text-center text-lg leading-tight font-extrabold">Add Exercise</h1>
       <button type="button" disabled={!selected.length} onClick={() => onCreate(selected)} className={`${exerciseFocus} ${pale} justify-self-end rounded-full! text-sm`}>Create</button>
     </header>
-    <div className="mt-5 grid shrink-0 gap-3 px-4 pb-1">
+    <div className="mt-3 grid shrink-0 grid-cols-1 gap-3 px-4 pb-1 md:grid-cols-2 md:items-center">
       <label className="relative block">
         <span className="sr-only">Search exercise</span>
         <span className="pointer-events-none absolute inset-y-0 left-3 grid place-items-center text-[#d9f69a]"><Icon name="search" size={20} /></span>
@@ -355,11 +355,11 @@ function ExercisePicker({ heading, onCancel, onCreate }: {
           </div>
         })}
       </div>
-      <p role="status" className={selected.length ? `${exerciseMuted} text-right text-sm` : 'sr-only'}>
+      <p role="status" className={selected.length ? `${exerciseMuted} text-right text-sm md:col-span-full` : 'sr-only'}>
         {shown.length} {shown.length === 1 ? 'exercise' : 'exercises'}{selected.length ? ` · ${selected.length} selected` : ''}
       </p>
     </div>
-    <div ref={results} className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[max(1rem,env(safe-area-inset-bottom))]">
+    <div ref={results} className="min-h-32 flex-1 overflow-y-auto overscroll-y-auto pb-[max(1rem,env(safe-area-inset-bottom))]">
       {popular.length > 0 && renderResults('Popular Exercises', popular)}
       {other.length > 0 && renderResults(term ? 'Search Results' : 'All Exercises', other)}
       {!shown.length && <section className="px-4 pt-5"><h2 className="text-lg font-semibold">No matching exercises</h2><p className={`${exerciseMuted} mt-2 text-sm`}>Try a different search or clear a filter to see more exercises.</p></section>}
@@ -417,7 +417,7 @@ function RoutineExercise({ item, onChange, onRemove, onHistory }: {
         <Thumbnail image={item.image} referenceImage={item.referenceImage} round />
         <h2 id={`${id}-name`} className="min-w-0 flex-1 text-base leading-snug font-extrabold wrap-break-word text-[#e2f9a8]">{item.name}</h2>
         <button type="button" ref={optionsButton} aria-label={`Options for ${item.name}`} aria-expanded={optionsOpen} aria-controls={optionsOpen ? `${id}-options` : undefined}
-          onClick={() => setOptionsOpen(!optionsOpen)} className={`${exerciseFocus} -mr-1 grid size-11 shrink-0 place-items-center rounded-xl hover:bg-[#dcdba626]`}>
+          onClick={() => setOptionsOpen(!optionsOpen)} className={`${exerciseFocus} grid size-11 shrink-0 place-items-center rounded-xl hover:bg-[#dcdba626]`}>
           <Icon name="options" />
         </button>
       </div>
@@ -460,14 +460,14 @@ function RoutineExercise({ item, onChange, onRemove, onHistory }: {
       </ul>}
       <div className={`${setGrid} ${exerciseMuted} mt-2 text-center text-sm font-semibold tracking-wide`}>
         <span>SET</span><span>KG</span>
-        <label className="relative">
+        <label className="relative min-w-0">
           <span className="sr-only">{`Rep format for ${item.name}`}</span>
           <select value={item.repMode} onChange={(event) => {
             const repMode = event.currentTarget.value === 'range' ? 'range' : 'reps'
             onChange(repMode === 'range' ? { repMode } : {
               repMode, rows: item.rows.map((row) => ({ ...row, reps: row.reps.split(/[–-]/)[0].trim() })),
             })
-          }} className={`${exerciseFocus} min-h-11 w-full appearance-none rounded-lg pr-6 pl-2 text-center [color-scheme:dark]`}>
+          }} className={`${exerciseFocus} min-h-11 w-full appearance-none rounded-lg pr-4 pl-1 text-center [color-scheme:dark]`}>
             <option value="reps" className="bg-[#222919]">REPS</option>
             <option value="range" className="bg-[#222919]">REP RANGE</option>
           </select>
@@ -634,14 +634,14 @@ export default function WorkoutPlanner({ heading, planner, logoRef, logoInFlight
 
   return (
     <main ref={view} key={mode} data-exercise-picker={mode === 'library' || mode === 'lotus' ? '' : undefined} className={mode === 'library' || mode === 'lotus'
-      ? `absolute inset-0 z-20 flex min-w-0 flex-col text-[#f4f1df] [color-scheme:dark] ${mode === 'lotus' ? 'bg-[linear-gradient(180deg,#161e13f0,#0d120bf8)] backdrop-blur-md' : 'bg-[#10160f]/35'}`
-      : `pb-4 ${mode === 'week' ? '' : 'px-[1.3cqw] pt-[5cqw] motion-safe:animate-[dashboard-rise_480ms_ease-out_backwards]'}`}>
-      {mode !== 'library' && mode !== 'routines' && mode !== 'lotus' && <header className={mode === 'week' ? 'flex items-center justify-between gap-3 px-1.5 pt-3 pb-4' : mode === 'day' ? 'grid grid-cols-[1fr_minmax(0,auto)_1fr] items-center gap-2' : 'flex items-center justify-between gap-2'}>
+      ? `absolute inset-0 z-20 mx-auto flex min-w-0 flex-col overflow-y-auto overscroll-contain text-[#f4f1df] [color-scheme:dark] ${mode === 'lotus' ? 'bg-[linear-gradient(180deg,#161e13f0,#0d120bf8)] backdrop-blur-md' : 'bg-[#10160f]/35'}`
+      : `mx-auto max-w-6xl pb-4 ${mode === 'week' ? '' : 'px-[min(1.3cqw,1rem)] pt-[min(5cqw,2rem)] motion-safe:animate-[dashboard-rise_480ms_ease-out_backwards]'}`}>
+      {mode !== 'library' && mode !== 'routines' && mode !== 'lotus' && <header className={mode === 'week' ? 'flex items-center justify-between gap-3 px-1.5 pt-3 pb-4' : mode === 'day' ? 'grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2' : 'flex items-center justify-between gap-2'}>
         {mode === 'day' && <button type="button" className={`${glass} min-h-11 justify-self-start rounded-full! px-3 text-sm font-bold hover:bg-[#dcdba640]`} onClick={() => finishDay(false)}>Cancel</button>}
         <h1 ref={heading} tabIndex={-1} className={`leading-tight font-extrabold tracking-tight ${mode === 'week' ? `ml-2 text-left text-xl ${logoInFlight ? 'invisible' : 'motion-safe:animate-[dashboard-rise_700ms_cubic-bezier(.22,.75,.23,1)_backwards]'}` : mode === 'day' ? 'text-center text-[clamp(1rem,5cqw,1.25rem)]' : 'text-[clamp(1.35rem,6.2cqw,1.75rem)]'}`}>{mode === 'history' ? (historyExercise ? 'Exercise History' : 'Workout History') : mode === 'day' ? (editingSavedPlan ? 'Edit Routine' : 'Create Routine') : 'Workout'}</h1>
         {mode === 'day' && <button type="submit" form="day-routine" className={`${pale} min-w-16 justify-self-end rounded-full! text-sm`} disabled={!editingSavedPlan && !title.trim() && !lifts.length}>Save</button>}
         {mode === 'week' && <div className="grid size-[clamp(44px,14cqw,55px)] shrink-0 place-items-center">
-          <Image
+          <Image unoptimized
             width={300} height={200}
             ref={logoRef}
             src={`/${logoFailed ? 'fitness/planner-lotus.webp' : 'intro/lotus.webp'}`}
@@ -653,14 +653,14 @@ export default function WorkoutPlanner({ heading, planner, logoRef, logoInFlight
       </header>}
       {mode === 'week' && <>
         <button type="button" onClick={() => { if (logoInFlight) onInterruptFlight(); openHistory('week') }} className={`${glass} mx-[1.3cqw] mb-1 flex min-h-11 items-center gap-2 px-4 text-sm font-bold hover:bg-[#dcdba640] ${logoInFlight ? 'invisible' : 'motion-safe:animate-[dashboard-rise_700ms_cubic-bezier(.22,.75,.23,1)_backwards]'}`}><Icon name="history" size={18} /> Workout History</button>
-        <div role="group" aria-label="Workout week" inert={logoInFlight} className={`mx-[1.3cqw] mt-[3mm] grid grid-cols-1 gap-2 ${logoInFlight ? 'invisible' : ''}`}>
+        <div role="group" aria-label="Workout week" inert={logoInFlight} className={`mx-[min(1.3cqw,1rem)] mt-3 grid grid-cols-1 gap-2 min-[34rem]:grid-cols-2 md:gap-4 lg:grid-cols-3 wide:grid-cols-4 ${logoInFlight ? 'invisible' : ''}`}>
           {Array.from({ length: 7 }, (_, i) => {
             const day = shift(monday, i)
             const active = keyFor(day) === keyFor(date)
             const plan = plans[keyFor(day)]
             const count = plan?.lifts.length ?? 0
             const summary = plan?.title || (count ? `${count} ${count === 1 ? 'exercise' : 'exercises'} planned` : '')
-            return <button type="button" key={keyFor(day)} ref={(button) => { weekButtons.current[keyFor(day)] = button }} aria-label={`Open ${weekday.format(day)} workout${summary ? `: ${summary}` : ''}`} onClick={() => openDay(day)} style={{ animationDelay: `${(i + 1) * 85}ms` }} className={`${active ? pale : glass} flex min-h-[calc(5rem+3mm)]! w-full flex-col justify-center gap-1 !px-5 text-left text-base font-semibold leading-tight ${logoInFlight ? '' : 'motion-safe:animate-[dashboard-rise_700ms_cubic-bezier(.22,.75,.23,1)_backwards]'}`}>
+            return <button type="button" key={keyFor(day)} ref={(button) => { weekButtons.current[keyFor(day)] = button }} aria-label={`Open ${weekday.format(day)} workout${summary ? `: ${summary}` : ''}`} onClick={() => openDay(day)} style={{ animationDelay: `${(i + 1) * 85}ms` }} className={`${active ? pale : glass} flex min-h-[5.75rem]! md:min-h-32! w-full flex-col justify-center gap-1 !px-5 text-left text-base font-semibold leading-tight ${logoInFlight ? '' : 'motion-safe:animate-[dashboard-rise_700ms_cubic-bezier(.22,.75,.23,1)_backwards]'}`}>
               <span className="text-xl">{weekday.format(day)}</span>
               {summary && <span className="max-w-full text-sm wrap-break-word">{summary}</span>}
             </button>
@@ -729,7 +729,7 @@ export default function WorkoutPlanner({ heading, planner, logoRef, logoInFlight
         </div>
       ) : mode === 'day' && (
         <>
-        <form id="day-routine" className="mt-4 grid gap-5" onSubmit={(event) => {
+        <form id="day-routine" className="mt-4 grid grid-cols-1 items-start gap-5 md:grid-cols-2 [&>label]:col-span-full [&>p]:col-span-full [&>article:only-of-type]:col-span-full" onSubmit={(event) => {
           event.preventDefault()
           if ((event.nativeEvent as SubmitEvent).submitter?.getAttribute('value') === 'log') void recordWorkout()
           else finishDay(true)
@@ -750,19 +750,21 @@ export default function WorkoutPlanner({ heading, planner, logoRef, logoInFlight
               updateLifts((items) => items.filter((lift) => lift.id !== item.id))
               routineButtons.current.library?.focus()
             }} />)}
-          <div className="grid gap-2">
+          <div className="col-span-full grid grid-cols-1 items-center gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <button type="button" ref={(button) => { routineButtons.current.library = button }} onClick={() => openRoutineView('library')}
               className={`${exerciseFocus} ${pale} flex min-h-12 items-center justify-center gap-2 text-sm`}>
               <Icon name="plus" size={20} /> Add exercise
             </button>
-            <LotusPromptLauncher className="mt-[5mm]" onOpen={() => openRoutineView('lotus')} />
-            {lifts.length > 0 && <button type="submit" value="log" disabled={logPending} className={`${exerciseFocus} ${glass} flex min-h-11 items-center justify-center gap-2 text-sm font-bold hover:bg-[#dcdba640]`}><Icon name="check" size={18} /> {logPending ? 'Logging workout…' : 'Log workout'}</button>}
+            <button type="button" ref={(button) => { routineButtons.current.routines = button }} onClick={() => openRoutineView('routines')}
+              className={`${exerciseFocus} ${glass} min-h-12 text-sm font-bold hover:bg-white/10`}>Explore routines</button>
+            <LotusPromptLauncher onOpen={() => openRoutineView('lotus')} />
+            {lifts.length > 0 && <button type="submit" value="log" disabled={logPending} className={`${exerciseFocus} ${glass} col-span-full flex min-h-11 items-center justify-center gap-2 text-sm font-bold hover:bg-[#dcdba640]`}><Icon name="check" size={18} /> {logPending ? 'Logging workout…' : 'Log workout'}</button>}
           </div>
         </form>
         {logError && <p role="alert" className="my-3 text-sm text-[#ffe2cb]">{logError}</p>}
         </>
       )}
-      <p role="status" className="mt-3 text-sm text-[#ebe8d4]">{notice}</p>
+      <p role="status" className={notice ? "mt-3 text-sm text-[#ebe8d4]" : "sr-only"}>{notice}</p>
     </main>
   )
 }

@@ -2,6 +2,9 @@
 @import "tailwindcss";
 
 @theme {
+  --breakpoint-wide: 72rem;
+  --container-dashboard: 94rem;
+  --container-reading: 52rem;
   --font-sans: 'Manrope', sans-serif;
   --color-cream: #f7f9f0;
   --color-lime: #dafda4;
@@ -43,6 +46,15 @@
 }
 
 @layer base {
+  #root {
+    overflow-wrap: anywhere;
+    --gutter: clamp(.625rem, 3vw, 2.5rem);
+  }
+  #root :is(button, input, select, textarea) { min-inline-size: 0; }
+  #root button:enabled { cursor: pointer; }
+  @media (pointer: coarse) {
+    #root :is(input, textarea, select) { font-size: max(16px, 1rem); }
+  }
   :where(a, button, input, select, textarea, summary):focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;

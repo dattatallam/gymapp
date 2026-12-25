@@ -8,6 +8,13 @@ import {
 } from "@/lib/make-site-settings"
 import "./styles.css"
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  interactiveWidget: 'resizes-content',
+} as const
+
 const defaultTitle = "figma-make-app"
 const title = makeSiteSettings.title ?? defaultTitle
 const description =

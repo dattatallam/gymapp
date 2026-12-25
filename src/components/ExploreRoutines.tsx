@@ -100,7 +100,7 @@ export default function ExploreRoutines({ heading, catalog, day, onBack, onAdd }
 
   return (
     <div className="min-w-0 pb-2">
-      <header className="relative top-[3mm] -mx-[4.3cqw] -mt-[calc(5cqw+.5rem+env(safe-area-inset-top))] mb-4 grid grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-2 px-[max(1rem,env(safe-area-inset-left),env(safe-area-inset-right))] pt-[calc(.75rem+env(safe-area-inset-top))] pb-3 text-cream">
+      <header className="relative mb-4 grid grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-2 px-1 pb-3 text-cream">
         <button type="button" onClick={back} aria-label={view ? 'Back to previous Explore view' : `Back to ${day} workout`} className={`${panel} ${focus} grid size-11 place-items-center rounded-full! text-lime hover:bg-[#38452a]`}>
           <svg aria-hidden="true" className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
         </button>
@@ -109,10 +109,10 @@ export default function ExploreRoutines({ heading, catalog, day, onBack, onAdd }
 
       {!view ? (
         <div className="grid gap-6">
-          <section aria-labelledby="explore-categories" className="pt-[5mm]">
+          <section aria-labelledby="explore-categories" className="pt-3">
             <h2 id="explore-categories" className="text-xl font-extrabold tracking-tight">Routines</h2>
             <p className={`${muted} mt-1 mb-3 text-sm`}>Browse by setup or training style.</p>
-            <ul className="grid grid-cols-2 gap-2.5">
+            <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
               {categories.map(({ id, label }) => (
                 <li key={id} className="min-w-0">
                   <button type="button" id={`explore-category-${id}`} onClick={(event) => open({ kind: 'category', id }, event.currentTarget)} className={`${panel} ${focus} relative isolate flex min-h-[5.6rem] w-full scroll-mt-16 flex-col items-start justify-between gap-1 overflow-hidden bg-[linear-gradient(145deg,#303c23,#222b1d)] p-3 text-left hover:bg-[#394831]`}>
@@ -127,7 +127,7 @@ export default function ExploreRoutines({ heading, catalog, day, onBack, onAdd }
       ) : routineName ? (
         <section className={`${panel} p-4`}>
           <p className={`${muted} text-sm`}>{exercises.length} exercises</p>
-          <ol className="my-3 divide-y divide-[#f3efce33]">
+          <ol className="my-3 grid grid-cols-1 gap-x-6 sm:grid-cols-2 [&>li]:border-b [&>li]:border-[#f3efce33]">
             {exercises.map((exercise, index) => <li key={`${exercise.name}-${index}`} className="py-3"><span className="block text-base font-extrabold">{exercise.name}</span><span className={`${muted} text-sm`}>{exercise.prescription ?? `${exercise.sets} sets · ${exercise.reps} reps`}</span></li>)}
           </ol>
           <button type="button" disabled={!exercises.length} onClick={() => onAdd(routineName, exercises)} className={`${focus} min-h-12 w-full rounded-xl bg-[#c9eb7d] px-3 text-sm font-extrabold text-[#19220f] hover:bg-lime disabled:opacity-60`}>Add to {day} workout</button>
@@ -136,7 +136,7 @@ export default function ExploreRoutines({ heading, catalog, day, onBack, onAdd }
       ) : section && (
         <section>
           <p className={`${muted} mb-3 text-sm`}>Choose a template to see its exercises.</p>
-          <ul className="grid gap-2.5">
+          <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {sessions.map((id, index) => (
               <li key={id}><button type="button" id={`explore-routine-${id}`} onClick={() => setView({ kind: 'routine', id, parent: section })} className={`${panel} ${focus} flex min-h-16 w-full items-center gap-3 p-3 text-left hover:bg-[#303c26]`}>
                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#3a4c28] text-sm font-extrabold text-lime">{String(index + 1).padStart(2, '0')}</span>

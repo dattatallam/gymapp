@@ -7,7 +7,7 @@ import { accountFromUser, accountServer, setRememberSession, supabase } from '@/
 export type Account = { name: string; email: string }
 
 const field = 'w-full border-0 border-b border-[#f3efce3d] bg-transparent pt-2 pb-2.5 text-base text-[#f4f1df] outline-none transition-colors placeholder:text-[#f4f1df59] focus:border-[#c9eb7d]'
-const label = 'grid gap-1 text-sm font-semibold text-[#f4f1df]'
+const label = 'grid min-w-0 grid-cols-1 gap-1 text-sm font-semibold text-[#f4f1df]'
 
 function PasswordField({ name, autoComplete }: { name: 'password' | 'confirm'; autoComplete: 'new-password' | 'current-password' }) {
   const [visible, setVisible] = useState(false)
@@ -121,19 +121,19 @@ export default function SignInPage({ animateEntrance, logoRef, onSignedIn }: { a
   const tab = (active: boolean) => `min-h-10 rounded-full text-sm font-bold transition-colors ${active ? 'bg-[#c9eb7d] text-[#19220f] shadow-[inset_0_1px_0_#f2ffcf]' : 'text-[#e4e5d1] hover:text-[#f4f1df]'}`
 
   return (
-    <main className="flex min-h-0 flex-1 flex-col overflow-y-auto [scrollbar-width:none]">
-      <div className="grid h-[clamp(9rem,26svh,14rem)] shrink-0 place-items-center pt-[env(safe-area-inset-top)]">
-        <Image
+    <main className="flex min-h-0 flex-1 flex-col overflow-y-auto sm:grid sm:grid-cols-[minmax(0,1fr)] sm:content-start sm:justify-items-center sm:p-6 md:mx-auto md:w-full md:max-w-5xl md:grid-cols-[1fr_1.25fr] md:content-center-safe md:items-center [scrollbar-width:none]">
+      <div className="grid h-[clamp(5rem,26dvh,14rem)] shrink-0 place-items-center pt-[env(safe-area-inset-top)]">
+        <Image unoptimized
           ref={logoRef}
           width={300} height={200}
           src={logoFailed ? '/fitness/planner-lotus.webp' : '/intro/lotus.webp'}
           alt="Stillroom"
           priority
           onError={() => setLogoFailed(true)}
-          className={`lotus-glow pointer-events-none relative z-10 w-[30cqw] max-w-32 object-contain ${animateEntrance ? 'motion-safe:animate-[lotus-appear_.55s_ease-out_both]' : ''}`}
+          className={`lotus-glow pointer-events-none relative z-10 w-[30cqw] max-w-32 object-contain md:max-w-64 ${animateEntrance ? 'motion-safe:animate-[lotus-appear_.55s_ease-out_both]' : ''}`}
         />
       </div>
-      <section aria-labelledby="sign-in-title" className={`flex flex-1 flex-col rounded-t-[2.75rem] border-t border-[#f3efce2e] bg-[radial-gradient(ellipse_at_30%_0%,#3a4a2a,transparent_60%),#141b11ee] px-[9cqw] pt-9 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-18px_60px_#0007] backdrop-blur-xl ${animateEntrance ? 'motion-safe:animate-[dashboard-rise_600ms_cubic-bezier(.22,.75,.23,1)_backwards]' : ''}`}>
+      <section aria-labelledby="sign-in-title" className={`flex flex-1 flex-col rounded-t-[2.75rem] border-t border-[#f3efce2e] bg-[radial-gradient(ellipse_at_30%_0%,#3a4a2a,transparent_60%),#141b11ee] w-full min-w-0 px-[min(9cqw,3rem)] pt-9 sm:max-w-lg sm:rounded-[2.75rem] sm:border sm:border-[#f3efce2e] pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-18px_60px_#0007] backdrop-blur-xl ${animateEntrance ? 'motion-safe:animate-[dashboard-rise_600ms_cubic-bezier(.22,.75,.23,1)_backwards]' : ''}`}>
         <h1 id="sign-in-title" tabIndex={-1} className="sr-only">{signup ? 'Sign up' : 'Login'}</h1>
         <div role="group" aria-label="Choose login or sign up" className="grid grid-cols-2 rounded-full border border-[#f3efce2e] bg-[#dcdba61f] p-1">
           <button type="button" aria-pressed={!signup} className={tab(!signup)} onClick={() => switchMode(false)}>Login</button>
@@ -154,8 +154,8 @@ export default function SignInPage({ animateEntrance, logoRef, onSignedIn }: { a
           <div className="mt-auto flex items-center justify-end gap-3 pt-8">
             <span id="remember-label" className="text-sm font-semibold text-[#f4f1df]">Remember me</span>
             <button type="button" role="switch" aria-checked={remember} aria-labelledby="remember-label" onClick={() => setRemember(!remember)}
-              className={`relative h-7 w-12 rounded-full border transition-colors ${remember ? 'border-[#e2ffb1] bg-[#c9eb7d]' : 'border-[#f3efce3d] bg-[#dcdba626]'}`}>
-              <span className={`absolute top-1/2 size-5 -translate-y-1/2 rounded-full shadow transition-[left] ${remember ? 'left-[calc(100%-1.4rem)] bg-[#19220f]' : 'left-1 bg-[#f4f1df]'}`} />
+              className={`relative h-7 w-12 shrink-0 overflow-hidden rounded-full border transition-colors ${remember ? 'border-[#e2ffb1] bg-[#c9eb7d]' : 'border-[#f3efce3d] bg-[#dcdba626]'}`}>
+              <span className={`absolute top-1/2 left-1 size-5 -translate-y-1/2 rounded-full shadow transition-transform ${remember ? 'translate-x-full bg-[#19220f]' : 'bg-[#f4f1df]'}`} />
             </button>
           </div>
         </form>

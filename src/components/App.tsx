@@ -75,7 +75,7 @@ function Lotus({ className = '' }: { className?: string }) {
       <path opacity=".54" d="M50 61C22 65 13 39 23 19c22 4 37 20 27 42Zm0 0c28 4 37-22 27-42-22 4-37 20-27 42Z" />
       <path opacity=".72" d="M50 61C29 73 8 58 6 37c20-6 40 5 44 24Zm0 0c21 12 42-3 44-24-20-6-40 5-44 24Z" />
     </svg>
-  ) : <Image width={300} height={200} src={artwork.lotus} alt="" priority className={className} onError={() => setFailed(true)} draggable={false} />
+  ) : <Image unoptimized width={300} height={200} src={artwork.lotus} alt="" priority className={className} onError={() => setFailed(true)} draggable={false} />
 }
 
 function prefersStillness() {
@@ -94,6 +94,21 @@ export default function App() {
   const signInScreen = useRef<HTMLDivElement>(null)
   const signInLotus = useRef<HTMLImageElement>(null)
   const screen = useRef<HTMLDivElement>(null)
+
+  // On keyboards that resize only the visual viewport, keep controls above the keyboard.
+  useEffect(() => {
+    const viewport = window.visualViewport
+    const frame = screen.current
+    if (!viewport || !frame) return
+    const resize = () => {
+      if (viewport.scale === 1 && viewport.height < document.documentElement.clientHeight - 80) {
+        frame.style.setProperty('--visible-height', `${viewport.height}px`)
+      } else frame.style.removeProperty('--visible-height')
+    }
+    resize()
+    viewport.addEventListener('resize', resize)
+    return () => viewport.removeEventListener('resize', resize)
+  }, [])
   const section = useRef<HTMLElement>(null)
   const lotusSlot = useRef<HTMLDivElement>(null)
   const welcomeLotus = useRef<HTMLDivElement>(null)
@@ -140,7 +155,7 @@ export default function App() {
       const frameBounds = frame.getBoundingClientRect()
       const target = slot.getBoundingClientRect()
       if (!target.width) return
-      const size = Math.min(frameBounds.width * 1.08, frameBounds.height * 0.85)
+      const size = Math.min(frameBounds.width, frameBounds.height * 0.85)
       slot.style.setProperty('--intro-x', `${frameBounds.left + frameBounds.width / 2 - target.left - target.width / 2}px`)
       slot.style.setProperty('--intro-y', `${frameBounds.top + frameBounds.height / 2 - target.top - target.height / 2}px`)
       slot.style.setProperty('--intro-scale', String(size / target.width))
@@ -228,10 +243,10 @@ export default function App() {
   }
 
   return (
-    <div className="grid min-h-svh place-items-center bg-[#10160f] text-cream sm:bg-[radial-gradient(ellipse_at_50%_38%,#283620,#10160f_67%)] sm:p-6">
-    <div ref={screen} className="relative isolate flex h-svh w-full flex-col overflow-hidden bg-[#1b2517] [container-type:inline-size] sm:h-[min(844px,calc(100svh-3rem))] sm:max-w-[390px] sm:rounded-[2.5rem] sm:shadow-[0_28px_100px_#0009] sm:ring-1 sm:ring-white/20">
+    <div className="bg-[#10160f] text-cream">
+    <div ref={screen} className="relative isolate flex h-[var(--visible-height,100dvh)] w-full flex-col overflow-hidden bg-[#1b2517] [container-type:inline-size] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
       <div aria-hidden="true" className="absolute inset-0 -z-30 bg-[radial-gradient(ellipse_at_82%_0%,#739047,transparent_54%),radial-gradient(ellipse_at_8%_68%,#5b7028,transparent_65%)]" />
-      <div aria-hidden="true" className="absolute inset-0 -z-20 bg-size-[100%_100%]" style={{ backgroundImage: `url(${artwork.ambient})` }} />
+      <div aria-hidden="true" className="absolute inset-0 -z-20 bg-size-[100%_100%] sm:bg-cover sm:bg-center" style={{ backgroundImage: `url(${artwork.ambient})` }} />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-15 overflow-hidden">
         {backgroundGlows.map(({ name, classes }) => (
           <div key={name} className={`absolute -inset-[6%] opacity-[.16] blur-[24px] motion-safe:animate-[background-breathe_2s_ease-in-out_infinite] ${classes}`} />
@@ -251,12 +266,12 @@ export default function App() {
           }} />
         </div>
       ) : (
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto [scrollbar-width:none] pl-[max(6cqw,env(safe-area-inset-left))] pr-[max(6cqw,env(safe-area-inset-right))]">
-        <div aria-hidden="true" className="h-[calc(3.75rem+env(safe-area-inset-top))] shrink-0" />
+      <div className="flex min-h-0 flex-1 flex-col overflow-x-clip overflow-y-auto [scrollbar-width:none] pl-[max(6cqw,env(safe-area-inset-left))] pr-[max(6cqw,env(safe-area-inset-right))]">
+        <div aria-hidden="true" className="h-[calc(min(3.75rem,7dvh)+env(safe-area-inset-top))] shrink-0" />
 
-        <main className="grid flex-1 items-end pt-8 pb-[max(clamp(2rem,8svh,4.75rem),calc(env(safe-area-inset-bottom)+1rem))]">
-          <section ref={section} className="w-full">
-            <div ref={lotusSlot} aria-hidden="true" className="-ml-[5cqw] aspect-3/2 w-[34cqw]">
+        <main className="mx-auto grid w-full max-w-4xl flex-1 items-end pt-4 sm:items-center pb-[max(clamp(2rem,8svh,4.75rem),calc(env(safe-area-inset-bottom)+1rem))]">
+          <section ref={section} className="w-full min-w-0 sm:text-center">
+            <div ref={lotusSlot} aria-hidden="true" className="-ml-[5cqw] aspect-3/2 w-[min(34cqw,13rem,32dvh)] sm:mx-auto">
               <div
                 ref={welcomeLotus}
                 className={`relative z-10 size-full motion-safe:transition-[transform] motion-safe:ease-[cubic-bezier(.24,.72,.28,1)] ${isIntro ? '[visibility:var(--intro-visibility,hidden)]' : ''}`}
@@ -276,7 +291,7 @@ export default function App() {
               type="button"
               disabled={account === 'checking'}
               onClick={begin}
-              className={`${primaryButton} mt-[clamp(1.5rem,7svh,3.75rem)] min-h-[clamp(3.5rem,16cqw,4.5rem)] w-full text-lg disabled:opacity-80`}
+              className={`${primaryButton} mt-[clamp(1.5rem,7svh,3.75rem)] min-h-[clamp(3.5rem,16cqw,4.5rem)] w-full sm:max-w-sm text-lg disabled:opacity-80`}
             >
               {account === 'checking' ? 'Checking your account…' : <>Begin <ArrowIcon /></>}
             </button>

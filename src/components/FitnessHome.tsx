@@ -32,9 +32,9 @@ function Photo({ name, className }: { name: string; className: string }) {
   const imagePath = name === 'lotus' ? 'intro/lotus.webp' : `fitness/${name}.webp`
   return failed ? (
     <div aria-hidden="true" className={`${className} grid place-items-center bg-[#465333] text-[#e0e9c9]`}>
-      <Glyph name={name === 'lotus' ? 'Lotus' : name === 'avatar' ? 'Profile' : 'Workout'} size={30} />
+      <Glyph name={name === 'lotus' ? 'Lotus' : 'Workout'} size={30} />
     </div>
-  ) : <Image width={name === 'lotus' ? 300 : 216} height={216} alt="" src={`/${imagePath}`} className={name === 'lotus' ? `${className} lotus-glow` : className} onError={() => setFailed(true)} />
+  ) : <Image unoptimized width={name === 'lotus' ? 300 : 216} height={216} alt="" src={`/${imagePath}`} className={name === 'lotus' ? `${className} lotus-glow` : className} onError={() => setFailed(true)} />
 }
 
 function CardVideo({ name }: { name: 'workout' }) {
@@ -84,7 +84,7 @@ function CardVideo({ name }: { name: 'workout' }) {
         playsInline
         preload="none"
         aria-hidden="true"
-        className={`pointer-events-none ${mediaClass} scale-105`}
+        className={`pointer-events-none ${mediaClass}`}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onError={() => setFailed(true)}
@@ -102,34 +102,6 @@ function CardVideo({ name }: { name: 'workout' }) {
         {playing ? <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3v14H7zm7 0h3v14h-3z" /></svg> : <Glyph name="Play" size={18} />}
       </button>
     </>
-  )
-}
-
-function Activity({ minutes, calories }: { minutes: number; calories: number }) {
-  const metrics = [
-    { name: 'Steps', value: '6,842 / 10,000', color: '#cee982', progress: .6842, radius: 51 },
-    { name: 'Calories', value: `${calories.toLocaleString('en-US')} kcal`, color: '#ffdc73', progress: calories / 2000, radius: 38 },
-    { name: 'Active', value: `${minutes} min`, color: '#adb9f4', progress: minutes / 60, radius: 26 },
-  ]
-  return (
-    <section aria-label="Activity summary" className={`${panel} grid grid-cols-[1fr_.96fr] items-center gap-4 p-[5cqw]`}>
-      <svg aria-hidden="true" viewBox="0 0 114 114" className="block w-full overflow-visible">
-        {metrics.map(({ name, color, progress, radius }) => (
-          <g key={name} transform="rotate(-90 57 57)">
-            <circle cx="57" cy="57" r={radius} fill="none" stroke="#e3eab9" strokeOpacity=".14" strokeWidth="6" />
-            <circle cx="57" cy="57" r={radius} fill="none" stroke={color} strokeWidth="6" pathLength="100" strokeDasharray={`${Math.min(progress, .999) * 100} 100`} strokeLinecap="round" />
-          </g>
-        ))}
-      </svg>
-      <dl className="space-y-1.5">
-        {metrics.map(({ name, value, color }) => (
-          <div key={name} className="grid grid-cols-[auto_1fr] gap-x-2.5">
-            <span aria-hidden="true" className="mt-1.5 size-3 rounded-full" style={{ backgroundColor: color }} />
-            <div className="flex flex-col-reverse"><dt className="text-sm leading-tight text-[#e0e2d0]">{name}</dt><dd className="text-sm font-bold leading-tight text-[#fbfaed]">{value}</dd></div>
-          </div>
-        ))}
-      </dl>
-    </section>
   )
 }
 
@@ -166,8 +138,6 @@ export default function FitnessHome({ onWelcome, logoRef, account }: { onWelcome
   const frame = useRef<HTMLDivElement>(null)
   const workoutLogo = useRef<HTMLImageElement>(null)
   const flyingLotus = useRef<HTMLDivElement>(null)
-  const minutes = 43
-  const calories = 1350
 
   useEffect(() => {
     scrollArea.current?.scrollTo({ top: 0 })
@@ -228,12 +198,14 @@ export default function FitnessHome({ onWelcome, logoRef, account }: { onWelcome
     setPage(next)
   }
 
+  const coach = page === 'Home' ? lotusPropsFor(workoutPlanner) : null
+
   return (
-    <div ref={frame} className="group/fitness relative flex min-h-0 min-w-0 flex-1 flex-col text-[#f4f1df]">
-      <div ref={scrollArea} className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-[3cqw] pt-[calc(.5rem+env(safe-area-inset-top))] pb-5 [scrollbar-width:none]">
-      {page === 'Home' ? (
-        <main className="min-w-0">
-          <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-1.5 pt-3 pb-4">
+    <div ref={frame} className="group/fitness relative mx-auto flex min-h-0 w-full max-w-dashboard flex-1 flex-col wide:flex-row-reverse text-[#f4f1df]">
+      <div ref={scrollArea} className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-y-contain px-(--gutter) pt-[calc(.5rem+env(safe-area-inset-top))] pb-5 [scrollbar-width:none]">
+      {coach ? (
+        <main className="mx-auto grid min-w-0 grid-cols-1 gap-[min(4cqw,1.75rem)] md:grid-cols-[minmax(0,1.1fr)_minmax(18rem,1fr)]">
+          <header className="col-span-full grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-1.5 pt-3 pb-4">
             <div className="grid size-[clamp(44px,14cqw,55px)] shrink-0 place-items-center">
               <div ref={logoRef} className="pointer-events-none relative z-10 aspect-3/2 w-full">
                 <Photo name="lotus" className="size-full object-contain" />
@@ -246,14 +218,14 @@ export default function FitnessHome({ onWelcome, logoRef, account }: { onWelcome
             </button>
           </header>
 
-          <div className={`mt-[10mm] ${homeReveal} [animation-delay:180ms]`}>
+          <div className={`mt-[min(5dvh,1.4rem)] md:mt-0 ${homeReveal} [animation-delay:180ms]`}>
             {cards.map(({ title, label, image, page: target }) => (
-              <article key={image} className={`relative h-[min(50svh,422px)] w-full overflow-hidden rounded-[1.3rem] border border-[#e6ecc045] bg-[#283522]`}>
+              <article key={image} className={`relative flex min-h-[clamp(15rem,50svh,28rem)] w-full items-end overflow-hidden sm:min-h-[clamp(20rem,56dvh,36rem)] md:h-full rounded-[1.3rem] border border-[#e6ecc045] bg-[#283522]`}>
                 <CardVideo name={image} />
                 <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(0deg,#11160cf2,transparent_78%),linear-gradient(90deg,#10140c77,transparent_80%)]" />
-                <div className="absolute inset-x-0 bottom-0 p-[3.5cqw]">
-                  <h2 className="mb-2 max-w-[8ch] text-[clamp(1.125rem,5.3cqw,1.42rem)] leading-[1.04] font-extrabold tracking-tight">{title}</h2>
-                  <button type="button" onClick={() => open(target)} className="flex min-h-11 items-center gap-2 rounded-full bg-[#f1eddb] pr-1.5 pl-3 text-sm font-extrabold whitespace-nowrap text-[#232619]">
+                <div className="relative min-w-0 p-[min(3.5cqw,2.5rem)] pt-16">
+                  <h2 className="mb-2 max-w-[8ch] text-[clamp(1.125rem,5.3cqw,1.42rem)] md:text-3xl wide:text-4xl leading-[1.04] font-extrabold tracking-tight">{title}</h2>
+                  <button type="button" onClick={() => open(target)} className="flex min-h-11 items-center gap-2 rounded-full bg-[#f1eddb] pr-1.5 pl-3 text-sm font-extrabold text-[#232619]">
                     {label}<span className="grid size-7 place-items-center rounded-full bg-[#cce881]"><Glyph name="Play" size={14} /></span>
                   </button>
                 </div>
@@ -261,27 +233,40 @@ export default function FitnessHome({ onWelcome, logoRef, account }: { onWelcome
             ))}
           </div>
 
-          <section className={`${panel} mt-[4cqw] px-[4cqw] py-[clamp(1.25rem,6cqw,1.75rem)] ${homeReveal} [animation-delay:340ms]`}>
-            <LotusAssistant inline {...lotusPropsFor(workoutPlanner)} onOpenPlan={() => open('Workout')} />
+          <section className={`${panel} min-w-0 px-[min(4cqw,2rem)] md:flex md:flex-col py-[clamp(1.25rem,6cqw,1.75rem)] ${homeReveal} [animation-delay:340ms]`}>
+            <LotusAssistant inline {...coach} onOpenPlan={() => open('Workout')} />
           </section>
-          <div className={`mt-[4cqw] ${homeReveal} [animation-delay:500ms]`}><Activity minutes={minutes} calories={calories} /></div>
+          <section aria-labelledby="week-overview" className={`${panel} ${homeReveal} col-span-full hidden p-5 lg:block`}>
+            <div className="mb-2 flex items-center justify-between gap-3">
+              <h2 id="week-overview" className="text-lg font-extrabold">This week</h2>
+              <button type="button" className="min-h-11 rounded-full px-3 text-sm font-bold text-lime hover:bg-white/10" onClick={() => open('Workout')}>Open planner &nearr;</button>
+            </div>
+            <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-2">
+              {coach.weekPlans.map(({ dayKey, dayLabel, title, exercises }) => (
+                <li key={dayKey} className="min-w-0 rounded-2xl bg-black/15 p-3">
+                  <span className="block text-sm font-bold text-lime">{dayLabel}</span>
+                  <span className="mt-1 block text-sm">{title || (exercises.length ? `${exercises.length} exercises` : 'Unplanned')}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
         </main>
       ) : (
         page === 'Workout' ? <WorkoutPlanner heading={heading} planner={workoutPlanner} logoRef={workoutLogo} logoInFlight={Boolean(flightOrigin)} onInterruptFlight={() => setFlightOrigin(null)} /> : (
-        <main key={page} className={`px-1 pt-5 ${rise}`}>
+        <main key={page} className={`mx-auto max-w-reading px-1 pt-5 ${rise}`}>
           <h1 ref={heading} tabIndex={-1} className="mb-5 text-3xl font-extrabold tracking-tight">{page}</h1>
           {page === 'Notifications' && <section className={`${panel} p-4`}><h2 className="font-bold">Your exercise log is ready</h2><p className="mb-3 text-sm text-[#e4e5d1]">Add your own exercises and log active minutes as you complete them.</p><button type="button" className={action} onClick={() => open('Workout')}>Open exercise log</button></section>}
-          {page === 'Profile' && <section className={`${panel} p-4`}><Photo name="avatar" className="mb-3 size-16 rounded-full object-cover" /><ProfileAccount account={account} onWelcome={onWelcome} action={action} /></section>}
+          {page === 'Profile' && <section className={`${panel} p-4`}><ProfileAccount account={account} onWelcome={onWelcome} action={action} /></section>}
         </main>
         )
       )}
       </div>
-      <div className={`mb-[6mm] shrink-0 px-[5.5cqw] ${rise} [animation-delay:210ms] group-has-[[data-exercise-picker]]/fitness:invisible`}>
-        <nav aria-label="Main navigation" className={`${panel} grid grid-cols-3 rounded-full! px-[2.5cqw] pt-1 pb-[max(.25rem,env(safe-area-inset-bottom))]`}>
+      <div className={`mx-auto mb-[max(min(3dvh,1.4rem),env(safe-area-inset-bottom))] w-full max-w-xl shrink-0 px-[min(5.5cqw,2rem)] wide:my-auto wide:max-h-full wide:w-auto wide:overflow-y-auto wide:py-4 wide:px-4 ${rise} [animation-delay:210ms] group-has-[[data-exercise-picker]]/fitness:invisible`}>
+        <nav aria-label="Main navigation" className={`${panel} grid grid-cols-3 rounded-full! px-[min(2.5cqw,1rem)] py-1 wide:grid-cols-1 wide:gap-3 wide:rounded-3xl! wide:p-3`}>
           {tabs.map((tab) => {
             const current = page === tab || (tab === 'Home' && page === 'Notifications')
-            return <button key={tab} type="button" aria-label={tab} aria-current={current ? 'page' : undefined} onClick={() => open(tab)} className={`grid min-h-[clamp(44px,13cqw,52px)] place-items-center rounded-full hover:bg-white/10 ${page === 'Workout' && current ? 'bg-[#202713] text-[#cee982]' : ''}`}>
-              <span className={`grid size-9 place-items-center rounded-full ${current && page !== 'Workout' ? 'bg-[#cce881] text-[#202816]' : ''}`}><Glyph name={tab} size={23} /></span>
+            return <button key={tab} type="button" aria-label={tab} aria-current={current ? 'page' : undefined} onClick={() => open(tab)} className={`grid min-h-[clamp(44px,13cqw,52px)] place-items-center wide:flex wide:gap-3 wide:px-4 rounded-full hover:bg-white/10 sm:flex sm:items-center sm:justify-center sm:gap-2 wide:justify-start ${page === 'Workout' && current ? 'bg-[#202713] text-[#cee982]' : ''}`}>
+              <span className={`grid size-9 place-items-center rounded-full ${current && page !== 'Workout' ? 'bg-[#cce881] text-[#202816]' : ''}`}><Glyph name={tab} size={23} /></span><span className="hidden text-sm font-bold sm:block">{tab}</span>
             </button>
           })}
         </nav>

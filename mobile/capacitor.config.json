@@ -1,0 +1,11 @@
+{
+  "appId": "com.dattatallam.gymapp",
+  "appName": "Stillroom",
+  "webDir": "www",
+  "backgroundColor": "#1b2517",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#1b2517",
+    "preferredContentMode": "mobile"
+  }
+}

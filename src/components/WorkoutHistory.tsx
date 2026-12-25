@@ -32,7 +32,7 @@ export default function WorkoutHistory({ exercise, onExercise }: { exercise: str
   }, [exercise, page, revision])
 
   return (
-    <div className="grid gap-3">
+    <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-2 [&>:not(article)]:col-span-full [&>article:only-of-type]:col-span-full">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="min-w-0 text-sm text-[#e4e5d1]">{exercise ? `Past sets for ${exercise}` : 'Completed workouts, newest first.'}</p>
         {!pending && !error && <button type="button" className={secondary} disabled={signingOut} onClick={async () => {

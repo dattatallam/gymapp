@@ -473,7 +473,7 @@ export default function LotusAssistant({
     setVoiceError('')
     recognitionRef.current?.stop()
     if (typeof window !== 'undefined') window.speechSynthesis?.cancel()
-    micButton.current?.focus({ preventScroll: true })
+    requestAnimationFrame(() => micButton.current?.focus({ preventScroll: true }))
   }
 
   function tapOrb() {
@@ -484,9 +484,14 @@ export default function LotusAssistant({
 
   useEffect(() => {
     if (!voiceChat) return
+    const root = document.getElementById('root')
+    if (root) root.inert = true
     const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') stopVoiceChat() }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      if (root) root.inert = false
+      window.removeEventListener('keydown', onKey)
+    }
   })
 
   const latestLotus = [...messages].reverse().find((msg) => msg.role === 'lotus')
@@ -499,11 +504,11 @@ export default function LotusAssistant({
       : voiceError || (listening && heard ? `“${heard}”` : heard && thinking ? `“${heard}”` : latestLotus?.text ?? 'Tell me what you trained, or ask me anything about your workouts.')
 
   return (
-    <div className={inline ? 'flex max-h-[calc(min(34rem,68svh)-35mm)] min-h-0 flex-col' : 'flex min-h-0 flex-1 flex-col'}>
+    <div className={inline ? `flex min-h-64 flex-col md:flex-1 ${menuOpen || pendingFiles.length ? 'max-h-[max(32rem,70dvh)]' : 'max-h-[clamp(23rem,54dvh,30rem)] md:max-h-[clamp(23rem,60dvh,40rem)]'}` : 'mx-auto flex min-h-64 w-full max-w-reading flex-1 flex-col'}>
       {inline ? (
         <header className="flex shrink-0 items-center gap-2.5 pb-3">
           <div className="grid size-9 shrink-0 place-items-center rounded-full border border-[#f3efce30] bg-[#242e1e]">
-            <Image width={32} height={22} src="/intro/lotus.webp" alt="" className="lotus-glow h-4 w-6 object-contain" />
+            <Image unoptimized width={32} height={22} src="/intro/lotus.webp" alt="" className="lotus-glow h-4 w-6 object-contain" />
           </div>
           <div className="min-w-0">
             <h2 className="text-lg leading-tight font-extrabold tracking-tight text-cream">Lotus ai</h2>
@@ -513,7 +518,7 @@ export default function LotusAssistant({
       ) : (
         <header className="flex shrink-0 items-center justify-center gap-2.5 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-3">
           <div className="grid size-8 shrink-0 place-items-center rounded-full border border-[#f3efce30] bg-[#242e1e]">
-            <Image width={32} height={22} src="/intro/lotus.webp" alt="" className="lotus-glow h-4 w-6 object-contain" />
+            <Image unoptimized width={32} height={22} src="/intro/lotus.webp" alt="" className="lotus-glow h-4 w-6 object-contain" />
           </div>
           <h1 ref={heading} tabIndex={-1} className="text-base leading-tight font-extrabold tracking-tight text-cream">
             Lotus
@@ -521,7 +526,7 @@ export default function LotusAssistant({
         </header>
       )}
 
-      <div ref={thread} className={`min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-y-contain pb-4 [scrollbar-width:none] ${inline ? '' : 'px-4'}`}>
+      <div ref={thread} className={`min-h-24 flex-1 space-y-4 overflow-y-auto overscroll-y-contain pb-4 [scrollbar-width:none] ${inline ? '' : 'px-4'}`}>
         {messages.length === 0 && (
           <div className="flex min-h-full flex-col justify-end gap-3.5 pb-2">
             <div className="px-2 text-center">
@@ -697,7 +702,7 @@ export default function LotusAssistant({
         />
 
         {menuOpen && (
-          <div className={`${cardSurface} mb-2.5 grid gap-1 p-2`}>
+          <div className={`${cardSurface} mb-2.5 grid max-h-36 gap-1 overflow-y-auto p-2`}>
             <button
               type="button"
               onClick={() => photoInputRef.current?.click()}
@@ -728,13 +733,13 @@ export default function LotusAssistant({
         )}
 
         {pendingFiles.length > 0 && (
-          <div className="mb-2 flex flex-wrap gap-2 px-1">
+          <div className="mb-2 flex max-h-24 flex-wrap gap-2 overflow-y-auto px-1">
             {pendingFiles.map((file) => (
               <div key={file.id} className="flex items-center gap-2 rounded-xl border border-[#dafda445] bg-[#242e1e] px-2.5 py-1.5 text-xs text-cream">
                 {file.previewUrl && (
                   <Image unoptimized src={file.previewUrl} alt="" width={28} height={28} className="size-7 rounded-md object-cover" />
                 )}
-                <span className="max-w-36 truncate font-semibold">{file.name}</span>
+                <span className="max-w-[min(36vw,9rem)] truncate font-semibold">{file.name}</span>
                 <button
                   type="button"
                   aria-label={`Remove ${file.name}`}
@@ -753,9 +758,9 @@ export default function LotusAssistant({
             event.preventDefault()
             sendPrompt(input)
           }}
-          className="flex items-center gap-2.5"
+          className="flex items-center gap-1 sm:gap-2.5"
         >
-          <div className={`${pillSurface} flex min-h-13 min-w-0 flex-1 items-center gap-2 rounded-full px-2.5`}>
+          <div className={`${pillSurface} flex min-h-13 min-w-0 flex-1 items-center gap-1 rounded-full px-1 min-[390px]:gap-2 min-[390px]:px-2.5`}>
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
@@ -822,9 +827,9 @@ export default function LotusAssistant({
           role="dialog"
           aria-modal="true"
           aria-label="Voice chat with Lotus"
-          className="fixed inset-0 z-[200] flex flex-col items-center overflow-y-auto bg-[radial-gradient(circle_at_50%_36%,#2f4020_0%,#141b11_55%,#0b0f09_100%)] px-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-cream motion-safe:animate-[voice-in_320ms_ease-out]"
+          className="fixed inset-0 z-[200] flex flex-col items-center overflow-y-auto overscroll-contain wrap-anywhere [&>*]:min-w-0 [&>*]:shrink-0 bg-[radial-gradient(circle_at_50%_36%,#2f4020_0%,#141b11_55%,#0b0f09_100%)] px-[max(1.5rem,env(safe-area-inset-left),env(safe-area-inset-right))] pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-cream motion-safe:animate-[voice-in_320ms_ease-out]"
         >
-          <div className="flex w-full max-w-[390px] items-center justify-between">
+          <div className="flex w-full max-w-reading items-center justify-between">
             <p className="text-sm font-bold tracking-wide text-[#e4e5d1]">Lotus voice</p>
             <button
               type="button"
@@ -842,7 +847,7 @@ export default function LotusAssistant({
             disabled={needsMic}
             onClick={tapOrb}
             aria-label={listening ? 'Stop listening and send' : 'Tap to talk to Lotus'}
-            className="mt-[7svh] grid size-[min(76vw,19rem)] shrink-0 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime"
+            className="mt-[5dvh] grid size-[min(72vw,42dvh,24rem)] grid-cols-1 grid-rows-1 max-w-full shrink-0 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime"
           >
             <video
               src="/lotus/voice-orb.mp4"
@@ -852,7 +857,7 @@ export default function LotusAssistant({
               muted
               playsInline
               aria-hidden="true"
-              className={`pointer-events-none size-full rounded-full object-cover mix-blend-screen transition-[opacity,scale] duration-500 ${
+              className={`pointer-events-none size-full min-h-0 min-w-0 rounded-full object-cover mix-blend-screen transition-[opacity,scale] duration-500 ${
                 speaking
                   ? 'motion-safe:animate-[orb-speak_0.9s_ease-in-out_infinite]'
                   : listening
@@ -864,8 +869,8 @@ export default function LotusAssistant({
             />
           </button>
 
-          <p role="status" aria-live="polite" className="mt-6 text-xl font-extrabold tracking-tight">{voiceStatus}</p>
-          <p className="mt-2 line-clamp-5 min-h-[3lh] w-full max-w-[340px] text-center text-sm leading-relaxed text-[#cfd7be]">{voiceText}</p>
+          <p role="status" aria-live="polite" className="mt-6 max-w-full text-center text-xl font-extrabold wrap-anywhere tracking-tight">{voiceStatus}</p>
+          <p className="mt-2 min-h-[3lh] w-full max-w-lg wrap-anywhere text-center text-sm leading-relaxed text-[#cfd7be]">{voiceText}</p>
 
           {needsMic && (
             <button
@@ -873,14 +878,14 @@ export default function LotusAssistant({
               autoFocus
               disabled={micAccess === 'requesting'}
               onClick={() => { if (micAccess === 'denied') setMicAccess('ask'); void requestMicrophone() }}
-              className="mt-5 min-h-12 rounded-full bg-[#c9eb7d] px-6 text-sm font-extrabold text-[#19220f] hover:bg-lime disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+              className="mt-5 min-h-12 max-w-full rounded-full bg-[#c9eb7d] px-6 text-sm font-extrabold text-[#19220f] hover:bg-lime disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
             >
               {micAccess === 'requesting' ? 'Waiting for permission…' : micAccess === 'denied' ? 'Try again' : 'Allow microphone'}
             </button>
           )}
 
           {latestLotus?.action && !latestLotus.actionStatus && !listening && (
-            <div className="mt-4 flex gap-2">
+            <div className="mt-4 flex max-w-full flex-wrap justify-center gap-2">
               <button type="button" onClick={() => answerAction(latestLotus, true)} className="min-h-11 rounded-full bg-[#c9eb7d] px-5 text-sm font-extrabold text-[#19220f] hover:bg-lime focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime">
                 {latestLotus.action.kind === 'removed' ? 'Remove' : 'Save'}
               </button>
@@ -890,7 +895,7 @@ export default function LotusAssistant({
             </div>
           )}
 
-          <p className="mt-auto pt-8 text-center text-xs text-[#b8c4a2]">
+          <p className="mt-auto w-full max-w-lg pt-8 text-center text-xs text-[#b8c4a2]">
             Tap the orb to talk or interrupt · say “yes” or “no” to confirm changes
           </p>
         </div>,
