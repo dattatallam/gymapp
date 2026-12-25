@@ -14,8 +14,8 @@ test "$(value CFBundleIdentifier)" = com.dattatallam.gymapp
 test "$(value CFBundleSupportedPlatforms:0)" = iPhoneOS
 test "$(value DTPlatformName)" = iphoneos
 exe="$app/$(value CFBundleExecutable)"
-lipo -verify_arch arm64 "$exe"
-xcrun vtool -show-build "$exe" | grep -Eq 'platform IOS$'
+lipo "$exe" -verify_arch arm64
+xcrun vtool -show-build "$exe" | grep -Ei 'platform[[:space:]]+IOS[[:space:]]*$'
 test ! -f "$app/embedded.mobileprovision"
 test ! -d "$app/_CodeSignature"
 for asset in public/index.html public/app.js public/app.css Assets.car; do test -s "$app/$asset"; done
