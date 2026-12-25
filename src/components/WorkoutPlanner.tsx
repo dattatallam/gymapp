@@ -1,25 +1,13 @@
 import Image from 'next/image'
 import { useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } from 'react'
-import exerciseCatalog from './exercise-catalog.json'
+import { exerciseLibrary, type Exercise } from '@/lib/exercise-library'
 import WorkoutHistory from './WorkoutHistory'
 import ExploreRoutines from './ExploreRoutines'
 import LotusAssistant, { LotusPromptLauncher } from './LotusAssistant'
 import { SIGNED_OUT_EVENT } from './SignInPage'
 import { logWorkout } from '@/app/(frontend)/workout-actions'
 
-export type Exercise = { name: string; image: string; referenceImage?: string; sets: number; reps: string; kg: number; equipment: string; muscle: string; prescription?: string }
-const exerciseDefaults: Exercise[] = [
-  { name: 'Bench Press (Barbell)', image: 'bench', sets: 3, reps: '8–10', kg: 80, equipment: 'Barbell', muscle: 'Chest' },
-  { name: 'Bench Press (Dumbbell)', image: '', sets: 3, reps: '10', kg: 0, equipment: 'Dumbbell', muscle: 'Chest' },
-  { name: 'Bent Over Row (Barbell)', image: '', sets: 3, reps: '10', kg: 0, equipment: 'Barbell', muscle: 'Upper Back' },
-  { name: 'Bicep Curl (Dumbbell)', image: '', sets: 3, reps: '12', kg: 0, equipment: 'Dumbbell', muscle: 'Biceps' },
-  { name: 'Cable Fly Crossovers', image: '', sets: 3, reps: '12', kg: 0, equipment: 'Cable', muscle: 'Chest' },
-  { name: 'Deadlift (Barbell)', image: 'deadlift', sets: 3, reps: '5', kg: 120, equipment: 'Barbell', muscle: 'Glutes' },
-  { name: 'Face Pull', image: '', sets: 3, reps: '12', kg: 0, equipment: 'Cable', muscle: 'Shoulders' },
-  { name: 'Squat', image: 'squat', sets: 3, reps: '8', kg: 100, equipment: 'Barbell', muscle: 'Quads' },
-  { name: 'Push-ups', image: '', sets: 3, reps: '12', kg: 0, equipment: 'Bodyweight', muscle: 'Chest' },
-  { name: 'Dumbbell Row', image: '', sets: 3, reps: '10', kg: 0, equipment: 'Dumbbell', muscle: 'Upper Back' },
-]
+export type { Exercise }
 type PlannedSet = { id: string; kg: string; reps: string }
 type RoutineNote = { id: string; text: string }
 type Lift = Exercise & {
@@ -43,14 +31,7 @@ function planLift(exercise: Exercise, fromTemplate = false): Lift {
     repMode: fromTemplate && /[–-]/.test(exercise.reps) ? 'range' : 'reps',
   }
 }
-const [, , , , , , , squat, pushUps] = exerciseDefaults
-const defaultsByName = new Map(exerciseDefaults.map((item) => [item.name, item]))
-defaultsByName.set('Squat (Barbell)', squat)
-defaultsByName.set('Push Up', pushUps)
-const library: Exercise[] = exerciseCatalog.map(([name, muscle, equipment, slug]) => {
-  const defaults = defaultsByName.get(name)
-  return { name, muscle, equipment, image: defaults?.image ?? '', referenceImage: `exercise-catalog/${slug}.webp`, sets: defaults?.sets ?? 3, reps: defaults?.reps ?? '10', kg: defaults?.kg ?? 0 }
-})
+const library = exerciseLibrary
 const exerciseFilters = [
   { key: 'equipment', label: 'Equipment', all: 'All Equipment' },
   { key: 'muscle', label: 'Muscle Group', all: 'All Muscles' },
@@ -127,6 +108,50 @@ export function useWorkoutPlanner() {
     setPlans((current) => ({ ...current, [dayKey]: plan }))
   }
   return { date, setDate, plans, save, saveForKey }
+}
+
+// Lotus props for surfaces outside the planner (the Home chat). Saves go straight to the week's plans.
+export function lotusPropsFor({ date, plans, saveForKey }: ReturnType<typeof useWorkoutPlanner>) {
+  const monday = shift(date, -((date.getDay() + 6) % 7))
+  const currentDayKey = keyFor(date)
+  const weekDays = Array.from({ length: 7 }, (_, i) => {
+    const day = shift(monday, i)
+    return { key: keyFor(day), label: weekday.format(day) }
+  })
+  const weekPlans = weekDays.map(({ key, label }) => {
+    const plan = plans[key] ?? emptyPlan
+    return {
+      dayKey: key,
+      dayLabel: label,
+      title: plan.title,
+      exercises: plan.lifts.map((lift) => ({
+        name: lift.name,
+        muscle: lift.muscle,
+        sets: lift.rows.length,
+        reps: lift.rows[0]?.reps || lift.reps,
+        kg: Number(lift.rows[0]?.kg) || lift.kg,
+      })),
+    }
+  })
+  return {
+    catalog: library,
+    currentDayKey,
+    currentDayLabel: weekday.format(date),
+    weekDays,
+    weekPlans,
+    onSaveWorkout: (dayKey: string, routineTitle: string, exercises: Exercise[], mergeMode: 'merge' | 'replace') => {
+      const base = plans[dayKey] ?? emptyPlan
+      const added = exercises.map((exercise) => planLift(exercise, true))
+      saveForKey(dayKey, {
+        title: mergeMode === 'replace' || !base.title.trim() ? routineTitle : base.title,
+        lifts: mergeMode === 'replace' ? added : [...base.lifts, ...added],
+      })
+    },
+    onRemoveExercise: (dayKey: string, exerciseName: string) => {
+      const base = plans[dayKey] ?? emptyPlan
+      saveForKey(dayKey, { ...base, lifts: base.lifts.filter((lift) => lift.name !== exerciseName) })
+    },
+  }
 }
 
 type IconName = 'plus' | 'dots' | 'lift' | 'search' | 'info' | 'check' | 'close' | 'history' | 'note' | 'chevron' | 'options'
@@ -730,7 +755,7 @@ export default function WorkoutPlanner({ heading, planner, logoRef, logoInFlight
               className={`${exerciseFocus} ${pale} flex min-h-12 items-center justify-center gap-2 text-sm`}>
               <Icon name="plus" size={20} /> Add exercise
             </button>
-            <LotusPromptLauncher onOpen={() => openRoutineView('lotus')} />
+            <LotusPromptLauncher className="mt-[5mm]" onOpen={() => openRoutineView('lotus')} />
             {lifts.length > 0 && <button type="submit" value="log" disabled={logPending} className={`${exerciseFocus} ${glass} flex min-h-11 items-center justify-center gap-2 text-sm font-bold hover:bg-[#dcdba640]`}><Icon name="check" size={18} /> {logPending ? 'Logging workout…' : 'Log workout'}</button>}
           </div>
         </form>

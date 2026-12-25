@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useState, type FormEvent, type RefObject } from 'react'
+import { accountFromUser, accountServer, setRememberSession, supabase } from '@/lib/supabase-browser'
 
 export type Account = { name: string; email: string }
 
@@ -34,17 +35,41 @@ function PasswordField({ name, autoComplete }: { name: 'password' | 'confirm'; a
   )
 }
 
-export async function accountRequest(body: Record<string, unknown>): Promise<{ account?: Account } | { error: string }> {
+export async function accountRequest(body: Record<string, unknown>): Promise<{ account?: Account; notice?: string } | { error: string }> {
+  const { action, email, password, username, remember } = body
   try {
-    const response = await fetch('/api/workout-account', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
+    const auth = supabase().auth
+    if (action === 'logout') {
+      const { error } = await auth.signOut({ scope: 'local' })
+      if (error && error.name !== 'AuthSessionMissingError') throw error
+      return {}
+    }
+    if (typeof password !== 'string' || !password.trim() || password.length < 8 || password.length > 128) {
+      return { error: 'Enter a password of 8–128 characters.' }
+    }
+    const name = typeof username === 'string' ? username.trim().toLowerCase() : ''
+    if (action === 'signup') {
+      if (!/^[a-z0-9_.]{3,30}$/.test(name)) {
+        return { error: 'Use 3–30 letters, numbers, dots, or underscores for your username.' }
+      }
+      const address = typeof email === 'string' ? email.trim().toLowerCase() : ''
+      if (address.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
+        return { error: 'Enter a valid email address.' }
+      }
+    } else if (!name) {
+      return { error: 'Enter your username.' }
+    }
+    setRememberSession(remember !== false)
+    const result = await accountServer(action === 'signup' ? 'signup' : 'login', {
+      username: name, password, ...(action === 'signup' ? { email } : {}),
     })
-    const result = await response.json()
-    return response.ok ? { account: result.account as Account | undefined } : { error: String(result.error || 'Please try again.') }
+    if ('error' in result) return result
+    if (!result.session) return { notice: 'Check your email for a confirmation link, then come back and log in with your username.' }
+    const { data, error } = await auth.setSession(result.session)
+    if (error || !data.user) return { error: 'Could not start your session. Try logging in again.' }
+    return { account: accountFromUser(data.user) }
   } catch {
-    return { error: 'Could not reach the server. Please try again.' }
+    return { error: 'Could not reach Supabase. Check your connection and try again.' }
   }
 }
 
@@ -56,6 +81,7 @@ export default function SignInPage({ animateEntrance, logoRef, onSignedIn }: { a
   const [remember, setRemember] = useState(true)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
   const [logoFailed, setLogoFailed] = useState(false)
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -68,6 +94,7 @@ export default function SignInPage({ animateEntrance, logoRef, onSignedIn }: { a
     }
     setPending(true)
     setError('')
+    setNotice('')
     const result = await accountRequest({
       action: signup ? 'signup' : 'login',
       username: String(values.get('username')).trim(),
@@ -78,12 +105,17 @@ export default function SignInPage({ animateEntrance, logoRef, onSignedIn }: { a
     setPending(false)
     if ('error' in result) setError(result.error)
     else if (result.account) onSignedIn(result.account)
+    else if (result.notice) {
+      setMode('login')
+      setNotice(result.notice)
+    }
     else setError('Could not start your session. Try logging in again.')
   }
 
   function switchMode(next: boolean) {
     if (next !== signup) setMode(next ? 'signup' : 'login')
     setError('')
+    setNotice('')
   }
 
   const tab = (active: boolean) => `min-h-10 rounded-full text-sm font-bold transition-colors ${active ? 'bg-[#c9eb7d] text-[#19220f] shadow-[inset_0_1px_0_#f2ffcf]' : 'text-[#e4e5d1] hover:text-[#f4f1df]'}`
@@ -109,12 +141,13 @@ export default function SignInPage({ animateEntrance, logoRef, onSignedIn }: { a
         </div>
         <form key={signup ? 'signup' : 'login'} onSubmit={submit} className="mt-9 flex flex-1 flex-col">
           <div className={`grid gap-6 ${animateEntrance || mode !== 'initial' ? 'motion-safe:animate-[dashboard-rise_420ms_ease-out_backwards]' : ''}`}>
-            <label className={label}>Username<input name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} required maxLength={40} className={`${field} min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9eb7d]`} /></label>
-            {signup && <label className={label}>Email<input name="email" type="email" autoComplete="email" required maxLength={254} className={field} /></label>}
+            <label className={label}>Username<input name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} required maxLength={signup ? 30 : 254} className={`${field} min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9eb7d]`} /></label>
+            {signup && <label className={label}>Email<input name="email" type="email" autoComplete="email" autoCapitalize="none" spellCheck={false} required maxLength={254} className={field} /></label>}
             <PasswordField name="password" autoComplete={signup ? 'new-password' : 'current-password'} />
             {signup && <PasswordField name="confirm" autoComplete="new-password" />}
           </div>
           {error && <p role="alert" className="mt-5 text-sm text-[#ffe2cb]">{error}</p>}
+          {notice && <p role="status" className="mt-5 text-sm text-[#f4f1df]">{notice}</p>}
           <button type="submit" disabled={pending} className="mt-10 min-h-13 w-full rounded-2xl border border-[#e2ffb1] bg-[#d4fa99] text-base font-bold text-[#14200e] shadow-[inset_0_1px_0_#f2ffcf,0_7px_28px_#b9ef5c25] transition-colors hover:bg-[#e5ffb8] disabled:opacity-70">
             {pending ? 'Please wait…' : signup ? 'Sign up' : 'Login'}
           </button>

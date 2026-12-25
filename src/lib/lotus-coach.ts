@@ -1,3 +1,5 @@
+import 'server-only'
+// The training programs are private: only Lotus reads them, and only on the server.
 import programs from '@/components/explore-programs.json'
 
 export type CoachExercise = {
@@ -161,11 +163,12 @@ export function getAdaptiveRecommendations(
     let sIndex = program.sessions.findIndex((s) => sessionMatcher(s.name.toLowerCase()))
     if (sIndex < 0) sIndex = 0
     const session = program.sessions[sIndex]
-    const id = `${program.id}-${session.day}`
+    const id = `rec-${pIndex}-${sIndex}`
+    const sessionName = session.name.replace(/\s+[ABC]$/, '')
     if (results.some((item) => item.id === id)) return
     results.push({
       id,
-      title: `${program.name} · ${session.name}`,
+      title: `${sessionName.charAt(0).toUpperCase()}${sessionName.slice(1)} workout`,
       subtitle: `${program.gear} · ${program.levels.join(' / ')} · ${session.moves.length} exercises`,
       reason,
       exercises: buildSessionExercises(pIndex, sIndex, catalog),
@@ -208,7 +211,7 @@ export function getAdaptiveRecommendations(
   if (results.length < 2) {
     const totalTrained = counts.push + counts.pull + counts.legs + counts.core + counts.cardio
     if (totalTrained === 0) {
-      addProgramSession('APP-02', (n) => n.includes('push'), 'Great starter session from Push / Pull / Legs to kick off your week.')
+      addProgramSession('APP-02', (n) => n.includes('push'), 'Great starter session to kick off your week.')
       addProgramSession('APP-09', () => true, 'Balanced full-body session if you prefer hitting everything today.')
     } else {
       // Pick the least trained major pattern among push, pull, legs
@@ -252,8 +255,13 @@ export function getAdaptiveRecommendations(
   }))
 }
 
+// A clause made only of muscle-group / split words ("I did push day", "chest and triceps") names no single
+// exercise, so it must not fuzzy-match one (e.g. "push" -> Push Up). The split presets handle it instead.
+const GROUP_ONLY = /^(?:(?:i|did|just|finished|completed|trained|hit|worked|out|a|my|some|on|\w*day|session|workout|push|pull|legs?|lower|upper|body|full|total|chest|back|shoulders?|arms?|biceps?|triceps?|core|abs|glutes?|hamstrings?|quads?|cardio|hiit|conditioning|calisthenics)\b[\s,.!]*)+$/i
+
 function matchCatalogExercise(clause: string, catalog: CoachExercise[]): CoachExercise | null {
   const clean = clause.toLowerCase().trim()
+  if (GROUP_ONLY.test(clean)) return null
   for (const [pattern, targetName] of ALIASES) {
     if (pattern.test(clean)) {
       const exact = catalog.find((item) => item.name.toLowerCase() === targetName.toLowerCase())
@@ -360,6 +368,9 @@ function inferWorkoutTitle(exercises: CoachExercise[], rawText: string): string 
   return 'Lotus Saved Workout'
 }
 
+// Lotus only recommends routines when the user asks for one.
+const ASKS_FOR_RECOMMENDATION = /\b(recommend\w*|suggest\w*|what should|what (?:can|do) i (?:train|do)|plan|routines?|workouts?|sessions?|give me|ideas?|options?)\b/i
+
 export function generateLotusReply({
   input,
   catalog,
@@ -385,16 +396,15 @@ export function generateLotusReply({
       (ex) => (matched && ex.name === matched.name) || lower.includes(ex.name.toLowerCase().split(' (')[0]),
     )
     if (existing) {
-      const recs = getAdaptiveRecommendations(weekPlans, catalog)
       return {
-        text: `Done — I removed ${existing.name} from your ${target.label} routine and updated your plan.`,
+        text: `Remove ${existing.name} from your ${target.label} routine? Tap Remove to confirm, or say yes.`,
         action: { kind: 'removed', dayKey: target.key, dayLabel: target.label, exerciseName: existing.name },
-        recommendations: recs,
+        recommendations: [],
       }
     }
     return {
       text: `I couldn't find that exercise on ${target.label}. Tell me the exact movement you want to remove, or tell me what you trained and I'll update the routine.`,
-      recommendations: getAdaptiveRecommendations(weekPlans, catalog),
+      recommendations: [],
     }
   }
 
@@ -424,8 +434,8 @@ export function generateLotusReply({
     // If user said e.g. "I did push day" / "I did chest and triceps" / "I did legs" without naming exercises
     if (!parsedExercises.length && /\b(i did|finished|completed|trained|hit)\b/i.test(lower)) {
       const splitPreset: [RegExp, string, string[]][] = [
-        [/\b(push|chest|shoulder|tricep)\b/i, 'Push Workout', ['Bench Press (Barbell)', 'Shoulder Press (Dumbbell)', 'Triceps Rope Pushdown']],
-        [/\b(pull|back|bicep|lat)\b/i, 'Pull Workout', ['Lat Pulldown (Cable)', 'Dumbbell Row', 'Hammer Curl (Dumbbell)']],
+        [/\b(push|chest|shoulders?|triceps?)\b/i, 'Push Workout', ['Bench Press (Barbell)', 'Shoulder Press (Dumbbell)', 'Triceps Rope Pushdown']],
+        [/\b(pull|back|biceps?|lats?)\b/i, 'Pull Workout', ['Lat Pulldown (Cable)', 'Dumbbell Row', 'Hammer Curl (Dumbbell)']],
         [/\b(leg|legs|lower|quad|glute|hamstring)\b/i, 'Leg Day', ['Squat (Barbell)', 'Romanian Deadlift (Dumbbell)', 'Standing Calf Raise']],
         [/\b(full body|total body)\b/i, 'Full Body', ['Squat (Barbell)', 'Bench Press (Barbell)', 'Dumbbell Row']],
         [/\b(boxing)\b/i, 'Boxing Session', ['Walking', 'Boxing', 'Plank']],
@@ -449,11 +459,10 @@ export function generateLotusReply({
                 exercises: parsedExercises.map((e) => ({ name: e.name, muscle: e.muscle, sets: e.sets, reps: e.reps, kg: e.kg })),
               },
             ]
-            const nextRecs = getAdaptiveRecommendations(simulatedPlans, catalog)
             return {
-              text: `Nice work getting that ${title.toLowerCase()} in. I saved ${parsedExercises.length} exercises to your ${target.label} routine and updated your next recommendations to keep your week balanced.`,
+              text: `Nice work on that ${title.toLowerCase()}! I don't know your exact exercises, so these are my best guess. Is this right? Tap Save to add them to your ${target.label} routine, or tell me the exact exercises.`,
               action: { kind: 'saved', dayKey: target.key, dayLabel: target.label, title, exercises: parsedExercises },
-              recommendations: nextRecs,
+              recommendations: [],
             }
           }
         }
@@ -471,36 +480,48 @@ export function generateLotusReply({
           exercises: parsedExercises.map((e) => ({ name: e.name, muscle: e.muscle, sets: e.sets, reps: e.reps, kg: e.kg })),
         },
       ]
-      const nextRecs = getAdaptiveRecommendations(simulatedPlans, catalog)
       const summary = parsedExercises
         .map((e) => `${e.name} (${e.sets}×${e.reps || 'timed'}${e.kg ? ` @ ${e.kg}kg` : ''})`)
         .join(', ')
       return {
-        text: `Solid session. I saved ${summary} to your ${target.label} workout routine and refreshed your recommendations below so your next session complements what you just hit.`,
+        text: `Solid session! I found ${summary}. Is this right? Tap Save to add it to your ${target.label} routine, or tell me what to change.`,
         action: { kind: 'saved', dayKey: target.key, dayLabel: target.label, title, exercises: parsedExercises },
-        recommendations: nextRecs,
+        recommendations: [],
+      }
+    }
+
+    // They said they trained but named no exercise Lotus recognizes: ask instead of guessing or recommending.
+    if (/\b(i did|i just did|i finished|i completed|i trained|i hit|i worked|did some)\b/i.test(lower)) {
+      return {
+        text: `Nice work! Which exact exercises did you do? Tell me each one with sets, reps, and weight — for example "bench press 3x8 60kg, dumbbell row 3x10" — and I'll save them to your ${target.label} routine.`,
+        recommendations: [],
       }
     }
   }
 
   // 3. Recovery / soreness / fatigue / coaching questions
   if (/\b(sore|tired|fatigued|exhausted|recovery|rest day|hurt|pain)\b/i.test(lower)) {
-    const recs = getAdaptiveRecommendations(weekPlans, catalog, 'bodyweight')
+    const asked = ASKS_FOR_RECOMMENDATION.test(lower)
     return {
-      text: `Listen to your body — if you're feeling beat up or sore, keep today light at 25–40% fewer sets with 3+ reps in reserve, or take an active recovery walk and mobility work. Stop immediately for any sharp pain. Here are two lighter options if you still want to move:`,
-      recommendations: recs,
+      text: `Listen to your body — if you're feeling beat up or sore, keep today light at 25–40% fewer sets with 3+ reps in reserve, or take an active recovery walk and mobility work. Stop immediately for any sharp pain. ${asked ? 'Here are two lighter options if you still want to move:' : 'Ask me for a light session if you still want to move.'}`,
+      recommendations: asked ? getAdaptiveRecommendations(weekPlans, catalog, 'bodyweight') : [],
     }
   }
 
   if (/\b(progress|overload|heavier|weight|reps|sets|rir|how many)\b/i.test(lower)) {
-    const recs = getAdaptiveRecommendations(weekPlans, catalog)
     return {
       text: `Keep 2–3 reps in reserve on your working sets. Once you hit the top of your rep range cleanly across all sets, bump the load by the smallest increment next session and start back at the lower rep target. Every 4th week, trim sets by about a third to recover.`,
-      recommendations: recs,
+      recommendations: [],
     }
   }
 
-  // 4. General recommendation / planning request
+  // 4. Recommendation / planning request — only when asked
+  if (!ASKS_FOR_RECOMMENDATION.test(lower)) {
+    return {
+      text: `Tell me what you trained and I'll log it to your ${target.label} routine, or ask me for a workout whenever you want a recommendation.`,
+      recommendations: [],
+    }
+  }
   const recs = getAdaptiveRecommendations(weekPlans, catalog, trimmed)
   const plannedCount = weekPlans.filter((d) => d.exercises.length > 0).length
   const intro = plannedCount > 0

@@ -1,19 +1,19 @@
 import Image from 'next/image'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
-import WorkoutPlanner, { useWorkoutPlanner } from './WorkoutPlanner'
+import WorkoutPlanner, { lotusPropsFor, useWorkoutPlanner } from './WorkoutPlanner'
+import LotusAssistant from './LotusAssistant'
 import { accountRequest, SIGNED_OUT_EVENT, type Account } from './SignInPage'
 
 const paths = {
   Home: 'm3 10 9-7 9 7v10h-6v-6H9v6H3z',
   Workout: 'M2 10v4m4-7v10m12-10v10m4-7v4M6 12h12',
-  Diet: 'M3 13h18a9 9 0 0 1-18 0Zm5-3c-2-2 2-3 0-5m4 5c-2-2 2-4 0-6m4 6c-2-2 2-3 0-5',
   Profile: 'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2z',
   Bell: 'M18 9a6 6 0 0 0-12 0v5l-2 3h16l-2-3zm-8 11h4',
   Play: 'm9 5 11 7-11 7z',
   Lotus: 'M12 20C5 21 2 16 2 11c5-1 9 3 10 9Zm0 0c7 1 10-4 10-9-5-1-9 3-10 9Zm0 0c-5-5-5-11 0-16 5 5 5 11 0 16Z',
 }
-const tabs = ['Home', 'Workout', 'Diet', 'Profile'] as const
+const tabs = ['Home', 'Workout', 'Profile'] as const
 type Page = typeof tabs[number] | 'Notifications'
 const panel = 'rounded-[1.25rem] border border-[#e6ecc02b] bg-[#e1e5b81a] shadow-[inset_0_1px_1px_#f1f5d012] backdrop-blur-xl'
 const action = 'inline-flex min-h-11 items-center justify-center rounded-full bg-[#cce881] px-4 text-sm font-bold text-[#1d2513] hover:bg-[#def6a4]'
@@ -21,17 +21,7 @@ const rise = 'motion-safe:animate-[dashboard-rise_480ms_cubic-bezier(.22,.75,.23
 const homeReveal = 'motion-safe:animate-[home-rise_950ms_cubic-bezier(.22,.65,.28,1)_backwards]'
 const cards = [
   { title: 'Start Your Workout', label: 'Start Workout', image: 'workout', page: 'Workout' },
-  { title: 'Track Meals', label: 'Track Meals', image: 'meal', page: 'Diet' },
 ] as const
-type Exercise = { id: string; name: string; minutes: number; done: boolean; custom?: boolean }
-const starterExercises: Exercise[] = [
-  { id: 'upper', name: 'Upper body strength', minutes: 20, done: false },
-  { id: 'lower', name: 'Lower body strength', minutes: 25, done: false },
-]
-const meals = [
-  { name: 'Grilled salmon bowl', detail: 'Salmon, avocado and greens', calories: 480 },
-  { name: 'Greek yogurt & berries', detail: 'Yogurt, berries and oats', calories: 220 },
-]
 
 function Glyph({ name, size = 21 }: { name: keyof typeof paths; size?: number }) {
   return <svg aria-hidden="true" className={name === 'Lotus' ? 'lotus-glow' : undefined} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]} /></svg>
@@ -42,18 +32,18 @@ function Photo({ name, className }: { name: string; className: string }) {
   const imagePath = name === 'lotus' ? 'intro/lotus.webp' : `fitness/${name}.webp`
   return failed ? (
     <div aria-hidden="true" className={`${className} grid place-items-center bg-[#465333] text-[#e0e9c9]`}>
-      <Glyph name={name === 'lotus' ? 'Lotus' : name === 'avatar' ? 'Profile' : name === 'meal' ? 'Diet' : 'Workout'} size={30} />
+      <Glyph name={name === 'lotus' ? 'Lotus' : name === 'avatar' ? 'Profile' : 'Workout'} size={30} />
     </div>
   ) : <Image width={name === 'lotus' ? 300 : 216} height={216} alt="" src={`/${imagePath}`} className={name === 'lotus' ? `${className} lotus-glow` : className} onError={() => setFailed(true)} />
 }
 
-function CardVideo({ name }: { name: 'workout' | 'meal' }) {
+function CardVideo({ name }: { name: 'workout' }) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [failed, setFailed] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [playChoice, setPlayChoice] = useState<boolean | null>(null)
   const mediaClass = 'absolute inset-0 size-full object-cover object-center'
-  const visibleThreshold = name === 'meal' ? 0.5 : 0.25
+  const visibleThreshold = 0.25
 
   useEffect(() => {
     const video = videoRef.current
@@ -143,60 +133,6 @@ function Activity({ minutes, calories }: { minutes: number; calories: number }) 
   )
 }
 
-function ExerciseLog({ exercises, onAdd, onToggle, onRemove }: {
-  exercises: Exercise[]
-  onAdd: (name: string, minutes: number) => void
-  onToggle: (id: string) => void
-  onRemove: (id: string) => void
-}) {
-  const [expanded, setExpanded] = useState(false)
-  const completed = exercises.filter((item) => item.done)
-  const input = 'min-h-11 w-full min-w-0 rounded-xl border border-white/20 bg-[#20281b] px-3 text-sm text-[#f4f1df]'
-  return (
-    <>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-extrabold tracking-tight">Exercise Log</h2>
-        <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)} className={action}>{expanded ? 'Cancel' : '+ Add exercise'}</button>
-      </div>
-      <p role="status" className="mt-2 text-sm text-[#e4e5d1]">{completed.length} of {exercises.length} complete · {completed.reduce((total, item) => total + item.minutes, 0)} min logged</p>
-      {expanded && (
-        <form className="mt-4 grid gap-3 rounded-xl bg-[#20281b]/70 p-3" onSubmit={(event) => {
-          event.preventDefault()
-          const form = event.currentTarget
-          const values = new FormData(form)
-          const name = String(values.get('exercise')).trim()
-          const minutes = Number(values.get('minutes'))
-          if (!name) {
-            const field = form.elements.namedItem('exercise') as HTMLInputElement
-            field.setCustomValidity('Enter an exercise name.')
-            field.reportValidity()
-            return
-          }
-          if (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440) return
-          onAdd(name, minutes)
-          form.reset()
-        }}>
-          <label className="grid gap-1 text-sm font-semibold">Exercise name<input name="exercise" className={input} placeholder="e.g. Push-ups or a brisk walk" maxLength={80} required onInput={(event) => event.currentTarget.setCustomValidity('')} /></label>
-          <label className="grid gap-1 text-sm font-semibold">Duration in minutes<input name="minutes" className={input} type="number" min="1" max="1440" step="1" placeholder="20" required /></label>
-          <button className={action} type="submit">Add to log</button>
-        </form>
-      )}
-      <ul className="mt-3 divide-y divide-white/15">
-        {exercises.map((item) => (
-          <li key={item.id} className="flex min-w-0 items-center gap-1 py-1">
-            <label className="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg px-1">
-              <input type="checkbox" checked={item.done} onChange={() => onToggle(item.id)} className="size-5 shrink-0 accent-[#cee982]" />
-              <span className="min-w-0 wrap-break-word text-sm"><span className={`block font-bold ${item.done ? 'line-through' : ''}`}>{item.name}</span><span className="text-[#e4e5d1]">{item.minutes} min</span></span>
-            </label>
-            {item.custom && <button type="button" aria-label={`Remove ${item.name}`} onClick={() => onRemove(item.id)} className="min-h-11 rounded-xl px-2 text-sm font-semibold hover:bg-white/10">Remove</button>}
-          </li>
-        ))}
-      </ul>
-      <p className="mt-3 text-sm text-[#e4e5d1]">Changes are kept for this visit only.</p>
-    </>
-  )
-}
-
 function ProfileAccount({ account, onWelcome, action }: { account: Account | null; onWelcome: () => void; action: string }) {
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
@@ -222,9 +158,7 @@ function ProfileAccount({ account, onWelcome, action }: { account: Account | nul
 
 export default function FitnessHome({ onWelcome, logoRef, account }: { onWelcome: () => void; logoRef: RefObject<HTMLDivElement | null>; account: Account | null }) {
   const [page, setPage] = useState<Page>('Home')
-  const [exercises, setExercises] = useState(starterExercises)
   const workoutPlanner = useWorkoutPlanner()
-  const [logged, setLogged] = useState<string[]>([])
   const [unread, setUnread] = useState(true)
   const [flightOrigin, setFlightOrigin] = useState<DOMRect | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
@@ -232,8 +166,8 @@ export default function FitnessHome({ onWelcome, logoRef, account }: { onWelcome
   const frame = useRef<HTMLDivElement>(null)
   const workoutLogo = useRef<HTMLImageElement>(null)
   const flyingLotus = useRef<HTMLDivElement>(null)
-  const minutes = 43 + exercises.reduce((total, item) => total + (item.done ? item.minutes : 0), 0)
-  const calories = 1350 + meals.reduce((total, item) => total + (logged.includes(item.name) ? item.calories : 0), 0)
+  const minutes = 43
+  const calories = 1350
 
   useEffect(() => {
     scrollArea.current?.scrollTo({ top: 0 })
@@ -294,18 +228,6 @@ export default function FitnessHome({ onWelcome, logoRef, account }: { onWelcome
     setPage(next)
   }
 
-  const exerciseLog = (
-    <ExerciseLog
-      exercises={exercises}
-      onAdd={(name, minutes) => {
-        const item = { id: crypto.randomUUID(), name, minutes, done: false, custom: true }
-        setExercises((items) => [...items, item])
-      }}
-      onToggle={(id) => setExercises((items) => items.map((item) => item.id === id ? { ...item, done: !item.done } : item))}
-      onRemove={(id) => setExercises((items) => items.filter((item) => item.id !== id))}
-    />
-  )
-
   return (
     <div ref={frame} className="group/fitness relative flex min-h-0 min-w-0 flex-1 flex-col text-[#f4f1df]">
       <div ref={scrollArea} className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-[3cqw] pt-[calc(.5rem+env(safe-area-inset-top))] pb-5 [scrollbar-width:none]">
@@ -324,9 +246,9 @@ export default function FitnessHome({ onWelcome, logoRef, account }: { onWelcome
             </button>
           </header>
 
-          <div role="region" aria-label="Quick actions: scroll sideways for Track Meals" tabIndex={0} className={`mt-[10mm] -mr-[3cqw] flex snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain scroll-pr-[3cqw] pr-[3cqw] pb-1 [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 ${homeReveal} [animation-delay:180ms]`}>
+          <div className={`mt-[10mm] ${homeReveal} [animation-delay:180ms]`}>
             {cards.map(({ title, label, image, page: target }) => (
-              <article key={image} className={`relative h-[min(50svh,422px)] w-[80cqw] shrink-0 overflow-hidden rounded-[1.3rem] border border-[#e6ecc045] bg-[#283522] ${image === 'meal' ? 'snap-end' : 'snap-start'}`}>
+              <article key={image} className={`relative h-[min(50svh,422px)] w-full overflow-hidden rounded-[1.3rem] border border-[#e6ecc045] bg-[#283522]`}>
                 <CardVideo name={image} />
                 <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(0deg,#11160cf2,transparent_78%),linear-gradient(90deg,#10140c77,transparent_80%)]" />
                 <div className="absolute inset-x-0 bottom-0 p-[3.5cqw]">
@@ -340,7 +262,7 @@ export default function FitnessHome({ onWelcome, logoRef, account }: { onWelcome
           </div>
 
           <section className={`${panel} mt-[4cqw] px-[4cqw] py-[clamp(1.25rem,6cqw,1.75rem)] ${homeReveal} [animation-delay:340ms]`}>
-            {exerciseLog}
+            <LotusAssistant inline {...lotusPropsFor(workoutPlanner)} onOpenPlan={() => open('Workout')} />
           </section>
           <div className={`mt-[4cqw] ${homeReveal} [animation-delay:500ms]`}><Activity minutes={minutes} calories={calories} /></div>
         </main>
@@ -348,7 +270,6 @@ export default function FitnessHome({ onWelcome, logoRef, account }: { onWelcome
         page === 'Workout' ? <WorkoutPlanner heading={heading} planner={workoutPlanner} logoRef={workoutLogo} logoInFlight={Boolean(flightOrigin)} onInterruptFlight={() => setFlightOrigin(null)} /> : (
         <main key={page} className={`px-1 pt-5 ${rise}`}>
           <h1 ref={heading} tabIndex={-1} className="mb-5 text-3xl font-extrabold tracking-tight">{page}</h1>
-          {page === 'Diet' && <div className="grid gap-3">{meals.map((item) => <section key={item.name} className={`${panel} p-4`}><h2 className="font-bold">{item.name}</h2><p className="mb-3 text-sm text-[#e4e5d1]">{item.detail} · {item.calories} kcal</p><button type="button" className={action} aria-pressed={logged.includes(item.name)} onClick={() => setLogged((items) => items.includes(item.name) ? items.filter((name) => name !== item.name) : [...items, item.name])}>{logged.includes(item.name) ? 'Remove meal' : 'Log meal'}</button></section>)}</div>}
           {page === 'Notifications' && <section className={`${panel} p-4`}><h2 className="font-bold">Your exercise log is ready</h2><p className="mb-3 text-sm text-[#e4e5d1]">Add your own exercises and log active minutes as you complete them.</p><button type="button" className={action} onClick={() => open('Workout')}>Open exercise log</button></section>}
           {page === 'Profile' && <section className={`${panel} p-4`}><Photo name="avatar" className="mb-3 size-16 rounded-full object-cover" /><ProfileAccount account={account} onWelcome={onWelcome} action={action} /></section>}
         </main>
@@ -356,7 +277,7 @@ export default function FitnessHome({ onWelcome, logoRef, account }: { onWelcome
       )}
       </div>
       <div className={`mb-[6mm] shrink-0 px-[5.5cqw] ${rise} [animation-delay:210ms] group-has-[[data-exercise-picker]]/fitness:invisible`}>
-        <nav aria-label="Main navigation" className={`${panel} grid grid-cols-4 rounded-full! px-[2.5cqw] pt-1 pb-[max(.25rem,env(safe-area-inset-bottom))]`}>
+        <nav aria-label="Main navigation" className={`${panel} grid grid-cols-3 rounded-full! px-[2.5cqw] pt-1 pb-[max(.25rem,env(safe-area-inset-bottom))]`}>
           {tabs.map((tab) => {
             const current = page === tab || (tab === 'Home' && page === 'Notifications')
             return <button key={tab} type="button" aria-label={tab} aria-current={current ? 'page' : undefined} onClick={() => open(tab)} className={`grid min-h-[clamp(44px,13cqw,52px)] place-items-center rounded-full hover:bg-white/10 ${page === 'Workout' && current ? 'bg-[#202713] text-[#cee982]' : ''}`}>

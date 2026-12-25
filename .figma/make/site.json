@@ -1,5 +1,5 @@
 {
-  "description": "The application’s purpose and audience aren’t specified; the request only describes setup, deployment, and verification steps.",
+  "description": "Serves an existing application and its assets at the root URL, helping users access the app through a verified live preview.",
   "robots": {
     "index": false
   },
