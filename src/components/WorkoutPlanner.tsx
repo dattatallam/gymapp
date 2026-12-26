@@ -173,6 +173,7 @@ function Icon({ name, size = 21 }: { name: IconName; size?: number }) {
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={name === 'dots' || name === 'options' ? 3.2 : 1.8} strokeLinecap="round" strokeLinejoin="round"><path d={icons[name]} /></svg>
 }
 
+const catalogFiles = new Set(process.env.NEXT_PUBLIC_EXERCISE_FILES?.split(','))
 const legacyReference: Record<string, string> = {
   'bench-press-barbell': 'barbell-bench', 'deadlift-barbell': 'barbell-deadlift',
   'bent-over-row-barbell': 'barbell-row', 'cable-fly-crossovers': 'cable-fly',
@@ -184,7 +185,8 @@ function Thumbnail({ image, referenceImage, round = false }: { image: string; re
   const [attempt, setAttempt] = useState(0)
   const style = round ? 'size-[calc(3rem+1mm)] shrink-0 rounded-full border border-[#f3efce39] object-cover' : 'aspect-[1.65] w-[min(26cqw,8rem)] shrink-0 rounded-xl object-cover'
   const legacy = referenceImage && legacyReference[referenceImage.replace('exercise-catalog/', '').replace('.webp', '')]
-  const source = [referenceImage, legacy && `exercise-reference/${legacy}.png`, image && `${image}.webp`].filter(Boolean)[attempt]
+  const available = referenceImage && catalogFiles.has(referenceImage.replace('exercise-catalog/', ''))
+  const source = [available && referenceImage, legacy && `exercise-reference/${legacy}.png`, image && `${image}.webp`].filter(Boolean)[attempt]
   return source
     ? <Image unoptimized key={source} width={216} height={216} className={style} src={`/fitness/${source}`} alt="" loading={round ? 'lazy' : undefined} decoding="async" onError={() => setAttempt((value) => value + 1)} />
     : <div className={`${style} grid place-items-center bg-[#232b19] text-[#cee982]`}><Icon name="lift" /></div>
@@ -196,7 +198,7 @@ function FilterArt({ art }: { art?: FilterOption['art'] }) {
   const image = sprite ? 'exercise-filter-art.webp' : `exercise-catalog/${art}.webp`
   return (
     <span aria-hidden="true" className="relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-full bg-[#f4f1df] text-[#344324] min-[370px]:size-11">
-      {art === undefined || failed ? <Icon name="dots" size={18} /> : (
+      {art === undefined || failed || (!sprite && !catalogFiles.has(`${art}.webp`)) ? <Icon name="dots" size={18} /> : (
         <Image unoptimized width={sprite ? 440 : 216} height={sprite ? 352 : 216} alt="" decoding="async" src={`/fitness/${image}`} onError={() => setFailed(true)}
           className={sprite ? 'absolute max-w-none' : 'size-full object-cover'}
           style={sprite ? { width: '500%', left: `${-(art % 5) * 100}%`, top: `${-Math.floor(art / 5) * 100}%` } : undefined} />

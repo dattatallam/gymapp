@@ -1,0 +1,6 @@
+/public/.gitattributes
+/mobile/
+/supabase/functions/
+/supabase/migrations/
+/.github/
+/.qodo/

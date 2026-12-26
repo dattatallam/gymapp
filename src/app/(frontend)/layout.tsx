@@ -15,11 +15,11 @@ export const viewport = {
   interactiveWidget: 'resizes-content',
 } as const
 
-const defaultTitle = "figma-make-app"
+const defaultTitle = "Stillroom"
 const title = makeSiteSettings.title ?? defaultTitle
 const description =
   makeSiteSettings.description ??
-  "Built with Next.js, Payload CMS, and Tailwind CSS"
+  "Plan your workouts, log your sets and track your progress with Stillroom."
 const favicon = makeSiteSettings.icons?.icon ?? "/favicon.svg"
 const socialImage = makeSiteSettings.openGraph?.image
 const googleAnalyticsId = sanitizeHtmlAttribute(

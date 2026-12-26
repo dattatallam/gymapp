@@ -1,10 +1,12 @@
 import { withPayload } from '@payloadcms/next/withPayload'
 import type { NextConfig } from 'next'
 import path from 'path'
+import { readdirSync } from 'node:fs'
 import { fileURLToPath } from 'url'
 
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
+const vercel = process.env.VERCEL === '1' || process.env.npm_lifecycle_event === 'build:vercel'
 
 const makePublicPreviewURL = (() => {
   const publicURL = process.env.FIGMA_PUBLIC_URL
@@ -18,6 +20,8 @@ const makePublicPreviewURL = (() => {
 })()
 
 const nextConfig: NextConfig = {
+  // Only the public route entry points can run outside Figma's managed backend.
+  ...(vercel ? { pageExtensions: ['vercel.tsx'] } : {}),
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
       '.cjs': ['.cts', '.cjs'],
@@ -30,14 +34,14 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(dirname),
   },
-  output: 'standalone',
+  output: vercel ? undefined : 'standalone',
   images: {
     loader: 'custom',
     loaderFile: './figma-image-loader.ts',
   },
   // Don't block publishing or preview deploys on errors if the emitted JS is valid
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: !vercel,
   },
   // `next dev` serves the Make preview at a per-sandbox cross-origin host. Next
   // blocks its dev resources (`/_next/*`, HMR WebSocket, internal endpoints)
@@ -60,7 +64,9 @@ const nextConfig: NextConfig = {
     },
   },
   env: {
-    NEXT_PUBLIC_SITE_URL: process.env.FIGMA_PUBLIC_URL || 'http://localhost:3000',
+    NEXT_PUBLIC_EXERCISE_FILES: readdirSync(path.join(dirname, 'public/fitness/exercise-catalog')).join(','),
+    NEXT_PUBLIC_SITE_URL: process.env.FIGMA_PUBLIC_URL || process.env.NEXT_PUBLIC_SITE_URL ||
+      (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000'),
     // NOTE: Do not add FIGMA_OAUTH_CLIENT_SECRET, FIGMA_CONTENT_API_ACCESS_KEY,
     // or any other credential here. Values placed in `env` are inlined into
     // the JavaScript bundle by Next.js at build time and become readable by
@@ -76,4 +82,6 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default withPayload(nextConfig, { devBundleServerPackages: false })
+export default vercel
+  ? nextConfig
+  : withPayload(nextConfig, { devBundleServerPackages: false })

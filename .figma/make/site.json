@@ -1,5 +1,5 @@
 {
-  "description": "Serves an existing application and its assets at the root URL, helping users access the app through a verified live preview.",
+  "description": "Plan your workouts, log your sets and track your progress with Stillroom.",
   "robots": {
     "index": false
   },

@@ -1,7 +1,7 @@
 import { build } from 'esbuild'
 import postcss from 'postcss'
 import tailwind from '@tailwindcss/postcss'
-import { cp, mkdir, readFile, writeFile, rm } from 'node:fs/promises'
+import { cp, mkdir, readFile, readdir, writeFile, rm } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
@@ -15,7 +15,10 @@ await cp('index.html', 'www/index.html')
 const result = await build({
   entryPoints: ['main.jsx'], outfile: 'www/app.js', bundle: true, minify: true,
   format: 'esm', target: 'safari17', jsx: 'automatic', metafile: true,
-  define: { 'process.env.NODE_ENV': '"production"' },
+  define: {
+    'process.env.NODE_ENV': '"production"',
+    'process.env.NEXT_PUBLIC_EXERCISE_FILES': JSON.stringify((await readdir('www/fitness/exercise-catalog')).join(',')),
+  },
   alias: {
     'next/image': './image.jsx',
     '@/app/(frontend)/lotus-actions': './lotus.mjs',
