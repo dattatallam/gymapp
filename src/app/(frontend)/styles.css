@@ -11,7 +11,7 @@
 }
 
 @utility lotus-glow {
-  filter: brightness(1.1) drop-shadow(0 0 5px #efffbe99) drop-shadow(0 0 14px #c9eb7d67);
+  filter: brightness(1.06) drop-shadow(0 0 8px #ddff9480);
 }
 
 @keyframes orb-listen {
@@ -46,6 +46,12 @@
 }
 
 @layer base {
+  html:has([data-app-screen]), body:has([data-app-screen]) {
+    background: #1b2517;
+    color-scheme: dark;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
   #root {
     overflow-wrap: anywhere;
     --gutter: clamp(.625rem, 3vw, 2.5rem);
@@ -53,7 +59,8 @@
   #root :is(button, input, select, textarea) { min-inline-size: 0; }
   #root button:enabled { cursor: pointer; }
   @media (pointer: coarse) {
-    #root :is(input, textarea, select) { font-size: max(16px, 1rem); }
+    /* Override small text utilities to prevent iOS focus zoom. */
+    #root :is(input, textarea, select) { font-size: max(16px, 1rem) !important; }
   }
   :where(a, button, input, select, textarea, summary):focus-visible {
     outline: 2px solid currentColor;

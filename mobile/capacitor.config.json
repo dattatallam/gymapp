@@ -3,8 +3,12 @@
   "appName": "Stillroom",
   "webDir": "www",
   "backgroundColor": "#1b2517",
+  "plugins": {
+    "SystemBars": { "hidden": true }
+  },
   "ios": {
     "contentInset": "never",
+    "scrollEnabled": false,
     "backgroundColor": "#1b2517",
     "preferredContentMode": "mobile"
   }

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="613" viewBox="0 0 920 613">
+  <defs>
+    <linearGradient id="petal" x1="0" y1="0" x2=".25" y2="1">
+      <stop stop-color="#fff" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#fafaf7" stop-opacity=".65"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#petal)">
+    <path d="M448 521C274 430 280 216 460 82C633 211 652 426 448 521Z"/>
+    <path d="M448 521C259 514 165 330 277 158C461 204 554 376 448 521Z"/>
+    <path d="M448 521C592 545 763 354 642 158C460 204 354 378 448 521Z"/>
+    <path d="M448 521C308 579 164 468 154 309C294 245 433 368 448 521Z"/>
+    <path d="M448 521C607 586 757 462 761 302C611 249 461 373 448 521Z"/>
+  </g>
+</svg>

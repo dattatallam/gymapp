@@ -126,7 +126,7 @@ export default function SignInPage({ animateEntrance, logoRef, onSignedIn }: { a
         <Image unoptimized
           ref={logoRef}
           width={300} height={200}
-          src={logoFailed ? '/fitness/planner-lotus.webp' : '/intro/lotus.webp'}
+          src={logoFailed ? '/fitness/planner-lotus.webp' : '/intro/lotus.svg'}
           alt="Stillroom"
           priority
           onError={() => setLogoFailed(true)}

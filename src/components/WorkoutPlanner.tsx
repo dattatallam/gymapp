@@ -646,7 +646,7 @@ export default function WorkoutPlanner({ heading, planner, logoRef, logoInFlight
           <Image unoptimized
             width={300} height={200}
             ref={logoRef}
-            src={`/${logoFailed ? 'fitness/planner-lotus.webp' : 'intro/lotus.webp'}`}
+            src={`/${logoFailed ? 'fitness/planner-lotus.webp' : 'intro/lotus.svg'}`}
             alt=""
             className={`lotus-glow pointer-events-none aspect-3/2 w-full object-contain ${logoInFlight ? 'invisible' : ''}`}
             onError={() => setLogoFailed(true)}

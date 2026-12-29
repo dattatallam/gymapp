@@ -8,7 +8,7 @@ import { getAccountStatus } from '@/app/(frontend)/workout-actions'
 
 const artwork = {
   ambient: `/intro/ambient.webp`,
-  lotus: `/intro/lotus.webp`,
+  lotus: '/intro/lotus.svg',
 }
 
 const QUOTE_INDEX_KEY = 'stillroom.last-welcome-quote'
@@ -95,19 +95,48 @@ export default function App() {
   const signInLotus = useRef<HTMLImageElement>(null)
   const screen = useRef<HTMLDivElement>(null)
 
-  // On keyboards that resize only the visual viewport, keep controls above the keyboard.
+  // Keep the backdrop full size. Only the content loses space to the keyboard.
   useEffect(() => {
     const viewport = window.visualViewport
     const frame = screen.current
     if (!viewport || !frame) return
-    const resize = () => {
-      if (viewport.scale === 1 && viewport.height < document.documentElement.clientHeight - 80) {
-        frame.style.setProperty('--visible-height', `${viewport.height}px`)
-      } else frame.style.removeProperty('--visible-height')
+    const align = () => {
+      // WebKit can pan the visual viewport even with document scrolling locked.
+      frame.style.top = frame.hasAttribute('data-keyboard') ? `${viewport.offsetTop}px` : ''
     }
+    const revealField = () => {
+      const field = document.activeElement
+      if (frame.hasAttribute('data-keyboard') && field instanceof HTMLElement && frame.contains(field)) {
+        // Reveal only the obscured part, without asking WebKit to scroll the window.
+        for (let panel = field.parentElement; panel && panel !== frame; panel = panel.parentElement) {
+          if (panel.scrollHeight <= panel.clientHeight || !/auto|scroll/.test(getComputedStyle(panel).overflowY)) continue
+          const bounds = panel.getBoundingClientRect()
+          const input = field.getBoundingClientRect()
+          if (input.bottom > bounds.bottom - 20) panel.scrollTop += input.bottom - bounds.bottom + 20
+          else if (input.top < bounds.top + 20) panel.scrollTop -= bounds.top + 20 - input.top
+        }
+      }
+    }
+    const resize = () => {
+      const overlap = document.documentElement.clientHeight - viewport.height
+      const typing = Math.abs(viewport.scale - 1) < 0.01 && overlap > 80
+      frame.toggleAttribute('data-keyboard', typing)
+      frame.style.paddingBottom = typing ? `max(0px, 100dvh - ${viewport.height}px)` : ''
+      align()
+    }
+    // Wait for flex panels and navigation to finish resizing before measuring.
+    const observer = new ResizeObserver(revealField)
+    observer.observe(frame)
     resize()
     viewport.addEventListener('resize', resize)
-    return () => viewport.removeEventListener('resize', resize)
+    viewport.addEventListener('scroll', align)
+    frame.addEventListener('focusin', revealField)
+    return () => {
+      viewport.removeEventListener('resize', resize)
+      viewport.removeEventListener('scroll', align)
+      observer.disconnect()
+      frame.removeEventListener('focusin', revealField)
+    }
   }, [])
   const section = useRef<HTMLElement>(null)
   const lotusSlot = useRef<HTMLDivElement>(null)
@@ -244,7 +273,7 @@ export default function App() {
 
   return (
     <div className="bg-[#10160f] text-cream">
-    <div ref={screen} className="relative isolate flex h-[var(--visible-height,100dvh)] w-full flex-col overflow-hidden bg-[#1b2517] [container-type:inline-size] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+    <div ref={screen} data-app-screen className="group/screen fixed inset-x-0 top-0 isolate flex h-[100dvh] w-full flex-col overflow-clip bg-[#1b2517] [container-type:inline-size] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
       <div aria-hidden="true" className="absolute inset-0 -z-30 bg-[radial-gradient(ellipse_at_82%_0%,#739047,transparent_54%),radial-gradient(ellipse_at_8%_68%,#5b7028,transparent_65%)]" />
       <div aria-hidden="true" className="absolute inset-0 -z-20 bg-size-[100%_100%] sm:bg-cover sm:bg-center" style={{ backgroundImage: `url(${artwork.ambient})` }} />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-15 overflow-hidden">
@@ -254,6 +283,7 @@ export default function App() {
       </div>
       <div aria-hidden="true" className={`absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_26%,#11190c55_50%,#11190c90_80%,#11190cc4_100%)] transition-opacity duration-700 ${isIntro ? 'opacity-0' : 'opacity-100'}`} />
 
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-50 h-[calc(env(safe-area-inset-top)*1.4)] bg-linear-to-b from-[#10160f] via-[#1b2517]/85 to-transparent" />
       {inside ? (
         <FitnessHome logoRef={homeLotus} account={user} onWelcome={() => navigate(false)} />
       ) : showSignIn ? (
@@ -266,7 +296,7 @@ export default function App() {
           }} />
         </div>
       ) : (
-      <div className="flex min-h-0 flex-1 flex-col overflow-x-clip overflow-y-auto [scrollbar-width:none] pl-[max(6cqw,env(safe-area-inset-left))] pr-[max(6cqw,env(safe-area-inset-right))]">
+      <div className="flex min-h-0 flex-1 flex-col overflow-x-clip overflow-y-auto [scrollbar-width:none] px-[6cqw]">
         <div aria-hidden="true" className="h-[calc(min(3.75rem,7dvh)+env(safe-area-inset-top))] shrink-0" />
 
         <main className="mx-auto grid w-full max-w-4xl flex-1 items-end pt-4 sm:items-center pb-[max(clamp(2rem,8svh,4.75rem),calc(env(safe-area-inset-bottom)+1rem))]">
@@ -284,7 +314,7 @@ export default function App() {
               </div>
             </div>
             <div inert={isIntro} className={`transition-[opacity,translate] duration-500 ${isIntro ? 'opacity-0 motion-safe:translate-y-2' : 'opacity-100 motion-safe:delay-200'}`}>
-            <h1 ref={heading} tabIndex={-1} className="text-balance text-[clamp(1.625rem,10.75cqw,3.75rem)] leading-[1.06] font-medium tracking-[-.035em] outline-offset-8">
+            <h1 ref={heading} tabIndex={-1} className="text-balance text-[clamp(1.625rem,min(10.75cqw,9dvh),3.75rem)] leading-[1.06] font-medium tracking-[-.035em] outline-offset-8">
               {quoteStart}{' '}<span className="text-lime">{quoteHighlight}</span>{quoteEnd && ` ${quoteEnd}`}
             </h1>
             <button

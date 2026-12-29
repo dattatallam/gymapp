@@ -29,9 +29,9 @@ function Glyph({ name, size = 21 }: { name: keyof typeof paths; size?: number })
 
 function Photo({ name, className }: { name: string; className: string }) {
   const [failed, setFailed] = useState(false)
-  const imagePath = name === 'lotus' ? 'intro/lotus.webp' : `fitness/${name}.webp`
+  const imagePath = name === 'lotus' ? 'intro/lotus.svg' : `fitness/${name}.webp`
   return failed ? (
-    <div aria-hidden="true" className={`${className} grid place-items-center bg-[#465333] text-[#e0e9c9]`}>
+    <div aria-hidden="true" className={`${className} grid place-items-center text-[#e0e9c9] ${name === 'lotus' ? '' : 'bg-[#465333]'}`}>
       <Glyph name={name === 'lotus' ? 'Lotus' : 'Workout'} size={30} />
     </div>
   ) : <Image unoptimized width={name === 'lotus' ? 300 : 216} height={216} alt="" src={`/${imagePath}`} className={name === 'lotus' ? `${className} lotus-glow` : className} onError={() => setFailed(true)} />
@@ -201,8 +201,8 @@ export default function FitnessHome({ onWelcome, logoRef, account }: { onWelcome
   const coach = page === 'Home' ? lotusPropsFor(workoutPlanner) : null
 
   return (
-    <div ref={frame} className="group/fitness relative mx-auto flex min-h-0 w-full max-w-dashboard flex-1 flex-col wide:flex-row-reverse text-[#f4f1df]">
-      <div ref={scrollArea} className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-y-contain px-(--gutter) pt-[calc(.5rem+env(safe-area-inset-top))] pb-5 [scrollbar-width:none]">
+    <div ref={frame} className="group/fitness pt-[env(safe-area-inset-top)] relative mx-auto flex min-h-0 w-full max-w-dashboard flex-1 flex-col wide:flex-row-reverse text-[#f4f1df]">
+      <div ref={scrollArea} className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-y-contain px-(--gutter) pt-2 pb-5 [scrollbar-width:none]">
       {coach ? (
         <main className="mx-auto grid min-w-0 grid-cols-1 gap-[min(4cqw,1.75rem)] md:grid-cols-[minmax(0,1.1fr)_minmax(18rem,1fr)]">
           <header className="col-span-full grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-1.5 pt-3 pb-4">
@@ -261,7 +261,7 @@ export default function FitnessHome({ onWelcome, logoRef, account }: { onWelcome
         )
       )}
       </div>
-      <div className={`mx-auto mb-[max(min(3dvh,1.4rem),env(safe-area-inset-bottom))] w-full max-w-xl shrink-0 px-[min(5.5cqw,2rem)] wide:my-auto wide:max-h-full wide:w-auto wide:overflow-y-auto wide:py-4 wide:px-4 ${rise} [animation-delay:210ms] group-has-[[data-exercise-picker]]/fitness:invisible`}>
+      <div className={`mx-auto mb-[max(min(3dvh,1.4rem),env(safe-area-inset-bottom))] w-full max-w-xl shrink-0 px-[min(5.5cqw,2rem)] wide:my-auto wide:max-h-full wide:w-auto wide:overflow-y-auto wide:py-4 wide:px-4 ${rise} [animation-delay:210ms] group-data-[keyboard]/screen:hidden group-has-[[data-exercise-picker]]/fitness:invisible`}>
         <nav aria-label="Main navigation" className={`${panel} grid grid-cols-3 rounded-full! px-[min(2.5cqw,1rem)] py-1 wide:grid-cols-1 wide:gap-3 wide:rounded-3xl! wide:p-3`}>
           {tabs.map((tab) => {
             const current = page === tab || (tab === 'Home' && page === 'Notifications')

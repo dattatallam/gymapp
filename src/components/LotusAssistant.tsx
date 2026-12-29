@@ -193,7 +193,7 @@ export default function LotusAssistant({
       })
     }
     setPendingFiles((prev) => [...prev, ...added].slice(0, 6))
-    inputRef.current?.focus()
+    inputRef.current?.focus({ preventScroll: true })
   }
 
   async function sendPrompt(rawText: string) {
@@ -281,7 +281,7 @@ export default function LotusAssistant({
 
   function dismissAction(msg: ChatMessage) {
     setActionStatus(msg.id, 'dismissed')
-    inputRef.current?.focus()
+    inputRef.current?.focus({ preventScroll: true })
     return msg.action?.kind === 'removed'
       ? `Okay, I kept ${msg.action.exerciseName}.`
       : 'Okay, nothing saved. Tell me the exact exercises with sets, reps, and weight, and I\'ll find them.'
@@ -508,7 +508,7 @@ export default function LotusAssistant({
       {inline ? (
         <header className="flex shrink-0 items-center gap-2.5 pb-3">
           <div className="grid size-9 shrink-0 place-items-center rounded-full border border-[#f3efce30] bg-[#242e1e]">
-            <Image unoptimized width={32} height={22} src="/intro/lotus.webp" alt="" className="lotus-glow h-4 w-6 object-contain" />
+            <Image unoptimized width={32} height={22} src="/intro/lotus.svg" alt="" className="lotus-glow h-4 w-6 object-contain" />
           </div>
           <div className="min-w-0">
             <h2 className="text-lg leading-tight font-extrabold tracking-tight text-cream">Lotus ai</h2>
@@ -518,7 +518,7 @@ export default function LotusAssistant({
       ) : (
         <header className="flex shrink-0 items-center justify-center gap-2.5 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-3">
           <div className="grid size-8 shrink-0 place-items-center rounded-full border border-[#f3efce30] bg-[#242e1e]">
-            <Image unoptimized width={32} height={22} src="/intro/lotus.webp" alt="" className="lotus-glow h-4 w-6 object-contain" />
+            <Image unoptimized width={32} height={22} src="/intro/lotus.svg" alt="" className="lotus-glow h-4 w-6 object-contain" />
           </div>
           <h1 ref={heading} tabIndex={-1} className="text-base leading-tight font-extrabold tracking-tight text-cream">
             Lotus
@@ -780,7 +780,7 @@ export default function LotusAssistant({
               onChange={(event) => setInput(event.currentTarget.value)}
               placeholder="Ask Lotus"
               aria-label="Ask Lotus"
-              className="min-w-0 flex-1 bg-transparent py-2 text-sm text-cream placeholder:text-[#b7c0ab] focus:outline-none"
+              className="min-w-0 flex-1 scroll-my-5 bg-transparent py-2 text-base text-cream placeholder:text-[#b7c0ab] focus:outline-none"
             />
 
             <button

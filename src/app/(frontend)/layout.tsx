@@ -12,7 +12,8 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  interactiveWidget: 'resizes-content',
+  interactiveWidget: 'resizes-visual',
+  themeColor: '#1b2517',
 } as const
 
 const defaultTitle = "Stillroom"
