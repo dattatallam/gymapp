@@ -128,7 +128,13 @@ function ProfileAccount({ account, onWelcome, action }: { account: Account | nul
   )
 }
 
-export default function FitnessHome({ onWelcome, logoRef, account }: { onWelcome: () => void; logoRef: RefObject<HTMLDivElement | null>; account: Account | null }) {
+export default function FitnessHome({ onWelcome, logoRef, account, motion, onMotionChange }: {
+  onWelcome: () => void
+  logoRef: RefObject<HTMLDivElement | null>
+  account: Account | null
+  motion: string
+  onMotionChange: (value: string) => void
+}) {
   const [page, setPage] = useState<Page>('Home')
   const workoutPlanner = useWorkoutPlanner()
   const [unread, setUnread] = useState(true)
@@ -256,7 +262,17 @@ export default function FitnessHome({ onWelcome, logoRef, account }: { onWelcome
         <main key={page} className={`mx-auto max-w-reading px-1 pt-5 ${rise}`}>
           <h1 ref={heading} tabIndex={-1} className="mb-5 text-3xl font-extrabold tracking-tight">{page}</h1>
           {page === 'Notifications' && <section className={`${panel} p-4`}><h2 className="font-bold">Your exercise log is ready</h2><p className="mb-3 text-sm text-[#e4e5d1]">Add your own exercises and log active minutes as you complete them.</p><button type="button" className={action} onClick={() => open('Workout')}>Open exercise log</button></section>}
-          {page === 'Profile' && <section className={`${panel} p-4`}><ProfileAccount account={account} onWelcome={onWelcome} action={action} /></section>}
+          {page === 'Profile' && <section className={`${panel} p-4`}>
+            <ProfileAccount account={account} onWelcome={onWelcome} action={action} />
+            <label className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-4 text-sm font-semibold">
+              Background animation
+              <select value={motion} onChange={event => onMotionChange(event.target.value)} className="min-h-11 rounded-xl border border-white/20 bg-[#1b2517] px-3 text-cream">
+                <option value="system">Device setting</option>
+                <option value="on">On</option>
+                <option value="off">Off</option>
+              </select>
+            </label>
+          </section>}
         </main>
         )
       )}

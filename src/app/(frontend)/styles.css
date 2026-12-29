@@ -40,25 +40,35 @@
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@keyframes ambient-pan {
-  0%, 100% { transform: translate3d(8%, 5%, 0); }
-  50% { transform: translate3d(-10%, -3%, 0) scale(1.05); }
+@keyframes lotus-current {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
-@keyframes lime-sweep {
-  0%, 100% { opacity: .6; transform: translate3d(22%, 0, 0); }
-  25% { opacity: .86; transform: translate3d(1%, 5%, 0); }
-  50% { opacity: .72; transform: translate3d(-22%, 1%, 0); }
-  75% { opacity: .52; transform: translate3d(-4%, -5%, 0); }
+
+/* Each layer contains two identical tiles. Moving by one tile loops seamlessly. */
+@utility ambient-current {
+  background-image:
+    radial-gradient(ellipse 48% 25% at 50% 7%, #c1ed73e6, #a1cd547a 46%, transparent),
+    radial-gradient(ellipse 44% 36% at 50% 57%, #95ae5380, transparent),
+    radial-gradient(ellipse 49% 24% at 50% 95%, #a6d754e6, transparent);
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+  animation: lotus-current 6s linear infinite;
+}
+@utility ambient-shade {
+  background-image:
+    radial-gradient(ellipse 50% 29% at 50% 3%, #102010b3, transparent),
+    radial-gradient(ellipse 49% 42% at 50% 48%, #a3cb524d, transparent),
+    radial-gradient(ellipse 49% 23% at 50% 88%, #1822108c, transparent);
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+  animation: lotus-current 12s linear -6s infinite;
 }
 
 @layer base {
-  html:not(:has([data-app-screen])) { background-color: #1b2517; }
-  /* Paint the whole document canvas, including the Home Screen safe areas. */
+  html { background-color: #1b2517; }
   html:has([data-app-screen]) {
-    background:
-      radial-gradient(ellipse at 82% 0%, #739047, transparent 54%),
-      radial-gradient(ellipse at 8% 68%, #5b7028, transparent 65%),
-      #1b2517;
+    background: #1b2517 url('/intro/ambient.webp') center / 100% 100% no-repeat;
     color-scheme: dark;
     overflow: hidden;
     overscroll-behavior: none;
@@ -67,33 +77,6 @@
     min-height: 100dvh;
     overflow: hidden;
     overscroll-behavior: none;
-  }
-  html:has([data-app-screen])::before,
-  html:has([data-app-screen])::after {
-    content: '';
-    position: fixed;
-    pointer-events: none;
-    z-index: -1;
-  }
-  html:has([data-app-screen])::before {
-    /* Overscan keeps the moving artwork beyond every edge throughout its pan. */
-    inset: -9% -15%;
-    background: url('/intro/ambient.webp') center / 100% 100% no-repeat;
-  }
-  @media (min-width: 40rem) {
-    html:has([data-app-screen])::before { background-size: cover; }
-  }
-  html:has([data-app-screen])::after {
-    inset: -12% -45%;
-    opacity: .6;
-    background:
-      radial-gradient(ellipse 30% 23% at 50% 11%, #b9e667, #98c44b80 47%, transparent),
-      radial-gradient(ellipse 38% 34% at 44% 56%, #95ae53a6, transparent),
-      radial-gradient(ellipse 31% 25% at 53% 89%, #92ba4a, transparent);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    html:has([data-app-screen])::before { animation: ambient-pan 9s ease-in-out infinite; }
-    html:has([data-app-screen])::after { animation: lime-sweep 6s cubic-bezier(.45,0,.55,1) infinite; }
   }
   #root {
     overflow-wrap: anywhere;
@@ -110,8 +93,13 @@
     outline-offset: 2px;
   }
   @media (prefers-reduced-motion: reduce) {
-    * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    *:not([data-ambient-motion]) { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   }
+}
+
+[data-ambient-motion="off"] { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  [data-ambient-motion="system"] { animation-play-state: paused; }
 }
 
 .figma-custom-code-fragment {

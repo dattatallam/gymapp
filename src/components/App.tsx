@@ -71,6 +71,19 @@ export default function App() {
   const [intro, setIntro] = useState<'playing' | 'leaving' | 'off'>('playing')
   const [quoteIndex, setQuoteIndex] = useState<number | null>(null)
   const [inside, setInside] = useState(false)
+  const [motion, setMotion] = useState('system')
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('stillroom.backgroundMotion')
+      if (saved === 'on' || saved === 'off') setMotion(saved)
+    } catch { /* Storage can be disabled in Safari. */ }
+  }, [])
+  function changeMotion(value: string) {
+    setMotion(value)
+    try {
+      localStorage.setItem('stillroom.backgroundMotion', value)
+    } catch { /* Keep the selection for this session. */ }
+  }
   const [account, setAccount] = useState<'idle' | 'checking' | 'arrived' | 'form'>('idle')
   const [user, setUser] = useState<Account | null>(null)
   const accountStatus = useRef<Promise<Account | null> | null>(null)
@@ -268,11 +281,15 @@ export default function App() {
 
   return (
     <div className="fixed inset-0 isolate overflow-clip text-cream">
-      <div aria-hidden="true" className={`absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_26%,#11190c55_50%,#11190c90_80%,#11190c66_100%)] transition-opacity duration-700 ${isIntro ? 'opacity-0' : 'opacity-100'}`} />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[max(100lvh,100%)] overflow-hidden bg-[url('/intro/ambient.webp')] bg-size-[100%_100%] bg-center sm:bg-cover">
+        <div data-ambient-motion={motion} className="ambient-shade absolute -inset-y-[6%] left-0 w-[200%]" />
+        <div data-ambient-motion={motion} className="ambient-current absolute -inset-y-[6%] left-0 w-[200%]" />
+        <div className={`absolute inset-0 bg-[linear-gradient(180deg,#11190c33,transparent_26%,#11190c55_50%,#11190c90_80%,#11190c55_100%)] transition-opacity duration-700 ${isIntro ? 'opacity-0' : 'opacity-100'}`} />
+      </div>
 
     <div ref={screen} data-app-screen className="group/screen absolute inset-x-0 top-0 flex h-[100dvh] w-full flex-col overflow-clip [container-type:inline-size] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
       {inside ? (
-        <FitnessHome logoRef={homeLotus} account={user} onWelcome={() => navigate(false)} />
+        <FitnessHome logoRef={homeLotus} account={user} onWelcome={() => navigate(false)} motion={motion} onMotionChange={changeMotion} />
       ) : showSignIn ? (
         <div ref={signInScreen} className="flex min-h-0 min-w-0 flex-1 flex-col">
           <SignInPage logoRef={signInLotus} animateEntrance={account === 'form'} onSignedIn={(signedIn) => {
