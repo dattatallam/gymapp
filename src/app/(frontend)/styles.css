@@ -44,6 +44,26 @@
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }
 }
+@keyframes lotus-pan {
+  from { transform: translate3d(-5%, -3%, 0); }
+  to { transform: translate3d(5%, 3%, 0); }
+}
+@utility ambient-art {
+  animation: lotus-pan 6s ease-in-out infinite alternate;
+}
+
+/* Only the artwork extends outside the viewport. Keep every layer on one canvas. */
+[data-ambient-canvas] {
+  width: 116vw;
+  height: 116lvh;
+}
+@media (max-aspect-ratio: 2/3) {
+  [data-ambient-canvas] {
+    width: max(116vw, 58lvh);
+    height: auto;
+    aspect-ratio: 10 / 20;
+  }
+}
 
 /* Each layer contains two identical tiles. Moving by one tile loops seamlessly. */
 @utility ambient-current {
@@ -68,15 +88,20 @@
 @layer base {
   html { background-color: #1b2517; }
   html:has([data-app-screen]) {
-    background: #1b2517 url('/intro/ambient.webp') center / 100% 100% no-repeat;
+    background: #536338 url('/intro/ambient.webp') center / cover no-repeat;
     color-scheme: dark;
     overflow: hidden;
     overscroll-behavior: none;
   }
   body:has([data-app-screen]) {
     min-height: 100dvh;
-    overflow: hidden;
     overscroll-behavior: none;
+  }
+  /* Prevent the wider artwork from changing mobile page scale. */
+  #root:has([data-app-screen]) {
+    position: relative;
+    min-height: 100dvh;
+    overflow-x: clip;
   }
   #root {
     overflow-wrap: anywhere;

@@ -280,14 +280,15 @@ export default function App() {
   }
 
   return (
-    <div className="fixed inset-0 isolate overflow-clip text-cream">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[max(100lvh,100%)] overflow-hidden bg-[url('/intro/ambient.webp')] bg-size-[100%_100%] bg-center sm:bg-cover">
-        <div data-ambient-motion={motion} className="ambient-shade absolute -inset-y-[6%] left-0 w-[200%]" />
-        <div data-ambient-motion={motion} className="ambient-current absolute -inset-y-[6%] left-0 w-[200%]" />
+    <>
+      <div aria-hidden="true" data-ambient-canvas className="pointer-events-none absolute top-[50dvh] left-1/2 -translate-1/2 overflow-hidden">
+        <div data-ambient-motion={motion} className="ambient-art absolute -inset-[8%] bg-[url('/intro/ambient.webp')] bg-cover bg-center" />
+        <div data-ambient-motion={motion} className="ambient-shade absolute inset-y-0 left-0 w-[200%]" />
+        <div data-ambient-motion={motion} className="ambient-current absolute inset-y-0 left-0 w-[200%]" />
         <div className={`absolute inset-0 bg-[linear-gradient(180deg,#11190c33,transparent_26%,#11190c55_50%,#11190c90_80%,#11190c55_100%)] transition-opacity duration-700 ${isIntro ? 'opacity-0' : 'opacity-100'}`} />
       </div>
 
-    <div ref={screen} data-app-screen className="group/screen absolute inset-x-0 top-0 flex h-[100dvh] w-full flex-col overflow-clip [container-type:inline-size] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+    <div ref={screen} data-app-screen className="group/screen fixed inset-x-0 top-0 flex h-[100dvh] w-full flex-col overflow-clip text-cream [container-type:inline-size] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
       {inside ? (
         <FitnessHome logoRef={homeLotus} account={user} onWelcome={() => navigate(false)} motion={motion} onMotionChange={changeMotion} />
       ) : showSignIn ? (
@@ -335,6 +336,6 @@ export default function App() {
       </div>
       )}
     </div>
-    </div>
+    </>
   )
 }
