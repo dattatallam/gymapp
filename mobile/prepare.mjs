@@ -15,19 +15,47 @@ const app = 'ios/App/App'
 const settings = JSON.parse(await readFile(app + '/capacitor.config.json', 'utf8'))
 assert(settings.packageClassList.includes('SpeechRecognition'))
 assert(!settings.server)
-assert.equal(settings.plugins.SystemBars.hidden, true)
+assert(settings.packageClassList.includes('KeyboardPlugin'))
+assert.equal(settings.plugins.Keyboard.resize, 'none')
 
-// The iOS 26 scroll edge can draw a system-colored wash over the app's backdrop.
+// Capacitor creates a new window in SceneDelegate after the launch storyboard.
+// Both entry points must use the same full-screen controller.
+const scenePath = app + '/SceneDelegate.swift'
+const scene = (await readFile(scenePath, 'utf8')).replace(
+  'window?.rootViewController = CAPBridgeViewController()',
+  'window?.rootViewController = StillroomViewController()'
+)
+assert(scene.includes('window?.rootViewController = StillroomViewController()'))
 const delegatePath = app + '/AppDelegate.swift'
 const delegate = (await readFile(delegatePath, 'utf8'))
   .replace(/import Capacitor\r?\n(?!import WebKit)/, 'import Capacitor\nimport WebKit\n')
-  .replace('        // Override point for customization after application launch.', `        window?.overrideUserInterfaceStyle = .dark
-        if #available(iOS 26.0, *), let controller = window?.rootViewController as? CAPBridgeViewController {
-            controller.loadViewIfNeeded()
-            controller.webView?.scrollView.topEdgeEffect.isHidden = true
-        }`)
-assert(delegate.includes('topEdgeEffect.isHidden = true'))
-await writeFile(delegatePath, delegate)
+  .replace(/\nfinal class StillroomViewController: CAPBridgeViewController \{[\s\S]*?\n\}/, '').trimEnd()
+const controller = `
+
+final class StillroomViewController: CAPBridgeViewController {
+    override var prefersStatusBarHidden: Bool { true }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        overrideUserInterfaceStyle = .dark
+        if #available(iOS 26.0, *) {
+            webView?.scrollView.topEdgeEffect.isHidden = true
+            webView?.scrollView.bottomEdgeEffect.isHidden = true
+        }
+    }
+}
+`
+const storyboardPath = app + '/Base.lproj/Main.storyboard'
+const storyboard = (await readFile(storyboardPath, 'utf8')).replace(
+  'customClass="CAPBridgeViewController" customModule="Capacitor"',
+  'customClass="StillroomViewController" customModule="App" customModuleProvider="target"'
+)
+assert(storyboard.includes('customClass="StillroomViewController"'))
+await Promise.all([
+  writeFile(scenePath, scene),
+  writeFile(delegatePath, delegate + controller),
+  writeFile(storyboardPath, storyboard),
+])
 const project = app + '.xcodeproj/project.pbxproj'
 const pbx = (await readFile(project, 'utf8'))
   .replaceAll(/IPHONEOS_DEPLOYMENT_TARGET = [\d.]+;/g, 'IPHONEOS_DEPLOYMENT_TARGET = 17.0;')
@@ -47,6 +75,7 @@ Object.assign(info, {
   UIRequiredDeviceCapabilities: ['arm64'],
   UIUserInterfaceStyle: 'Dark',
   UIStatusBarHidden: true,
+  UIViewControllerBasedStatusBarAppearance: true,
 })
 delete info.UIStatusBarStyle
 await writeFile(file, plist.build(info))

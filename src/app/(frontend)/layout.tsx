@@ -13,7 +13,7 @@ export const viewport = {
   initialScale: 1,
   viewportFit: 'cover',
   interactiveWidget: 'resizes-visual',
-  themeColor: '#1b2517',
+  colorScheme: 'dark',
 } as const
 
 const defaultTitle = "Stillroom"
@@ -28,6 +28,8 @@ const googleAnalyticsId = sanitizeHtmlAttribute(
 )
 
 export const metadata: Metadata = {
+  appleWebApp: { capable: true, statusBarStyle: 'black-translucent' },
+  other: { 'apple-mobile-web-app-capable': 'yes' },
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   ),
@@ -66,7 +68,7 @@ export default function RootLayout({
         {renderHeadCustomCode(customScripts?.headStart, "head-start")}
         {renderHeadCustomCode(customScripts?.headEnd, "head-end")}
       </head>
-      <body className="min-h-screen bg-white text-zinc-950 antialiased">
+      <body className="min-h-dvh bg-[#1b2517] text-cream antialiased">
         <BodyCustomCode html={customScripts?.bodyStart} />
         {addBypassLinks && (
           <a className="figma-bypass-link" href="#root">

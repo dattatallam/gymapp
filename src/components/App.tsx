@@ -100,6 +100,7 @@ export default function App() {
     const viewport = window.visualViewport
     const frame = screen.current
     if (!viewport || !frame) return
+    let keyboardHeight = 0
     const align = () => {
       // WebKit can pan the visual viewport even with document scrolling locked.
       frame.style.top = frame.hasAttribute('data-keyboard') ? `${viewport.offsetTop}px` : ''
@@ -118,12 +119,21 @@ export default function App() {
       }
     }
     const resize = () => {
-      const overlap = document.documentElement.clientHeight - viewport.height
+      const overlap = keyboardHeight || document.documentElement.clientHeight - viewport.height
       const typing = Math.abs(viewport.scale - 1) < 0.01 && overlap > 80
       frame.toggleAttribute('data-keyboard', typing)
-      frame.style.paddingBottom = typing ? `max(0px, 100dvh - ${viewport.height}px)` : ''
+      frame.style.paddingBottom = typing
+        ? keyboardHeight ? `${keyboardHeight}px` : `max(0px, 100dvh - ${viewport.height}px)`
+        : ''
       align()
     }
+    // Capacitor reports the keyboard even when WKWebView keeps its full height.
+    const onKeyboard = (event: Event) => {
+      keyboardHeight = 'keyboardHeight' in event ? Number(event.keyboardHeight) || 0 : 0
+      resize()
+    }
+    const keyboardEvents = ['keyboardWillShow', 'keyboardDidShow', 'keyboardWillHide', 'keyboardDidHide']
+    for (const name of keyboardEvents) window.addEventListener(name, onKeyboard)
     // Wait for flex panels and navigation to finish resizing before measuring.
     const observer = new ResizeObserver(revealField)
     observer.observe(frame)
@@ -132,6 +142,7 @@ export default function App() {
     viewport.addEventListener('scroll', align)
     frame.addEventListener('focusin', revealField)
     return () => {
+      for (const name of keyboardEvents) window.removeEventListener(name, onKeyboard)
       viewport.removeEventListener('resize', resize)
       viewport.removeEventListener('scroll', align)
       observer.disconnect()
@@ -272,8 +283,7 @@ export default function App() {
   }
 
   return (
-    <div className="bg-[#10160f] text-cream">
-    <div ref={screen} data-app-screen className="group/screen fixed inset-x-0 top-0 isolate flex h-[100dvh] w-full flex-col overflow-clip bg-[#1b2517] [container-type:inline-size] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+    <div className="fixed inset-0 isolate overflow-clip bg-[#1b2517] text-cream">
       <div aria-hidden="true" className="absolute inset-0 -z-30 bg-[radial-gradient(ellipse_at_82%_0%,#739047,transparent_54%),radial-gradient(ellipse_at_8%_68%,#5b7028,transparent_65%)]" />
       <div aria-hidden="true" className="absolute inset-0 -z-20 bg-size-[100%_100%] sm:bg-cover sm:bg-center" style={{ backgroundImage: `url(${artwork.ambient})` }} />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-15 overflow-hidden">
@@ -283,7 +293,7 @@ export default function App() {
       </div>
       <div aria-hidden="true" className={`absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_26%,#11190c55_50%,#11190c90_80%,#11190cc4_100%)] transition-opacity duration-700 ${isIntro ? 'opacity-0' : 'opacity-100'}`} />
 
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-50 h-[calc(env(safe-area-inset-top)*1.4)] bg-linear-to-b from-[#10160f] via-[#1b2517]/85 to-transparent" />
+    <div ref={screen} data-app-screen className="group/screen absolute inset-x-0 top-0 flex h-[100dvh] w-full flex-col overflow-clip [container-type:inline-size] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
       {inside ? (
         <FitnessHome logoRef={homeLotus} account={user} onWelcome={() => navigate(false)} />
       ) : showSignIn ? (

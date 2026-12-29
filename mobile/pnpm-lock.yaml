@@ -17,6 +17,9 @@ importers:
       '@capacitor/ios':
         specifier: 8.7.2
         version: 8.7.2(@capacitor/core@8.7.2)
+      '@capacitor/keyboard':
+        specifier: 8.0.7
+        version: 8.0.7(@capacitor/core@8.7.2)
       '@supabase/supabase-js':
         specifier: 2.121.0
         version: 2.121.0
@@ -72,6 +75,11 @@ packages:
     resolution: {integrity: sha512-N4xZ+yfH97ASNHBj7FzDlnDlKzQ9PPuoJ/8xNlCe79LtseIeQVwg31nxftYvV/6VNC8LbbBo89smoPTpnj4qig==}
     peerDependencies:
       '@capacitor/core': ^8.7.0
+
+  '@capacitor/keyboard@8.0.7':
+    resolution: {integrity: sha512-FRNTa327FMv2BGxnXTjoIv5LBI5N0ITsFTGG53yF90zC+TdUBPUsB5IyH/73+Du4Xq0Xn42y5AbZ8FllshLiNg==}
+    peerDependencies:
+      '@capacitor/core': '>=8.0.0'
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
@@ -1060,6 +1068,10 @@ snapshots:
       tslib: 2.9.1
 
   '@capacitor/ios@8.7.2(@capacitor/core@8.7.2)':
+    dependencies:
+      '@capacitor/core': 8.7.2
+
+  '@capacitor/keyboard@8.0.7(@capacitor/core@8.7.2)':
     dependencies:
       '@capacitor/core': 8.7.2
 

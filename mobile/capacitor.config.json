@@ -4,7 +4,7 @@
   "webDir": "www",
   "backgroundColor": "#1b2517",
   "plugins": {
-    "SystemBars": { "hidden": true }
+    "Keyboard": { "resize": "none", "style": "DARK", "autoBackdropColor": "auto" }
   },
   "ios": {
     "contentInset": "never",

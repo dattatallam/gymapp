@@ -9,9 +9,10 @@
     "backend": "node backend.mjs"
   },
   "dependencies": {
+    "@capacitor-community/speech-recognition": "8.0.0",
     "@capacitor/core": "8.7.2",
     "@capacitor/ios": "8.7.2",
-    "@capacitor-community/speech-recognition": "8.0.0",
+    "@capacitor/keyboard": "8.0.7",
     "@supabase/supabase-js": "2.121.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -20,10 +21,10 @@
     "@capacitor/cli": "8.7.2",
     "@tailwindcss/postcss": "4.3.5",
     "esbuild": "0.28.2",
+    "plist": "3.1.0",
     "postcss": "8.5.10",
     "sharp": "0.35.5",
-    "tailwindcss": "4.3.5",
-    "plist": "3.1.0"
+    "tailwindcss": "4.3.5"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
