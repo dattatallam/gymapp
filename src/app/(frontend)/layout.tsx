@@ -28,6 +28,7 @@ const googleAnalyticsId = sanitizeHtmlAttribute(
 )
 
 export const metadata: Metadata = {
+  manifest: '/manifest.webmanifest',
   appleWebApp: { capable: true, statusBarStyle: 'black-translucent' },
   other: { 'apple-mobile-web-app-capable': 'yes' },
   metadataBase: new URL(
@@ -68,7 +69,7 @@ export default function RootLayout({
         {renderHeadCustomCode(customScripts?.headStart, "head-start")}
         {renderHeadCustomCode(customScripts?.headEnd, "head-end")}
       </head>
-      <body className="min-h-dvh bg-[#1b2517] text-cream antialiased">
+      <body className="min-h-dvh text-cream antialiased">
         <BodyCustomCode html={customScripts?.bodyStart} />
         {addBypassLinks && (
           <a className="figma-bypass-link" href="#root">

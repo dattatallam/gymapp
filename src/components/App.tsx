@@ -6,11 +6,6 @@ import FitnessHome from './FitnessHome'
 import SignInPage, { SIGNED_OUT_EVENT, type Account } from './SignInPage'
 import { getAccountStatus } from '@/app/(frontend)/workout-actions'
 
-const artwork = {
-  ambient: `/intro/ambient.webp`,
-  lotus: '/intro/lotus.svg',
-}
-
 const QUOTE_INDEX_KEY = 'stillroom.last-welcome-quote'
 const welcomeQuotes = [
   ['Virat Kohli mindset.', 'Kumbhakarna', 'routine.'],
@@ -44,17 +39,6 @@ function getOpeningQuoteIndex() {
   }
 }
 
-const backgroundGlows = [
-  {
-    name: 'lime',
-    classes: 'origin-top-right [--drift-x:-2%] [--drift-y:2%] bg-[radial-gradient(ellipse_60%_24%_at_91%_8%,#b4d965_0%,#a2ca573d_61%,#a2ca5700_100%)]',
-  },
-  {
-    name: 'olive',
-    classes: 'origin-left [--drift-x:2%] [--drift-y:-2%] [animation-delay:-0.667s] bg-[radial-gradient(ellipse_60%_29%_at_4%_72%,#8da845d9_0%,#748d4933_64%,#748d4900_100%),radial-gradient(ellipse_66%_30%_at_1%_43%,#828e63b3_0%,#74825b26_66%,#74825b00_100%)]',
-  },
-]
-
 const INTRO_HOLD_MS = 1500
 const LOTUS_LANDING_MS = 740
 const primaryButton = 'inline-flex items-center justify-center gap-3 rounded-full border border-[#e2ffb1] bg-[#d4fa99] px-8 font-bold text-[#14200e] shadow-[inset_0_1px_0_#f2ffcf,0_7px_28px_#b9ef5c25] transition-colors hover:bg-[#e5ffb8]'
@@ -75,7 +59,7 @@ function Lotus({ className = '' }: { className?: string }) {
       <path opacity=".54" d="M50 61C22 65 13 39 23 19c22 4 37 20 27 42Zm0 0c28 4 37-22 27-42-22 4-37 20-27 42Z" />
       <path opacity=".72" d="M50 61C29 73 8 58 6 37c20-6 40 5 44 24Zm0 0c21 12 42-3 44-24-20-6-40 5-44 24Z" />
     </svg>
-  ) : <Image unoptimized width={300} height={200} src={artwork.lotus} alt="" priority className={className} onError={() => setFailed(true)} draggable={false} />
+  ) : <Image unoptimized width={300} height={200} src="/intro/lotus.svg" alt="" priority className={className} onError={() => setFailed(true)} draggable={false} />
 }
 
 function prefersStillness() {
@@ -283,14 +267,7 @@ export default function App() {
   }
 
   return (
-    <div className="fixed inset-0 isolate overflow-clip bg-[#1b2517] text-cream">
-      <div aria-hidden="true" className="absolute inset-0 -z-30 bg-[radial-gradient(ellipse_at_82%_0%,#739047,transparent_54%),radial-gradient(ellipse_at_8%_68%,#5b7028,transparent_65%)]" />
-      <div aria-hidden="true" className="absolute inset-0 -z-20 bg-size-[100%_100%] sm:bg-cover sm:bg-center" style={{ backgroundImage: `url(${artwork.ambient})` }} />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-15 overflow-hidden">
-        {backgroundGlows.map(({ name, classes }) => (
-          <div key={name} className={`absolute -inset-[6%] opacity-[.16] blur-[24px] motion-safe:animate-[background-breathe_2s_ease-in-out_infinite] ${classes}`} />
-        ))}
-      </div>
+    <div className="fixed inset-0 isolate overflow-clip text-cream">
       <div aria-hidden="true" className={`absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_26%,#11190c55_50%,#11190c90_80%,#11190cc4_100%)] transition-opacity duration-700 ${isIntro ? 'opacity-0' : 'opacity-100'}`} />
 
     <div ref={screen} data-app-screen className="group/screen absolute inset-x-0 top-0 flex h-[100dvh] w-full flex-col overflow-clip [container-type:inline-size] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">

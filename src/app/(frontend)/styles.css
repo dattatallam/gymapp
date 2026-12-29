@@ -46,11 +46,56 @@
 }
 
 @layer base {
-  html:has([data-app-screen]), body:has([data-app-screen]) {
-    background: #1b2517;
+  html:not(:has([data-app-screen])) { background-color: #1b2517; }
+  /* Paint the whole document canvas, including the Home Screen safe areas. */
+  html:has([data-app-screen]) {
+    background:
+      url('/intro/ambient.webp') center / 100% 100% no-repeat,
+      radial-gradient(ellipse at 82% 0%, #739047, transparent 54%),
+      radial-gradient(ellipse at 8% 68%, #5b7028, transparent 65%),
+      #1b2517;
     color-scheme: dark;
     overflow: hidden;
     overscroll-behavior: none;
+  }
+  @media (min-width: 40rem) {
+    html:has([data-app-screen]) { background-size: cover, auto, auto; }
+  }
+  body:has([data-app-screen]) {
+    min-height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  html:has([data-app-screen])::before,
+  html:has([data-app-screen])::after {
+    content: '';
+    position: fixed;
+    inset: -6%;
+    pointer-events: none;
+    z-index: -1;
+    filter: blur(24px);
+    opacity: .16;
+  }
+  html:has([data-app-screen])::before {
+    --drift-x: -2%;
+    --drift-y: 2%;
+    transform-origin: top right;
+    background: radial-gradient(ellipse 60% 24% at 91% 8%, #b4d965, #a2ca573d 61%, #a2ca5700);
+  }
+  html:has([data-app-screen])::after {
+    --drift-x: 2%;
+    --drift-y: -2%;
+    transform-origin: left;
+    background:
+      radial-gradient(ellipse 60% 29% at 4% 72%, #8da845d9, #748d4933 64%, #748d4900),
+      radial-gradient(ellipse 66% 30% at 1% 43%, #828e63b3, #74825b26 66%, #74825b00);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html:has([data-app-screen])::before,
+    html:has([data-app-screen])::after {
+      animation: background-breathe 2s ease-in-out infinite;
+    }
+    html:has([data-app-screen])::after { animation-delay: -.667s; }
   }
   #root {
     overflow-wrap: anywhere;
