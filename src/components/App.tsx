@@ -268,7 +268,7 @@ export default function App() {
 
   return (
     <div className="fixed inset-0 isolate overflow-clip text-cream">
-      <div aria-hidden="true" className={`absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_26%,#11190c55_50%,#11190c90_80%,#11190cc4_100%)] transition-opacity duration-700 ${isIntro ? 'opacity-0' : 'opacity-100'}`} />
+      <div aria-hidden="true" className={`absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_26%,#11190c55_50%,#11190c90_80%,#11190c66_100%)] transition-opacity duration-700 ${isIntro ? 'opacity-0' : 'opacity-100'}`} />
 
     <div ref={screen} data-app-screen className="group/screen absolute inset-x-0 top-0 flex h-[100dvh] w-full flex-col overflow-clip [container-type:inline-size] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
       {inside ? (

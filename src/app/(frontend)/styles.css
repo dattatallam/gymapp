@@ -40,9 +40,15 @@
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@keyframes background-breathe {
-  0%, 100% { opacity: .12; transform: translate(0, 0) scale(1.08); }
-  50% { opacity: .32; transform: translate(var(--drift-x), var(--drift-y)) scale(1.08); }
+@keyframes ambient-pan {
+  0%, 100% { transform: translate3d(8%, 5%, 0); }
+  50% { transform: translate3d(-10%, -3%, 0) scale(1.05); }
+}
+@keyframes lime-sweep {
+  0%, 100% { opacity: .6; transform: translate3d(22%, 0, 0); }
+  25% { opacity: .86; transform: translate3d(1%, 5%, 0); }
+  50% { opacity: .72; transform: translate3d(-22%, 1%, 0); }
+  75% { opacity: .52; transform: translate3d(-4%, -5%, 0); }
 }
 
 @layer base {
@@ -50,16 +56,12 @@
   /* Paint the whole document canvas, including the Home Screen safe areas. */
   html:has([data-app-screen]) {
     background:
-      url('/intro/ambient.webp') center / 100% 100% no-repeat,
       radial-gradient(ellipse at 82% 0%, #739047, transparent 54%),
       radial-gradient(ellipse at 8% 68%, #5b7028, transparent 65%),
       #1b2517;
     color-scheme: dark;
     overflow: hidden;
     overscroll-behavior: none;
-  }
-  @media (min-width: 40rem) {
-    html:has([data-app-screen]) { background-size: cover, auto, auto; }
   }
   body:has([data-app-screen]) {
     min-height: 100dvh;
@@ -70,32 +72,28 @@
   html:has([data-app-screen])::after {
     content: '';
     position: fixed;
-    inset: -6%;
     pointer-events: none;
     z-index: -1;
-    filter: blur(24px);
-    opacity: .16;
   }
   html:has([data-app-screen])::before {
-    --drift-x: -2%;
-    --drift-y: 2%;
-    transform-origin: top right;
-    background: radial-gradient(ellipse 60% 24% at 91% 8%, #b4d965, #a2ca573d 61%, #a2ca5700);
+    /* Overscan keeps the moving artwork beyond every edge throughout its pan. */
+    inset: -9% -15%;
+    background: url('/intro/ambient.webp') center / 100% 100% no-repeat;
+  }
+  @media (min-width: 40rem) {
+    html:has([data-app-screen])::before { background-size: cover; }
   }
   html:has([data-app-screen])::after {
-    --drift-x: 2%;
-    --drift-y: -2%;
-    transform-origin: left;
+    inset: -12% -45%;
+    opacity: .6;
     background:
-      radial-gradient(ellipse 60% 29% at 4% 72%, #8da845d9, #748d4933 64%, #748d4900),
-      radial-gradient(ellipse 66% 30% at 1% 43%, #828e63b3, #74825b26 66%, #74825b00);
+      radial-gradient(ellipse 30% 23% at 50% 11%, #b9e667, #98c44b80 47%, transparent),
+      radial-gradient(ellipse 38% 34% at 44% 56%, #95ae53a6, transparent),
+      radial-gradient(ellipse 31% 25% at 53% 89%, #92ba4a, transparent);
   }
   @media (prefers-reduced-motion: no-preference) {
-    html:has([data-app-screen])::before,
-    html:has([data-app-screen])::after {
-      animation: background-breathe 2s ease-in-out infinite;
-    }
-    html:has([data-app-screen])::after { animation-delay: -.667s; }
+    html:has([data-app-screen])::before { animation: ambient-pan 9s ease-in-out infinite; }
+    html:has([data-app-screen])::after { animation: lime-sweep 6s cubic-bezier(.45,0,.55,1) infinite; }
   }
   #root {
     overflow-wrap: anywhere;
